@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "design-edit",
   "version": "0.2.0",
-  "evaluated_at": "2026-12-24T17:49:38.314Z",
+  "evaluated_at": "2026-12-24T21:49:43.178Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "95ba533f9457e815320e0f8a58081a4685dfc79152784b36461aeb7946328a37",
+  "source_hash": "8871a5ca1bfd6760432c925434d3f917022d650731f3c6ec46587e1368762ab7",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "1018a102028d68594af31e8cde551bec2ace135e4e5ff63b7379baf0f6dbd662"
+    "sha256": "0ecc94150feb180f0e81edc893c30c469513725be58b3c021fc679ccd934dfae"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=56/500, bytes=3396/24000"
+      "message": "SKILL.md lines=58/500, bytes=3638/24000"
     },
     {
       "id": "verifier",

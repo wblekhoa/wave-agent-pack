@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "persona-walkthrough",
   "version": "0.2.0",
-  "evaluated_at": "2026-12-24T17:49:40.286Z",
+  "evaluated_at": "2026-12-24T21:49:43.157Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "b20d1d1d754985ede15b68b6e4c79c7f4b56906e11dae4b21c263804674a5146",
+  "source_hash": "67c1fa5af56ca8655822d89892df33978d6e9849b9ecb624f00030fca615b821",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "f628e9d76b886e7dbdde48eeeb03f59fcf94c8f48d5397e8778f28f7cc25f314"
+    "sha256": "788ebd7eb4c01ee420c9bfee2fdb314a3daca870e182f8e096679ed0f86bfc84"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=48/500, bytes=3067/24000"
+      "message": "SKILL.md lines=50/500, bytes=3326/24000"
     },
     {
       "id": "verifier",

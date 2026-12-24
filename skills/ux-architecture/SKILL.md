@@ -23,9 +23,10 @@ one is missing, ask or name it as open. Never fill it with a guess.
 
 ## Workflow
 
-1. **Find the jobs.** Who does what, and where that came from. Mark a job with no source `(assumed)`. If nobody has asked the
-   people it is for, do not design its screens: leave it out, say why, and list what to find out.
-2. **Give each content item exactly one home.** One place where it is edited; every other place reads from it. Where the
+1. **Find the jobs.** Who does what, and where that came from. Every requirement gets a place in the structure or a written reason
+   why not. Mark a job with no source `(assumed)`: give it the smallest place that would work, so the rest does not depend on it.
+   Leave it out only when nothing at all shows that someone wants it, and list what to find out.
+2. **Give each content item exactly one home.** One place where it is edited; every other place reads from it. Where
    requirements store the same fact twice or contradict each other, decide and write the decision down.
 3. **Map the screens.** Place the existing ones first. Cut a screen that serves no job.
 4. **Set the navigation** in the words the users use: at most 7 primary sections, or a written reason for more, and what it becomes
@@ -45,11 +46,10 @@ the requirements or repeat them. Keep it short enough that a builder reads all o
 4. **Access**: a table of who can see and do what, if there is more than one kind of user.
 5. **Navigation**: the primary sections for each kind of user, and the narrowest size.
 6. **Paths**: a few lines for each path that branches or can fail. Skip the ones the screen table already explains.
-7. **Focus and keyboard**: a few lines for the whole product. Where focus goes when a screen opens or a dialog closes, how changes
-   are announced, and the tab order of the shell.
-8. **Build order.**
-9. **Open questions**: everything `(assumed)` or left out, and who can answer it.
+7. **Focus and keyboard**: at most three lines for the whole product.
+8. **Build order**, tied to any dates.
+9. **Open questions**: only those whose answer would change the structure, each with the default you built in and who can answer.
 
-In the reply, give only the decisions the owner should check and the open questions.
+In the reply, name the few decisions worth checking and point to the section. Do not repeat it.
 
 If the structure changes during the build, change this section first and write the reason next to it.

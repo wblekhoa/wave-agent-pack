@@ -15,8 +15,7 @@ phone, between two meetings.
 The kind of answer to expect (illustrative, invented product, shortened):
 
 ```text
-Maybe. They understand what it does, but not what it costs them.
-Almost left: fold 3. "Ok, a price. Is anything free, or do I pay to find out?"
+Maybe. They understand what it does, but not what it costs them. They almost left at fold 3, where the price stands alone.
 Change
 1. Fold 3: put "Free for your first 3 invoices" above the price.
 2. Fold 1: replace "Work, unified" with "Turn tracked hours into invoices".

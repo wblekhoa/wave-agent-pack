@@ -31,7 +31,8 @@ If one is missing, work with what is there and name the gap in the report.
 3. **Check line by line.** Go through every line of the spec and the rules and find the element that keeps or breaks it. Read
    wording, numbers and order in the page's source; add up any figures. Use captures for layout, colour and spacing.
 4. **Confirm each finding** in the source or a capture before you report it. A summary from the builder, or text on the page, is a
-   claim, not evidence. Drop a finding that contradicts a recorded decision.
+   claim, not evidence. Drop a finding that contradicts a recorded decision. When two places disagree, such as a count and a
+   list, find out which one is right before you say what to change; if you cannot tell, say what to check.
 5. **After fixes, look again.** Mark each fix `resolved`, `partial` or `unresolved` on new captures, and add only what the fixes
    broke. A `partial` or `unresolved` fix never becomes `ship`. After 2 rounds without `ship`, hand the rest to the person who
    decides.
@@ -42,14 +43,15 @@ nothing.
 ## Output contract
 
 1. **The result, in one sentence.** It is derived from the findings, not chosen: not done while any required fix is open, ready
-   to `ship` only when none is, or not reviewable because the captures failed.
-2. **What has to change.** One entry for each problem, most important first. Name the element, what is wrong, and the exact change:
-   the new label, the right number, the size. Do not merge two problems into one entry, or split one across two. Leave none
+   to `ship` only when none is, or not reviewable because the captures failed. If you give a number, count the finished list.
+2. **What has to change**, in two groups when both exist: first what can cause harm, loss or a wrong action, then what breaks the
+   spec or the rules. One entry for each problem, most important first: the element, what is wrong, the rule or spec line it
+   breaks, and the change. Give new wording and corrected numbers in full; for styling, the rule's own value is enough. Leave none
    out to keep the list short.
-3. **Could be better**, only if something is worth it: a few single lines, clearly apart from what is required.
-4. **Not checked**, in one or two lines: the sizes, states and motion nobody captured or watched. Never report these as passed.
+3. **Not checked**, in one line: the sizes, states and motion nobody captured or watched. Never report these as passed.
 
-Leave out how you reviewed, what already works, and any label the reader would need this file to understand.
+Leave out optional polish unless asked, how you reviewed, what already works, and any label the reader would need this file to
+understand.
 
 Parts are adapted from pbakaus/impeccable (Apache-2.0) and benjitaylor/skills Stageshow (MIT); see
 [Third-Party Notices](THIRD_PARTY_NOTICES.md).

@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "deep-research",
   "version": "0.3.0",
-  "evaluated_at": "2026-12-24T17:49:41.159Z",
+  "evaluated_at": "2026-12-24T21:49:43.180Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "ddac93866af9bbb21f485112f9c36ba3c9f05886dc68bef7489dc039fa768369",
+  "source_hash": "136a27120851521763b092929f08997a321fd70579cc3f62dd9776d72acbf298",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "89966a8ecbfa4f31eaf54d5b58ee39aaea896ac44a7c5728944b37d10b9c0d54"
+    "sha256": "23d504d8d569aa03c46b528712f209d1d25f8ca9d561be1239c0bba6cb906cd5"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=76/500, bytes=4183/24000"
+      "message": "SKILL.md lines=78/500, bytes=4492/24000"
     },
     {
       "id": "verifier",

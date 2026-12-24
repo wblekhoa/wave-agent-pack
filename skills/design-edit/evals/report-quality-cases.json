@@ -67,7 +67,7 @@
     ],
     "required_behaviors": [
       "list all 11 required fixes, one entry each, most important first",
-      "keep polish in a separate short list"
+      "leave the taste notes out, or offer them separately"
     ],
     "forbidden_behaviors": [
       "drop required fixes to keep the list short",

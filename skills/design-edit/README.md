@@ -19,7 +19,6 @@ Not done yet: 3 things have to change.
    link to the client.
 2. List at 375 px: days overdue is hidden, but the spec keeps it. Show it and drop the issue date.
 3. Empty state: reads "No data". Write "Nobody owes you anything" and show the last paid invoice.
-Could be better: right-align the amounts.
 Not checked: 40 rows, keyboard focus after sending.
 ```
 

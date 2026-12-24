@@ -32,7 +32,7 @@ Decisions
 
 Navigation: Timer, Invoices, Clients, Reports. Tab bar at the narrowest size
 Sending fails: the invoice stays a draft, with "Try again" on it
-Open: do clients want their own page? Nobody has asked them, so it is left out
+Open: do clients want to pay from their own page? Default: a link in the invoice email, no account (assumed)
 ```
 
 ## Install

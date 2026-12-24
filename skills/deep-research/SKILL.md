@@ -40,6 +40,7 @@ never as proof.
 - Never invent a URL, version, benchmark or quote. Open a source before you cite it.
 - Compare conflicting sources on scope, version and date for that one claim. An unresolved material conflict blocks **Adopt**.
 - Do not expose secrets or aggregate sensitive information about private people. Research is read-only.
+- Check the version the project runs for open security problems and for the end of its support, against how it is really exposed.
 
 ### 4. Decide
 
@@ -62,14 +63,15 @@ labeled as one. Stop when more searching is unlikely to change the answer.
 
 ## Output contract
 
-Answer first, then only what supports it:
+Answer first, then only what supports it. Aim for a page:
 
-1. **The decision** in one or two sentences, in the user's terms, and how sure you are.
-2. **Why**: the few facts that decide it, from the project and from sources, each with its link or file and line next to it. Give
-   the date when a fact can change.
-3. **What to do now**: the smallest next step, what it changes, and the check that shows it worked.
-4. **What would change this answer.**
-5. **Not verified**: anything that matters and that you could not check.
+1. **The decision** in one or two sentences, in the user's terms.
+2. **Do this today**, only if the project is at risk right now whatever is decided.
+3. **Why**: the few facts that decide it, from the project and from sources, each with its link or file next to it. Give the date
+   when a fact can change.
+4. **Next step**: the smallest one, the check that shows it worked, the way back, and the known weakness of what you recommend.
+5. **Not verified, and what would change this answer**: two or three lines together.
 
-Say each thing once. Compare options in a table only when two or more are still in play, and dismiss the others in a line. Leave
-out the research process, a list of everything read, and fallback plans nobody asked for.
+Choose the simplest option that covers every constraint, even when a cleverer one saves a step. Say each thing once. Compare in a
+table only when two or more options are still in play, and dismiss the others in a line. Leave out the research process, facts that
+do not affect this project, and fallback plans nobody asked for.
