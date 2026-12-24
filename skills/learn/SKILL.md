@@ -60,7 +60,8 @@ default. One row per concept:
 ```
 
 - Steps go 1, 3, 7, 21, 60 days. A new concept that passed starts at 1, and "next" is today plus the step.
-- In a review the first answer counts: correct moves the row one step up, wrong sends it back to 1. At 60 it stays at 60.
+- In a review the first answer counts: correct moves the row one step up, wrong sends it back to 1, partly
+  correct keeps the same step. At 60 it stays at 60.
 - "Deferred" gets 1 day. "Read" gets 3 days.
 
 To review, take the rows whose "next" is today or earlier, oldest first, five at most. Quiz as in step 4, without explaining first,

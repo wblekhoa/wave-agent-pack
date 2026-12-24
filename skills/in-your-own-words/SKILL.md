@@ -41,7 +41,7 @@ In the middle of a task, put one line first: what is done so far, and whether it
 
 End your turn and wait. Saying the task back is not approval to start it.
 
-- The user corrects a point: restate only that point in one sentence, then continue with the corrected reading. If work was
-  already done on the wrong reading, name what has to change.
+- The user corrects a point: restate only that point in one sentence. If work was already done on the wrong reading, name what
+  has to change. Then start or continue the work, unless the user asked to confirm first.
 - The user confirms: continue with the work they asked for, inside what part 3 leaves alone.
 - The correction opens a choice only the user can make: ask that one question.

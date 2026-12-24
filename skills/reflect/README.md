@@ -23,7 +23,8 @@ Kept: 2
    [importer] When a file has more than 50,000 rows: read it in parts. Because loading it whole ran out of memory.
    Seen: 2026-03-04, npm run import -- big.csv
    from: the first version crashed on the large file
-Proposed checks and instructions: a test that imports one row at 23:30, so shifted dates fail before release
+Proposed checks and instructions: tests/importer.test.js, a test that imports one row at 23:30, so shifted dates
+  fail before release
 Dropped: the renamed variable (visible in the code), the network timeout (happened once)
 Not covered: none
 

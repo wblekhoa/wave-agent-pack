@@ -12,7 +12,7 @@ included.
 ## Ali Abdaal
 
 - Source: the video "How to Learn So Fast People Assume You're Naturally Gifted (with AI)", 2026-10-10,
-  https://www.youtube.com/@aliabdaal
+  https://www.youtube.com/watch?v=szVXpM7VVMg
 - Influence: predict before the explanation, take small pieces, and compare with something familiar
 
 The upstream licence and copyright notices remain authoritative for their projects.

@@ -84,7 +84,7 @@ Kept: <number>
 1. new | update | replace - <file>
    <the exact entry>
    from: <what happened in this session>
-Proposed checks and instructions: <each with what it would stop, or "none">
+Proposed checks and instructions: <each with its file, what it would stop and, for an instruction, the exact line, or "none">
 Dropped: <each with a short reason, or "none">
 Not covered: <parts of the session you could not see, or "none">
 ```

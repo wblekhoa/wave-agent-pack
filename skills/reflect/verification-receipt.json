@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "reflect",
   "version": "0.1.0",
-  "evaluated_at": "2026-12-24T12:06:50.900Z",
+  "evaluated_at": "2026-12-24T12:08:46.706Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "5bf730879c423445d614df10266e8d18d6e6f6164ceddf4f879e1b4dbe51ab50",
+  "source_hash": "80adf8dc4af0a599b392468ea88d4d1edd119398f250959a7dd5c091bc913a4e",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "49dbd308efe2a16f8927f394218546f9a45edc234899af47b6e01bd46c722a03"
+    "sha256": "bcd756cf4546950d3181bf5f4700488044d57192c903b2e367aba843a12e58b4"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=91/500, bytes=4346/24000"
+      "message": "SKILL.md lines=91/500, bytes=4396/24000"
     },
     {
       "id": "verifier",

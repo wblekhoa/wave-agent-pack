@@ -18,12 +18,12 @@ The kind of answer to expect (illustrative, invented product, shortened):
 
 ```text
 What this is for: it lets people who work alone send invoices without learning bookkeeping.
-What you want: to stop being the messenger. Every month your accountant asks and you copy numbers by hand.
+What you want: to stop being the messenger between this app and your accountant.
   The export matters only if the accountant can use it without asking you again.
 What I will leave alone: how invoices look and are numbered. I will not decide who else may see the numbers.
 Where I may be wrong:
-- I assume once a month is enough, because you mentioned no other rhythm
-- I assume a spreadsheet file, not access for the accountant
+- I assume a file you send, not a login for the accountant, because you said "export"
+- I assume all invoices, because you did not name a period
 
 I'll wait for your corrections.
 ```

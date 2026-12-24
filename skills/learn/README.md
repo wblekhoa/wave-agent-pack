@@ -8,18 +8,23 @@ Not for: quick facts, writing documentation, or explaining a change in the middl
 ## Example
 
 ```text
-It works now, but teach me why the cache gave old prices. Then quiz me.
+It works now, but teach me how caching works. Then quiz me.
 ```
 
 The kind of answer to expect (illustrative, invented product, shortened):
 
 ```text
-Agent: A cache keeps a copy so the next read is fast. The copy does not know that the original changed.
+Agent: First, in a sentence or two: what do you think a cache does?
+
+You: it makes pages load faster?
+
+Agent: Right about the effect. What is missing is how: a cache keeps a copy, so the next read is fast. The copy does
+  not know that the original changed.
   In your shop, the price page read a copy made before you saved the new price.
   It is like a printed menu: the kitchen can change the price, the paper cannot.
   "Next" for the next piece, or ask me anything.
 
-You: next, and quiz me
+You: no questions, quiz me
 
 Agent: You save a new price, and the cache keeps copies for 10 minutes. What does a visitor see right after, and why?
 
