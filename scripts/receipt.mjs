@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Writes and checks skills/<name>/verification-receipt.json with this repository alone (WAP-VER-008).
-//   node scripts/receipt.mjs check [name...]   exit 1 when a receipt is missing, stale or not PASS
+//   node scripts/receipt.mjs check [name...]   run every check again and compare it with the receipt; exit 1 on any problem.
+//                                              Without names it also compares the folders with the README list.
 //   node scripts/receipt.mjs write <name...>   run every check, then write the receipt
+// A receipt is written by whoever changed the package: it catches a forgotten change, not a forger.
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -27,6 +29,11 @@ export function listFiles(root, base = "") {
   }
   // The receipts written before this tool sort names this way; a fixed locale keeps the hash equal on every machine.
   return base ? files : files.sort((a, b) => a.localeCompare(b, "en"));
+}
+
+// Named by `check`, because the receipt says nothing about what is inside them.
+export function leftovers(root) {
+  return fs.readdirSync(root, { recursive: true }).filter((file) => IGNORED.has(path.basename(file))).sort();
 }
 
 export function sourceHash(root) {
@@ -132,19 +139,34 @@ export function buildReceipt(root, name, now = new Date()) {
 }
 
 export function checkReceipt(root, name) {
-  const file = path.join(root, RECEIPT);
-  if (!fs.existsSync(file)) return ["receipt is missing"];
-  const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const file of ["skill-package.json", RECEIPT]) {
+    if (!fs.existsSync(path.join(root, file))) return [`${file} is missing`];
+  }
+  const receipt = JSON.parse(fs.readFileSync(path.join(root, RECEIPT), "utf8"));
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "skill-package.json"), "utf8"));
   const problems = [];
   if (receipt.name !== name || receipt.version !== manifest.version) problems.push("receipt names another package or version");
   if (receipt.source_hash !== sourceHash(root)) problems.push("package files changed after the receipt was written");
   if (receipt.package_status !== "PASS") problems.push(`package_status is ${receipt.package_status}`);
+  for (const check of runChecks(root, name).checks) if (check.status !== "PASS") problems.push(`${check.id}: ${check.message}`);
   return problems;
 }
 
+// Every folder counts, with or without a manifest: a package that lost its manifest must fail, not disappear.
+export function packageNames(skills) {
+  return fs.readdirSync(skills, { withFileTypes: true }).filter((entry) => !entry.isFile()).map((entry) => entry.name).sort();
+}
+
+export function listProblems(names, readme) {
+  const listed = new Set([...readme.matchAll(/\]\(skills\/([^/)]+)\/README\.md\)/g)].map((match) => match[1]));
+  return [
+    ...[...listed].filter((name) => !names.includes(name)).map((name) => `README lists ${name}, but skills/${name} does not exist`),
+    ...names.filter((name) => !listed.has(name)).map((name) => `README does not list skills/${name}`),
+  ];
+}
+
 function main([command, ...names]) {
-  const all = fs.readdirSync(SKILLS).filter((name) => fs.existsSync(path.join(SKILLS, name, "skill-package.json")));
+  const all = packageNames(SKILLS);
   const unknown = names.filter((name) => !all.includes(name));
   if (!["check", "write"].includes(command) || unknown.length || (command === "write" && !names.length)) {
     console.error(unknown.length ? `Unknown package: ${unknown.join(", ")}` : "Usage: receipt.mjs check [name...] | write <name...>");
@@ -163,10 +185,18 @@ function main([command, ...names]) {
         continue;
       }
       fs.writeFileSync(path.join(root, RECEIPT), `${JSON.stringify(receipt, null, 2)}\n`);
+      console.log(`${name} receipt written`);
+      continue;
     }
     const problems = checkReceipt(root, name);
     failed ||= problems.length > 0;
     console.log(`${name} receipt ${problems.length ? `FAIL: ${problems.join("; ")}` : "PASS"}`);
+    for (const file of leftovers(root)) console.log(`  note: not covered by the receipt: ${file}`);
+  }
+  if (command === "check" && !names.length) {
+    const problems = listProblems(all, fs.readFileSync(path.join(SKILLS, "..", "README.md"), "utf8"));
+    failed ||= problems.length > 0;
+    console.log(`README list ${problems.length ? `FAIL: ${problems.join("; ")}` : "PASS"}`);
   }
   return failed ? 1 : 0;
 }

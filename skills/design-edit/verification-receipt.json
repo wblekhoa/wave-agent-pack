@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "design-edit",
   "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:41:49.415Z",
+  "evaluated_at": "2026-12-24T11:48:13.085Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "5e293bd483f4e65d4ca48da1bf5e17d7c770205cfa6ab129de9f701fbfdf02ac",
+  "source_hash": "e8bcc6abae17a2b0e4e5705f593d1231686efa0490f39025f407efefb54ae24b",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "a923804c61f2f61375dc68aa2cb4327e9f661069ef29b0bf3bb6bf248077a3a1"
+    "sha256": "6cdc1b17c09366ae810fd116dfd89880de43d7cb14e54dda18b322ce00dd6ab5"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -39,7 +39,7 @@
     {
       "id": "provenance",
       "status": "PASS",
-      "message": "kind=derived, sources=1; every source is named in THIRD_PARTY_NOTICES.md"
+      "message": "kind=derived, sources=2; every source is named in THIRD_PARTY_NOTICES.md"
     },
     {
       "id": "public-safety",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=65/500, bytes=3948/24000"
+      "message": "SKILL.md lines=68/500, bytes=4095/24000"
     },
     {
       "id": "verifier",

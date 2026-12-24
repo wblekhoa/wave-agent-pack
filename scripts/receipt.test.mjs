@@ -5,7 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildReceipt, checkReceipt, frontmatter, listFiles, runChecks, sourceHash } from "./receipt.mjs";
+import {
+  buildReceipt, checkReceipt, frontmatter, leftovers, listFiles, listProblems, packageNames, runChecks, sourceHash,
+} from "./receipt.mjs";
 
 const source = fileURLToPath(new URL("../skills/deep-research/", import.meta.url));
 const NAME = "deep-research";
@@ -35,12 +37,35 @@ test("a changed file makes the receipt stale, a rewrite makes it current", (t) =
   assert.deepEqual(checkReceipt(root, NAME), []);
 });
 
+test("check runs the checks again instead of trusting the stored PASS", (t) => {
+  const root = copyPackage(t);
+  const file = path.join(root, "verification-receipt.json");
+  fs.writeFileSync(path.join(root, "evals", "verify.mjs"), "throw new Error('broken verifier');\n");
+  const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
+  fs.writeFileSync(file, JSON.stringify({ ...receipt, source_hash: sourceHash(root) }));
+  assert.match(checkReceipt(root, NAME).join(), /^verifier: /);
+});
+
+test("a folder that lost its manifest or receipt fails, and a missing or unlisted package is named", (t) => {
+  const root = copyPackage(t);
+  fs.rmSync(path.join(root, "verification-receipt.json"));
+  assert.deepEqual(checkReceipt(root, NAME), ["verification-receipt.json is missing"]);
+  fs.rmSync(path.join(root, "skill-package.json"));
+  assert.deepEqual(packageNames(path.dirname(root)), [NAME]);
+  assert.deepEqual(checkReceipt(root, NAME), ["skill-package.json is missing"]);
+  const link = (name) => `[x](skills/${name}/README.md)`;
+  assert.deepEqual(listProblems(["a", "b"], link("a") + link("b")), []);
+  assert.deepEqual(listProblems(["a", "b"], link("a") + link("c")),
+    ["README lists c, but skills/c does not exist", "README does not list skills/b"]);
+});
+
 test("tool leftovers do not change the file list", (t) => {
   const root = copyPackage(t);
   const before = listFiles(root);
   fs.mkdirSync(path.join(root, "__pycache__"));
   fs.writeFileSync(path.join(root, "__pycache__", "x.pyc"), "x");
   assert.deepEqual(listFiles(root), before);
+  assert.deepEqual(leftovers(root), ["__pycache__"]);
 });
 
 test("a home path, a broken link and an unnamed source each fail their own check", (t) => {

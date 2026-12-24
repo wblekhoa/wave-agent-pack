@@ -7,8 +7,39 @@
 - Adapted: the reviewer contract in `SKILL.md` (evidence before review, a derived four-word disposition, at most 8 material
   fixes, a `keep` line, a verdict pass over the fixes)
 - Changes: rewritten as a single portable workflow; added the user walk, the lookalike check, promises kept or missed, the
-  `for_a_human` and `not_checked` fields, and the limit of 2 review rounds
+  `for_a_human` field, and the limit of 2 review rounds
 
 The upstream NOTICE file credits platform design references and fonts. None of that material is included here.
+
+## benjitaylor/skills, Stageshow
+
+- Source: https://github.com/benjitaylor/skills/tree/299140f/stageshow
+- License: MIT, Copyright (c) 2026 Benji Taylor
+- Adapted: the `not_checked` list, which names what nobody tested instead of implying that it passed
+- Changes: rewritten as one field of the reviewer contract. No Stageshow code is included
+
+```text
+MIT License
+
+Copyright (c) 2026 Benji Taylor
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 The rest of this package is licensed under MIT; see [LICENSE](LICENSE).

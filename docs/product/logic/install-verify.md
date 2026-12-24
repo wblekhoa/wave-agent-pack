@@ -36,14 +36,14 @@ workflow.
 | WAP-VER-005 | CI runs every `skills/*/evals/verify.mjs` on pushes to `main`, pull requests and manual dispatch, and fails when no verifier exists. | live | `.github/workflows/verify.yml` |
 | WAP-VER-006 | A package's storage helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). The `audit-mac-storage` scanner writes only the report named by `--out`. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` |
 | WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |
-| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
+| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. `check` runs every package check again, fails a folder without a manifest or receipt, and fails when the folders and the README list differ. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
 
 ## States and transitions
 | State | Trigger | Next state | Edge case |
 |---|---|---|---|
 | package changed | edit any file under `skills/<name>/` | receipt stale | the receipt hashes every package file except itself |
 | receipt stale | `node scripts/receipt.mjs write <name>` | receipt current | a changed package must raise its version, or installs owned by the private installer refuse to update |
-| receipt current | push / pull request | CI green or red | CI runs the verifiers only; it does not check receipt hashes |
+| receipt current | push / pull request | CI green or red | CI runs the verifiers only; it does not check receipts. A receipt is self-issued and does not stop a forger |
 
 ## Fixed vs flexible
 - Fixed: the five adapters; balanced 20-case trigger set; no private markers in portable text; CI runs every verifier.

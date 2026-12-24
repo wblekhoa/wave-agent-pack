@@ -62,3 +62,6 @@ The reviewer returns these fields in this order:
 A `partial` or `unresolved` fix never becomes `ship`.
 
 **Done when** the disposition is `ship`, or the remaining fixes are handed to the person who decides, and `not_checked` is stated.
+
+Parts are adapted from pbakaus/impeccable (Apache-2.0) and benjitaylor/skills Stageshow (MIT); see
+[Third-Party Notices](THIRD_PARTY_NOTICES.md).

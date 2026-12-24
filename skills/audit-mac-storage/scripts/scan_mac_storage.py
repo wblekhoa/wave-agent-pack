@@ -185,7 +185,9 @@ def next_step(tree):
     if tree['locked']:
         return 'leave: locked'
     if tree['missing']:
-        return 'prune: the folder is already gone'
+        # A missing folder is also what an unplugged drive or a moved folder looks like, so never call it gone.
+        kept = '' if tree['branch'] else '; its detached commit may be kept only by this record'
+        return f'user decides: folder not found, it may be moved or on an unmounted drive{kept}'
     if tree['inUse']:
         return 'leave: a running process works in it'
     if tree['inUse'] is None:
@@ -215,16 +217,20 @@ def parse_worktrees(text):
     return rows[1:]
 
 
-def scan_worktrees(repo, timeout, folders):
+def scan_worktrees(repo, timeout, folders, unreadable):
     rows = []
-    for tree in parse_worktrees(git(repo, 'worktree', 'list', '--porcelain') or ''):
+    listed = git(repo, 'worktree', 'list', '--porcelain')
+    if listed is None:
+        unreadable.append(f'worktrees of {repo}')
+    for tree in parse_worktrees(listed or ''):
         path = Path(tree['path'])
         real = os.path.realpath(path)
         tree.update(repo=str(repo), missing=not path.exists(), error=False, dirty=0, ignored=0, onRemote=False,
                     kib=0, note='',
                     inUse=None if folders is None else any(f == real or f.startswith(real + '/') for f in folders))
         if not tree['missing']:
-            status = git(path, 'status', '--porcelain', '--ignored')
+            # Named explicitly: with status.showUntrackedFiles=no in the user's config, new files would not show.
+            status = git(path, 'status', '--porcelain', '--ignored', '--untracked-files=normal')
             remote = git(path, 'branch', '-r', '--contains', 'HEAD')
             lines = (status or '').splitlines()
             tree['error'] = status is None or remote is None
@@ -241,15 +247,26 @@ def scan(days, timeout, repo_roots):
     versions = HOME / '.local/share/claude/versions'
     snapshots = run('tmutil', 'listlocalsnapshots', '/')
     folders = process_folders() if repo_roots else None
+    unreadable = []
+    in_use = versions_in_use(versions) if versions.is_dir() else None
+    if versions.is_dir() and in_use is None:
+        unreadable.append('Claude Code versions in use')
+    worktrees = []
+    for root in (Path(name).expanduser() for name in repo_roots):
+        if not root.is_dir():
+            unreadable.append(f'--repos folder {root}: not a folder')
+            continue
+        for repo in find_repos(root):
+            worktrees += scan_worktrees(repo, timeout, folders, unreadable)
     return {
         'at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
         'classes': CLASSES,
         'groups': scan_groups(timeout),
-        'oldClaudeVersions': old_versions(versions, versions_in_use(versions) if versions.is_dir() else None),
+        'oldClaudeVersions': old_versions(versions, in_use),
         'oldTranscripts': old_transcripts(HOME / '.claude/projects', days),
         'localSnapshots': None if snapshots is None else sum(l.startswith('com.apple') for l in snapshots.splitlines()),
-        'worktrees': [row for root in repo_roots for repo in find_repos(Path(root).expanduser())
-                      for row in scan_worktrees(repo, timeout, folders)],
+        'worktrees': worktrees,
+        'unreadable': unreadable,
         'disk': disk_free(),
     }
 
@@ -281,6 +298,10 @@ def print_report(report, days):
         for tree in sorted(report['worktrees'], key=lambda t: -(t['kib'] or 0)):
             print(f"  {show_size(tree['kib'], tree['note']):>18}  {tree['path']}  "
                   f"[{tree['branch'] or 'detached'}] next: {tree['next']}")
+    if report['unreadable']:
+        print('\n[unknown] Could not be read, so nothing is claimed about:')
+        for item in report['unreadable']:
+            print(f'  {item}')
 
 
 def main(argv=None):

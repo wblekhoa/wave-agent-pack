@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "audit-mac-storage",
   "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:41:49.624Z",
+  "evaluated_at": "2026-12-24T11:48:12.767Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "827e04ab03205d05e44b20d7ebb9bc71960e71952b357d1dcfb0f8a913bc1d0b",
+  "source_hash": "70861fee2684edb97625438ac7c369b3cef891a47c69832acd5dee860918a8e1",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "42c7b1835dab8a133f08ff5f6adf8ae2187815b6fa0f484f8cb2a762e95aa73c"
+    "sha256": "8c6f084d51bd4fb684460870ba01a81640161fe1a575d51aff28c8bd6b2f52e4"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=87/500, bytes=4994/24000"
+      "message": "SKILL.md lines=100/500, bytes=5974/24000"
     },
     {
       "id": "verifier",

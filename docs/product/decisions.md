@@ -19,10 +19,12 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
 - **Decision**:
   - Add ux-architecture, ui-design-contract, design-edit, persona-walkthrough, owner-elicitation, reality-check, handoff
     and audit-mac-storage at 0.1.0. Each is rewritten for any project and any runtime, without private tools or rules.
-  - Four of them adapt an MIT-licensed project and one adapts an Apache-2.0 project. Those five ship the full licence text
-    and a list of changes; their manifests say `derived`.
+  - Four of them adapt an MIT-licensed project and one adapts an Apache-2.0 project and a second MIT project. Those
+    five ship the full licence texts and a list of changes; their manifests say `derived`.
   - `scripts/receipt.mjs` writes and checks `verification-receipt.json` with this repository alone, so WAP-VER-008 is live.
-    Receipts of the two older packages were written by the earlier private tool and pass the new check unchanged.
+    `check` runs every check again and compares the folders with the README list. Receipts are self-issued: they catch a
+    forgotten change, not a forger. Receipts of the two older packages were written by the earlier private tool and pass
+    the new check unchanged.
   - Examples in the READMEs are real output or labelled illustrative. Install commands are only those that were run.
 - **Not changed**: `scripts/gate.sh` and the CI workflow. CI runs the new verifiers, but not the receipt check or its tests.
 - **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`, `node --test scripts/receipt.test.mjs`.

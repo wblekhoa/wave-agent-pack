@@ -13,7 +13,7 @@ This skill judges. It never deploys, publishes or tags.
 
 ## Do not use it when
 
-- Work is still in progress, or nothing has been reviewed yet. Review the change first.
+- Work is still in progress. Finish and review the change first.
 - The change is documentation only, or a throwaway experiment.
 - Someone wants a grade. This skill never scores quality.
 

@@ -52,4 +52,4 @@ agent follows them. Start a fresh session, then try one request that should trig
 
 ## License
 
-MIT, with parts adapted under Apache-2.0. See [LICENSE](LICENSE) and [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+MIT, with parts adapted from an Apache-2.0 project and an MIT project. See [LICENSE](LICENSE) and [Third-Party Notices](THIRD_PARTY_NOTICES.md).

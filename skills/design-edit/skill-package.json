@@ -8,12 +8,17 @@
   },
   "provenance": {
     "kind": "derived",
-    "statement": "Portable rewrite of a private skill whose reviewer contract was adapted from the Apache-2.0 source below; the changes are listed in THIRD_PARTY_NOTICES.md.",
+    "statement": "Portable rewrite of a private skill whose reviewer contract was adapted from the two sources below; the changes are listed in THIRD_PARTY_NOTICES.md.",
     "sources": [
       {
         "url": "https://github.com/pbakaus/impeccable",
         "license": "Apache-2.0",
         "contribution": "the reviewer contract: evidence first, a derived four-word disposition, at most 8 fixes, a keep line, and a verdict pass"
+      },
+      {
+        "url": "https://github.com/benjitaylor/skills",
+        "license": "MIT",
+        "contribution": "the not_checked list from the Stageshow skill"
       }
     ]
   },

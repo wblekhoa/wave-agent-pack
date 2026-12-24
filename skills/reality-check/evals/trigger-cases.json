@@ -95,7 +95,7 @@
     "category": "unfinished-work",
     "prompt": "The sync feature is half written. Is my approach sane so far?",
     "expected": "DO_NOT_USE",
-    "rationale": "Work is still in progress and nothing is reviewed."
+    "rationale": "Work is still in progress, so no release is being decided."
   },
   {
     "id": "skip-docs-only",

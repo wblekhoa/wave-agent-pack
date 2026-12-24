@@ -105,7 +105,9 @@ class Worktrees(TempHome):
             (tree(), 'remove: plain git worktree remove'),
             (tree(ignored=2), 'remove: plain git worktree remove; 2 ignored entries go too'),
             (tree(locked=True, missing=True), 'leave: locked'),
-            (tree(missing=True), 'prune: the folder is already gone'),
+            (tree(missing=True), 'user decides: folder not found, it may be moved or on an unmounted drive'),
+            (tree(missing=True, branch=None), 'user decides: folder not found, it may be moved or on an unmounted drive; '
+                                              'its detached commit may be kept only by this record'),
             (tree(inUse=True, dirty=3), 'leave: a running process works in it'),
             (tree(inUse=None), 'review: running processes could not be listed'),
             (tree(error=True), 'review: git could not read it'),
@@ -140,12 +142,19 @@ class Worktrees(TempHome):
         git('init', '-q', str(repo))
         git('-C', str(repo), 'commit', '-q', '--allow-empty', '-m', 'start')
         git('-C', str(repo), 'worktree', 'add', '-q', '-b', 'topic', str(linked))
+        git('-C', str(repo), 'config', 'status.showUntrackedFiles', 'no')  # must not hide the new file
         (linked / 'draft.txt').write_text('unsaved')
         before = listing(self.root)
-        rows = scan.scan_worktrees(repo, 30, [])
+        rows = scan.scan_worktrees(repo, 30, [], [])
         self.assertEqual([(r['branch'], r['dirty'], r['onRemote'], r['next']) for r in rows],
                          [('topic', 1, False, 'user decides: 1 uncommitted change(s)')])
         self.assertEqual(listing(self.root), before)
+
+    def test_failed_list_is_reported_not_empty(self):
+        unreadable = []
+        with mock.patch.object(scan, 'run', return_value=None):
+            self.assertEqual(scan.scan_worktrees(self.root, 30, [], unreadable), [])
+        self.assertEqual(unreadable, [f'worktrees of {self.root}'])
 
 
 class CommandLine(TempHome):
@@ -172,6 +181,13 @@ class CommandLine(TempHome):
         self.assertIn('npm cache', out)
         self.assertIn('could not be listed', out)
         self.assertEqual(listing(self.root), before)
+
+    def test_what_could_not_be_read_is_named(self):
+        (self.root / '.local/share/claude/versions').mkdir(parents=True)
+        _, out, _ = self.call('--repos', str(self.root / 'typo'))
+        self.assertIn('[unknown]', out)
+        self.assertIn('Claude Code versions in use', out)
+        self.assertIn(f"{self.root / 'typo'}: not a folder", out)
 
     def test_out_is_the_only_file_written(self):
         report = self.root / 'report.json'

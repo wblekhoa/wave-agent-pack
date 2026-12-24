@@ -72,6 +72,9 @@ PROPOSED. Build on it only as "default chosen by the assistant, not confirmed", 
 Stop when every important item is DECIDED, or when the owner says it is enough. Small unanswered items keep your proposed
 default under the label above. Then build.
 
+If the owner stops while an important item is still OPEN, build only the parts that do not depend on it, and list the parts that
+wait. Never spend money or commit to others on an OPEN or PROPOSED item.
+
 ## Output contract
 
 At the end of each round, report:

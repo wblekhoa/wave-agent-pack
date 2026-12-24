@@ -23,7 +23,11 @@ Decided already: the app is iPhone only (from your first message)
    c. Order ahead and skip the queue. Risk: the counter has to keep up
    d. New: regulars name a drink on the board. Risk: hard to measure
    e. Something else
-2. Who pays for the free coffee, and up to how much a month? Is picking an amount here the go-ahead?
+2. How much may free coffee cost you each month? (pick one; say if picking is also the go-ahead to spend it)
+   a. Up to $50 (recommended for the first month). Risk: may be too small to notice
+   b. Up to $200. Risk: spent before you know that it works
+   c. Nothing yet: test with ten regulars first. Risk: slower to learn from
+   d. Something else
 3. What did I not ask about that matters to you?
 ```
 

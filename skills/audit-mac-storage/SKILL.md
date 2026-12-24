@@ -23,19 +23,27 @@ The scanner only reads. The one file it writes is the report named by `--out`. R
 
 - `timeout` means the size is unknown, not zero.
 - `at least` means macOS refused access to part of the folder.
+- `[unknown]` lists what could not be read. Report it as unknown, never as nothing found.
 - `inside X` means the size is already counted in X. Do not add the two, and remember that deleting X deletes both.
 
 ## 2. Classes and the only safe action for each
 
 | Class | Examples | Safe action |
 |---|---|---|
-| `cache` | `~/.cache`, `~/Library/Caches`, npm, pip, uv, browser test binaries, Xcode DerivedData | Delete after the user picks it. Say what has to download or rebuild. |
-| `app` | Docker, Android SDK, Ollama models, iOS simulators | Use the tool's own cleanup, such as `docker system df` and then a prune, or `xcrun simctl delete unavailable`. Otherwise the user uninstalls the app. |
+| `cache` | `~/.cache`, `~/Library/Caches`, npm, pip, uv, browser test binaries, Xcode DerivedData | Delete after the user picks it, with the tool's own clean command when it has one. Say what has to download or rebuild. |
+| `app` | Docker, Android SDK, Ollama models, iOS simulators | Use the tool's own cleanup: `xcrun simctl delete unavailable`, or for Docker `docker system df`, then `docker system prune`. Otherwise the user uninstalls the app. |
 | `versions` | Old Claude Code versions | Only the versions the scanner lists. It keeps the newest, the one the launcher points to and any that is running. |
 | `state` | Agent transcripts, Codex home, iPhone backups | Never on age or size alone. Name what is lost. The user deletes backups in Finder. |
 | `worktree` | Linked git worktrees | Follow the scanner's `next` step, below. |
 | `trash` | `~/.Trash` | The user empties it. |
 | `review` | Time Machine local snapshots, anything unknown | Report only. macOS frees local snapshots by itself under pressure. |
+
+Two traps in the first rows:
+
+- A cache folder can hold a login. `~/.cache/huggingface/token` is one, so clean the models inside it, not the whole folder, and look
+  before you delete any other cache folder.
+- Docker volumes hold databases. Never add `--volumes` to a prune. If the user wants volumes gone, list them and remove only the
+  ones they name.
 
 For `~/.codex`, use the `audit-codex-storage` skill if it is installed. Without it, report the size and stop there.
 
@@ -44,16 +52,21 @@ included, and say that old sessions can no longer be resumed afterwards.
 
 ## 3. Worktrees
 
-Run `git fetch --all` in the repository first, after asking: the scanner reads the remote branches as they were last fetched.
+Run `git fetch --all --prune` in the repository first, after asking: the scanner reads the remote branches as they were last
+fetched, and `--prune` drops the ones deleted on the server.
 
 | `next` starts with | Do this |
 |---|---|
 | `leave` | Nothing. It is locked, or a running process works in it. |
 | `review` | Inspect by hand. Never remove. |
-| `prune` | The folder is already gone. `git worktree prune` clears the record. |
-| `user decides` | It has uncommitted changes, or commits that no branch keeps. List them and let the user choose. |
-| `push first` | The branch is on no remote. Push it if the user agrees, confirm it with `git ls-remote`, then remove. |
+| `user decides` | It has uncommitted changes, commits that no branch keeps, or a folder that was not found. Show the facts and let the user choose. |
+| `push first` | The branch is on no remote. Push it if the user agrees, confirm it with `git ls-remote`, then follow the `remove` row. |
 | `remove` | `git worktree remove <path>`, without `--force`. If ignored files are listed, show them first; a local `.env` goes too. |
+
+When a folder was not found, ask first whether it was moved or sits on a drive that is not connected. `git worktree repair` fixes a
+moved one. Only if the user says it is gone: run `git worktree prune --dry-run -v`, show the list, then `git worktree prune`. It
+clears every missing worktree of that repository that is not locked, not only the one you asked about. If the record is detached,
+offer to keep its commit on a new branch first.
 
 If git refuses a plain remove, report why. Forcing it is the user's decision.
 

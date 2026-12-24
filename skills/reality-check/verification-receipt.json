@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "reality-check",
   "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:41:49.539Z",
+  "evaluated_at": "2026-12-24T11:48:13.150Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "1dd7122cfe4ab118f8bd4a5033059242d99d96d8ccda91fbcb69e40641ef1c34",
+  "source_hash": "844fda60faa120b62e57cf83b69f0f8c032d9ec060b77cd4bb266715634a99ec",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "21132695bd2b41cca0eab18d5289aec248852cd6c820a096e5ee93e78b3f1b1f"
+    "sha256": "de78a6f4e7d52bdc8e8525ae860f36acdfb6017219db1a2d22ca8cd6e9e8e672"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=79/500, bytes=4815/24000"
+      "message": "SKILL.md lines=79/500, bytes=4792/24000"
     },
     {
       "id": "verifier",

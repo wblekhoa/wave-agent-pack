@@ -62,7 +62,7 @@ and app homes.
 | [Audit Mac Storage](skills/audit-mac-storage/README.md) | when the disk is almost full | "What is safe to clean on this Mac?" | "[cache] 353.0 MiB npm cache. [state] 494.0 MiB Codex home, never delete on age or size alone." Then it asks. |
 | [Audit Codex Storage](skills/audit-codex-storage/README.md) | when Codex itself takes too much | "My Codex folder is huge. What is using it?" | What grew, what is still in use, and a plan that changes nothing until you approve each item. |
 
-## Check a skill
+## Verify
 
 Every skill ships its own checks: 20 requests that should or should not trigger it, 8 situations that define a good answer, and tests
 for any script. From the clone, with Node.js (tested with 22) and, for the two storage skills, Python 3:
@@ -73,18 +73,22 @@ node skills/owner-elicitation/evals/verify.mjs
 node scripts/receipt.mjs check
 ```
 
-The first command checks one skill. The second compares every file of every skill with its `verification-receipt.json`, so a changed
-copy shows up, and runs all the checks again. A pass means the skill is complete and unchanged. It does not prove that an agent will
-follow it, or that every runtime will find it.
+The first command checks one skill. The second runs all the checks of every skill again and compares its files with
+`verification-receipt.json`, so a forgotten change shows up. We write the receipts ourselves: they do not protect you from someone who
+changes a skill and its receipt together, so clone from this repository. A pass does not prove that an agent will follow a skill, or
+that every runtime will find it.
 
-## What you can rely on
+## Publication policy
 
 - No private paths, secrets or company policy in any skill.
 - Every skill names its owner, origin, licence and version in `skill-package.json`.
 - A skill that reads your machine only reads. Cleaning needs your answer, item by item.
 - `skills/` is the original. Installed folders are copies.
+- A new or changed skill is published only after its checks pass and its receipt is written again.
+- A skill moves to its own repository only when it gets its own maintainers, security policy, runtime, release rhythm or way to
+  contribute.
 
 ## License
 
-[MIT](LICENSE). Design Edit also contains parts adapted under Apache-2.0. Some skills build on other people's open work; see
+[MIT](LICENSE). Design Edit also contains parts adapted from an Apache-2.0 project. Some skills build on other people's open work; see
 [Third-Party Notices](THIRD_PARTY_NOTICES.md).

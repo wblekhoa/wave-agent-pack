@@ -33,11 +33,13 @@ the source file and the changes in its own `THIRD_PARTY_NOTICES.md`.
 
 ## Design Edit
 
-The reviewer contract is adapted from pbakaus/impeccable and rewritten. The package carries the full licence text and the list of
-changes.
+The reviewer contract is adapted from pbakaus/impeccable, and its `not_checked` list from the Stageshow skill in benjitaylor/skills.
+Both were rewritten. The package carries both full licence texts and the list of changes.
 
 - Source: https://github.com/pbakaus/impeccable
 - License: Apache-2.0, Copyright 2025 Paul Bakaus
+- Source: https://github.com/benjitaylor/skills
+- License: MIT, Copyright (c) 2026 Benji Taylor
 - Notice: [design-edit](skills/design-edit/THIRD_PARTY_NOTICES.md)
 
 ## Owner Elicitation, Handoff, Audit Mac Storage, Audit Codex Storage

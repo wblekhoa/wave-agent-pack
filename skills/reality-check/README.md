@@ -20,9 +20,12 @@ promise: 6/8
 - "Reminders respect quiet hours": missing, no test and no capture
 - "Export opens in a spreadsheet": unknown, the export was never opened
 automatic_fails:
+- "Reminders respect quiet hours" has no evidence
+- "Export opens in a spreadsheet" is unknown, and unknown is never a pass
 - Release notes say "works offline"; nothing in this build shows it
 - The earlier finding "Back loses the draft" is still present, see captures/draft-after-back.png
-required_fixes: 1. keep the draft on Back. 2. prove or remove "works offline". 3. test quiet hours
+required_fixes: 1. keep the draft on Back. 2. prove or remove "works offline". 3. test quiet hours.
+  4. open the export in a spreadsheet
 not_checked: tablets
 for_a_human: whether the new sound is pleasant
 ```
