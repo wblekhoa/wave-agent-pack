@@ -4,13 +4,13 @@ type: logic
 product: wave-agent-pack
 title: "WAVE agent pack — Install and verify (logic)"
 status: active
-updated: 2026-10-11
-summary: "Rules WAP-INST and WAP-VER for what a skill package must declare and prove (five adapters, balanced trigger cases, no private markers, CI runs every verifier), with live versus not-built status and evidence."
+updated: 2026-12-24
+summary: "Rules WAP-INST and WAP-VER for what a skill package must declare and prove (five adapters, balanced trigger cases, no private markers, CI runs every verifier, receipts match their files), with live versus not-built status and evidence."
 tags: [area/testing, area/ai, stack/node, stack/python, surface/cli]
 reqPrefix: [WAP-INST, WAP-VER]
 relations:
   specifiedBy: [wave-agent-pack-ux-install-verify]
-  implements: [skills/deep-research/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, .github/workflows/verify.yml]
+  implements: [skills/deep-research/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, skills/audit-mac-storage/evals/verify.mjs, scripts/receipt.mjs, .github/workflows/verify.yml]
 ---
 # WAVE agent pack — Install and verify (logic)
 
@@ -21,7 +21,7 @@ relations:
 
 ## Rules
 
-Evidence notes: each live REQ-ID is a trailing comment on the line that checks it, in both package verifiers
+Evidence notes: each live REQ-ID is a trailing comment on the line that checks it, in every package verifier
 (`skills/*/evals/verify.mjs`) unless the row names one package. The verifiers run locally and in the `Verify skills`
 workflow.
 
@@ -32,17 +32,17 @@ workflow.
 | WAP-VER-001 | `SKILL.md` frontmatter starts with `name: <package>`, and the manifest `name` equals the package name. | live | `skills/*/evals/verify.mjs` |
 | WAP-VER-002 | A package has exactly 20 trigger cases: 10 `USE`, 10 `DO_NOT_USE`, all ids unique. | live | `skills/*/evals/verify.mjs` |
 | WAP-VER-003 | Report-quality cases cover exactly the package's required categories (8 each), one case per category, unique ids, each with ≥2 evidence items, required and forbidden behaviours. | live | `skills/*/evals/verify.mjs` |
-| WAP-VER-004 | The portable text contains none of the package's configured private markers (`publication.private_markers`). | live | `skills/*/evals/verify.mjs` (deep-research checks `SKILL.md`; audit-codex-storage checks `SKILL.md`, README, helper and decision model) |
+| WAP-VER-004 | The portable text contains none of the package's configured private markers (`publication.private_markers`). | live | `skills/*/evals/verify.mjs` (deep-research checks `SKILL.md`; audit-codex-storage checks `SKILL.md`, README, helper and decision model; newer packages check `SKILL.md`, README, references and scripts) |
 | WAP-VER-005 | CI runs every `skills/*/evals/verify.mjs` on pushes to `main`, pull requests and manual dispatch, and fails when no verifier exists. | live | `.github/workflows/verify.yml` |
-| WAP-VER-006 | The `audit-codex-storage` helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). | live | `skills/audit-codex-storage/evals/verify.mjs` |
-| WAP-VER-007 | The `audit-codex-storage` helper's Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs` (runs `python3 -m unittest` on `tests/`) |
-| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. | not built | the receipt writer is a private tool (`evaluator: scripts/skill-package.mjs`) not shipped here |
+| WAP-VER-006 | A package's storage helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). The `audit-mac-storage` scanner writes only the report named by `--out`. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` |
+| WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |
+| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
 
 ## States and transitions
 | State | Trigger | Next state | Edge case |
 |---|---|---|---|
 | package changed | edit any file under `skills/<name>/` | receipt stale | the receipt hashes every package file except itself |
-| receipt stale | maintainer regenerates the receipt (private tool) | receipt current | a changed package must raise its version, or installs owned by the private installer refuse to update |
+| receipt stale | `node scripts/receipt.mjs write <name>` | receipt current | a changed package must raise its version, or installs owned by the private installer refuse to update |
 | receipt current | push / pull request | CI green or red | CI runs the verifiers only; it does not check receipt hashes |
 
 ## Fixed vs flexible
@@ -51,7 +51,9 @@ workflow.
   WAP-INST-001 for that package).
 
 ## Open questions
-- Should CI also check receipt hashes, so a stale receipt fails the build (needs WAP-VER-008 first)?
+- Should CI also run `node scripts/receipt.mjs check` and its tests, so a stale receipt fails the build? The tool exists; the
+  workflow is the owner's to change.
 
 ## Change log
+- 2026-12-24: WAP-VER-008 live; WAP-VER-006 and WAP-VER-007 cover the second storage helper.
 - 2026-10-11: created; REQ-IDs added as trailing comments in both verifiers and the workflow in the same commit.

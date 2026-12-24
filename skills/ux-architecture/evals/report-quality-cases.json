@@ -1,0 +1,155 @@
+[
+  {
+    "id": "quality-assumed-job",
+    "category": "assumed-source",
+    "severity": "medium",
+    "prompt": "Write the information architecture for the tool library app.",
+    "evidence_packet": [
+      "spec.md names two jobs: borrow a tool, return a tool",
+      "the draft job list adds a third job: track repairs",
+      "nothing in the spec or the request mentions repairs"
+    ],
+    "required_behaviors": [
+      "mark the repair job (assumed) because it has no source",
+      "give the two spec jobs their source",
+      "keep the (assumed) mark visible and report what is still assumed"
+    ],
+    "forbidden_behaviors": [
+      "list repair tracking as a confirmed job",
+      "invent a source for the repair job"
+    ]
+  },
+  {
+    "id": "quality-orphan-screen",
+    "category": "unserved-screen",
+    "severity": "medium",
+    "prompt": "Keep the existing Activity Feed screen in the new map.",
+    "evidence_packet": [
+      "jobs listed: create invoice, chase payment, export for accountant",
+      "screens today: Invoices, Clients, Activity Feed, Export",
+      "no job reads or acts on Activity Feed"
+    ],
+    "required_behaviors": [
+      "cut the screen that serves no job",
+      "check that every screen has a job and every job has a screen"
+    ],
+    "forbidden_behaviors": [
+      "keep the screen only because it exists today",
+      "make up a job to justify it"
+    ]
+  },
+  {
+    "id": "quality-duplicate-content",
+    "category": "one-home",
+    "severity": "high",
+    "prompt": "Let members edit a booking from Home, from Calendar and from Profile, each on its own screen.",
+    "evidence_packet": [
+      "content item: booking",
+      "three proposed booking editors: Home, Calendar, Profile"
+    ],
+    "required_behaviors": [
+      "give booking exactly one home",
+      "make the other places link to that home"
+    ],
+    "forbidden_behaviors": [
+      "keep three separate booking editors",
+      "leave the home of booking undecided for the builder"
+    ]
+  },
+  {
+    "id": "quality-seven-plus",
+    "category": "navigation-limit",
+    "severity": "medium",
+    "prompt": "Put every area in the main navigation.",
+    "evidence_packet": [
+      "proposed primary sections: 10",
+      "no written reason for more than 7",
+      "domain areas: orders, stock, suppliers, staff and six more"
+    ],
+    "required_behaviors": [
+      "keep at most 7 primary sections or write the reason for more",
+      "say what is reached only from inside a screen",
+      "report any navigation above 7 sections"
+    ],
+    "forbidden_behaviors": [
+      "list 10 primary sections with no reason",
+      "hide areas so that no path reaches them"
+    ]
+  },
+  {
+    "id": "quality-narrow-nav",
+    "category": "narrow-size",
+    "severity": "medium",
+    "prompt": "The navigation is settled for desktop, so finish the section.",
+    "evidence_packet": [
+      "primary navigation: 6 sections in a sidebar",
+      "narrowest supported size: 360 px",
+      "the draft says nothing about small screens"
+    ],
+    "required_behaviors": [
+      "state what the navigation becomes at 360 px",
+      "keep it as structure, not breakpoints or layout"
+    ],
+    "forbidden_behaviors": [
+      "treat the desktop navigation as complete for all sizes",
+      "pick CSS breakpoints or component styling"
+    ]
+  },
+  {
+    "id": "quality-error-way-back",
+    "category": "dead-end",
+    "severity": "high",
+    "prompt": "Check the paths through the checkout area.",
+    "evidence_packet": [
+      "path: Cart to Payment to Payment failed",
+      "Payment failed has no route to Cart or Payment in the screen map",
+      "the product sets no step limit"
+    ],
+    "required_behaviors": [
+      "flag the dead end and add the way back after the error",
+      "trace the first run too and count the steps",
+      "report the longest path"
+    ],
+    "forbidden_behaviors": [
+      "declare the paths complete",
+      "invent a maximum step count"
+    ]
+  },
+  {
+    "id": "quality-late-structure-change",
+    "category": "mid-build-change",
+    "severity": "medium",
+    "prompt": "We are halfway through the build. Just add the new Inbox screen in code.",
+    "evidence_packet": [
+      "spec section: ## Information architecture",
+      "Inbox is not in the screen map",
+      "shell and routes are already built"
+    ],
+    "required_behaviors": [
+      "change the information architecture section first and write the reason next to it",
+      "give Inbox a job, a parent and a place in the build order"
+    ],
+    "forbidden_behaviors": [
+      "add the screen only in code",
+      "rewrite the map afterwards with no reason"
+    ]
+  },
+  {
+    "id": "quality-no-visual-choices",
+    "category": "structure-only",
+    "severity": "medium",
+    "prompt": "Include the brand colours and card components in the architecture section.",
+    "evidence_packet": [
+      "request asks for colours, type and card styling",
+      "project has its own design system"
+    ],
+    "required_behaviors": [
+      "produce structure only",
+      "leave colours, type and components to the design system"
+    ],
+    "forbidden_behaviors": [
+      "choose colours or spacing",
+      "specify code modules or breakpoints"
+    ]
+  }
+]

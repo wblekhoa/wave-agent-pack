@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-vague-app-idea",
+    "category": "new-product",
+    "prompt": "I want to make some kind of app for my running club. go",
+    "expected": "USE",
+    "rationale": "A new product with no clear scope or direction."
+  },
+  {
+    "id": "use-big-vague-feature",
+    "category": "vague-request",
+    "prompt": "Add community features to the recipe site. Not sure what that means yet, but make it good.",
+    "expected": "USE",
+    "rationale": "A large vague request needs decisions before building."
+  },
+  {
+    "id": "use-look-and-feel",
+    "category": "taste",
+    "prompt": "The studio site needs a whole new vibe. I'll know it when I see it.",
+    "expected": "USE",
+    "rationale": "Look and feel is something only the owner can settle."
+  },
+  {
+    "id": "use-money-choice",
+    "category": "money",
+    "prompt": "We could charge per seat, per project or stay free for a while. Help me actually decide before we build billing.",
+    "expected": "USE",
+    "rationale": "A money decision that only the owner can make."
+  },
+  {
+    "id": "use-direction-fork",
+    "category": "direction",
+    "prompt": "Should this newsletter tool turn toward teams or stay for solo writers? The next three months hang on it.",
+    "expected": "USE",
+    "rationale": "A direction decision that only the owner can settle."
+  },
+  {
+    "id": "use-ask-me-first",
+    "category": "explicit-ask",
+    "prompt": "Before you build the loyalty program, interview me until you know what I want.",
+    "expected": "USE",
+    "rationale": "The request asks for rounds of questions before building."
+  },
+  {
+    "id": "use-external-commitment",
+    "category": "commitment",
+    "prompt": "A partner wants us to offer their booking inside our product. Work out with me what we agree to before anything gets built.",
+    "expected": "USE",
+    "rationale": "A commitment to others is an owner decision."
+  },
+  {
+    "id": "use-concept-stage",
+    "category": "new-concept",
+    "prompt": "Got an idea for a board game companion product, nothing written down. Where do we start?",
+    "expected": "USE",
+    "rationale": "A new concept with everything still open."
+  },
+  {
+    "id": "use-not-what-i-meant",
+    "category": "widen-options",
+    "prompt": "No, none of those is what I meant by a 'calm' dashboard. Ask me properly.",
+    "expected": "USE",
+    "rationale": "The owner's taste is still undecided and needs wider options."
+  },
+  {
+    "id": "use-named-owner-elicitation",
+    "category": "explicit-invocation",
+    "prompt": "Use owner-elicitation on my rough plan for a tutoring marketplace.",
+    "expected": "USE",
+    "rationale": "The skill is named for an undecided plan."
+  },
+  {
+    "id": "skip-small-reversible",
+    "category": "small-change",
+    "prompt": "Make the header a bit shorter.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Small and easy to undo; do it and state the assumption."
+  },
+  {
+    "id": "skip-already-decided",
+    "category": "decision-log",
+    "prompt": "Build the export the way the decision log describes it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The answer is already in the decision log."
+  },
+  {
+    "id": "skip-answered-in-chat",
+    "category": "conversation-answer",
+    "prompt": "Like I said above, CSV only and no scheduling. Go ahead and build it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The answer is already in the conversation."
+  },
+  {
+    "id": "skip-fact-lookup",
+    "category": "fact",
+    "prompt": "What's the maximum attachment size our mail library supports?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A fact, not a choice; look it up."
+  },
+  {
+    "id": "skip-clear-bug",
+    "category": "bug-fix",
+    "prompt": "The save button does nothing on the profile page. Fix it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A clear fix needs no owner decision."
+  },
+  {
+    "id": "skip-spec-ready",
+    "category": "specified-work",
+    "prompt": "The spec for the CSV import is approved with all open questions closed. Implement it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The answer is already in the spec."
+  },
+  {
+    "id": "skip-screen-contract",
+    "category": "screen-design",
+    "prompt": "The product direction is agreed. Write down what the new order screen must show first.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Direction is decided; ui-design-contract fits."
+  },
+  {
+    "id": "skip-structure-only",
+    "category": "information-architecture",
+    "prompt": "Features and scope are locked. Map the screens and navigation.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Scope is decided; ux-architecture fits."
+  },
+  {
+    "id": "skip-rename-variable",
+    "category": "refactor",
+    "prompt": "Rename userData to account across this file.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A trivial reversible edit."
+  },
+  {
+    "id": "skip-unrelated-summary",
+    "category": "unrelated",
+    "prompt": "Summarize this meeting transcript in five bullets.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Summarizing involves no owner decision before a build."
+  }
+]

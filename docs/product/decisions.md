@@ -4,13 +4,29 @@ type: decision
 product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
-updated: 2026-10-11
-summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, and the product-docs layout."
+updated: 2026-12-24
+summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, and the growth to ten packages with a public receipt tool."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-24 · Eight more packages, a fuller README and a public receipt tool
+- **Context**: the pack had two skills and a bare README, while the maintainer's private collection had grown. The owner
+  chose the groups "design a screen", "work with an AI agent" and "Mac storage", and a full README. A group about building
+  contemporary websites was offered and not chosen.
+- **Decision**:
+  - Add ux-architecture, ui-design-contract, design-edit, persona-walkthrough, owner-elicitation, reality-check, handoff
+    and audit-mac-storage at 0.1.0. Each is rewritten for any project and any runtime, without private tools or rules.
+  - Four of them adapt an MIT-licensed project and one adapts an Apache-2.0 project. Those five ship the full licence text
+    and a list of changes; their manifests say `derived`.
+  - `scripts/receipt.mjs` writes and checks `verification-receipt.json` with this repository alone, so WAP-VER-008 is live.
+    Receipts of the two older packages were written by the earlier private tool and pass the new check unchanged.
+  - Examples in the READMEs are real output or labelled illustrative. Install commands are only those that were run.
+- **Not changed**: `scripts/gate.sh` and the CI workflow. CI runs the new verifiers, but not the receipt check or its tests.
+- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`, `node --test scripts/receipt.test.mjs`.
+- **Reversal**: delete the eight folders and their rows in the README and `THIRD_PARTY_NOTICES.md`.
 
 ## 2026-10-11 · Product docs in `docs/product/`, REQ-IDs as trailing comments
 - **Context**: the pack had a README per package but no record of its install/verify rules or its decisions.

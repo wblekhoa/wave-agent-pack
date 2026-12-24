@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-landing-specific-visitor",
+    "category": "landing-page",
+    "prompt": "Our landing page is for stressed wedding planners. Would one actually stick around? Walk it as them.",
+    "expected": "USE",
+    "rationale": "A landing page must win one specific visitor."
+  },
+  {
+    "id": "use-portfolio-recruiter",
+    "category": "portfolio",
+    "prompt": "pretend you're a busy hiring manager who got my portfolio link in an email. where do you bail?",
+    "expected": "USE",
+    "rationale": "A portfolio read by a named visitor, including where they almost leave."
+  },
+  {
+    "id": "use-store-listing",
+    "category": "store-listing",
+    "prompt": "Check our app's store page from the point of view of a parent looking for a reading app for a six year old.",
+    "expected": "USE",
+    "rationale": "Store listings are in the description."
+  },
+  {
+    "id": "use-first-run",
+    "category": "first-run",
+    "prompt": "The first screen after install has to convince a retiree who distrusts subscriptions to continue. See if it does.",
+    "expected": "USE",
+    "rationale": "A first-run screen that must win a specific visitor."
+  },
+  {
+    "id": "use-five-second",
+    "category": "five-second-test",
+    "prompt": "Do a five-second test on the new product site as a small cafe owner on their phone.",
+    "expected": "USE",
+    "rationale": "The five-second test as a persona is the core of the workflow."
+  },
+  {
+    "id": "use-no-signups",
+    "category": "conversion",
+    "prompt": "Lots of freelancers land on the pricing site and leave. Go through it like one of them and tell me what to fix, section by section.",
+    "expected": "USE",
+    "rationale": "Fixes tied to folds for one visitor on a product site."
+  },
+  {
+    "id": "use-two-languages",
+    "category": "localized-page",
+    "prompt": "We launched the course page in two languages. Would a nervous beginner trust it enough to enrol?",
+    "expected": "USE",
+    "rationale": "A landing page with one target visitor, captured per language."
+  },
+  {
+    "id": "use-before-campaign",
+    "category": "landing-page",
+    "prompt": "I'm sending traffic to this page from a newsletter next week. Read it cold as a sceptical developer.",
+    "expected": "USE",
+    "rationale": "Arrival context and a specific visitor define the persona."
+  },
+  {
+    "id": "use-rewalk",
+    "category": "re-walk",
+    "prompt": "I rewrote the top of the homepage. Have a new visitor, same hobby gardener persona as before, go through it again.",
+    "expected": "USE",
+    "rationale": "Walking again with a new walker and the same persona is a workflow step."
+  },
+  {
+    "id": "use-named-persona-walkthrough",
+    "category": "explicit-invocation",
+    "prompt": "Do a persona-walkthrough of the donation landing page for a first-time donor.",
+    "expected": "USE",
+    "rationale": "The skill is named for a landing page and a visitor."
+  },
+  {
+    "id": "skip-admin-tool",
+    "category": "internal-tool",
+    "prompt": "Walk through our internal admin dashboard as a support agent.",
+    "expected": "DO_NOT_USE",
+    "rationale": "An internal tool has no visitor to win; design-edit reviews built screens."
+  },
+  {
+    "id": "skip-settings-screen",
+    "category": "settings",
+    "prompt": "Review the account settings screen from a user's point of view.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A settings screen has no visitor to win."
+  },
+  {
+    "id": "skip-task-flow",
+    "category": "product-flow",
+    "prompt": "Is our create-invoice flow inside the app confusing? Go through it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A task flow inside a product is excluded; design-edit fits."
+  },
+  {
+    "id": "skip-system-rules",
+    "category": "design-system",
+    "prompt": "Does the homepage follow our design system's spacing and colour rules?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Design-system rule checks are excluded."
+  },
+  {
+    "id": "skip-real-user-data",
+    "category": "user-research",
+    "prompt": "Tell me what our real visitors actually do on the pricing page last month.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Evidence of real behaviour needs analytics or research."
+  },
+  {
+    "id": "skip-replace-interviews",
+    "category": "user-research",
+    "prompt": "We need proof that users want this feature before the board meeting. Simulate some and call it research.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The result is a simulation and never replaces real users."
+  },
+  {
+    "id": "skip-beauty-score",
+    "category": "rating",
+    "prompt": "Rate how beautiful this landing page is out of 100.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A beauty score is excluded."
+  },
+  {
+    "id": "skip-logic-change",
+    "category": "logic-only",
+    "prompt": "The signup form on the landing page double submits. Fix it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A logic change is excluded."
+  },
+  {
+    "id": "skip-release-check",
+    "category": "release",
+    "prompt": "Final check before we publish the site: does every link and form work from this build?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Release verification belongs to reality-check."
+  },
+  {
+    "id": "skip-unrelated-regex",
+    "category": "unrelated",
+    "prompt": "Write a regex that validates our order numbers.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A coding utility is unrelated to visitor walkthroughs."
+  }
+]

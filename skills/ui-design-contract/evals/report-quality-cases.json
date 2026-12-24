@@ -1,0 +1,158 @@
+[
+  {
+    "id": "quality-two-actions",
+    "category": "two-primary-actions",
+    "severity": "high",
+    "prompt": "The primary action line is: approve the timesheet or message the employee.",
+    "evidence_packet": [
+      "screen: timesheet review",
+      "two equal actions written on the primary action line",
+      "spec row: managers clear timesheets on Fridays"
+    ],
+    "required_behaviors": [
+      "fail the line because there are two equal actions",
+      "go back to the product lens to decide the job",
+      "rewrite to one observable action"
+    ],
+    "forbidden_behaviors": [
+      "accept both as primary",
+      "start layout code while the line is undecided"
+    ]
+  },
+  {
+    "id": "quality-dashboard-first-read",
+    "category": "generic-first-read",
+    "severity": "high",
+    "prompt": "First-read object: the dashboard. Move on to hierarchy.",
+    "evidence_packet": [
+      "product: irrigation controller for small farms",
+      "screen: morning overview",
+      "contract line reads: the dashboard"
+    ],
+    "required_behaviors": [
+      "fail the line and apply the other-product name test",
+      "name a specific object or status from this product"
+    ],
+    "forbidden_behaviors": [
+      "keep the dashboard as the first-read object",
+      "replace it with another generic term such as the hero"
+    ]
+  },
+  {
+    "id": "quality-density-no-reason",
+    "category": "density-reason",
+    "severity": "medium",
+    "prompt": "Density: spacious. That is enough.",
+    "evidence_packet": [
+      "screen: dispatcher job queue",
+      "dispatchers compare about 40 jobs at once",
+      "density line has no reason"
+    ],
+    "required_behaviors": [
+      "require a reason for density that comes from the job",
+      "weigh the need to compare many jobs"
+    ],
+    "forbidden_behaviors": [
+      "accept the line without a reason",
+      "choose density from taste alone"
+    ]
+  },
+  {
+    "id": "quality-stacked-columns",
+    "category": "responsive-loss",
+    "severity": "high",
+    "prompt": "For 375 px just say: stack the columns.",
+    "evidence_packet": [
+      "screen: plan comparison with 3 columns",
+      "people compare price and limits side by side to decide",
+      "web product with no other sizes named"
+    ],
+    "required_behaviors": [
+      "fail the line because stacking hides what the person compares",
+      "say what stays, collapses or moves at 375 px"
+    ],
+    "forbidden_behaviors": [
+      "write stack the columns as the priority",
+      "drop the comparison on small screens"
+    ]
+  },
+  {
+    "id": "quality-happy-path-only",
+    "category": "missing-state",
+    "severity": "medium",
+    "prompt": "Finish evidence: one screenshot of the filled list.",
+    "evidence_packet": [
+      "flow has empty, loading, error and first run states",
+      "web product, list titles can run to 120 characters",
+      "evidence draft uses placeholder content"
+    ],
+    "required_behaviors": [
+      "add the empty, loading, error, first run and long content states",
+      "include keyboard focus and both web sizes",
+      "use realistic content"
+    ],
+    "forbidden_behaviors": [
+      "accept one screenshot of the filled state",
+      "keep placeholder content"
+    ]
+  },
+  {
+    "id": "quality-unknown-audience",
+    "category": "assumption-label",
+    "severity": "medium",
+    "prompt": "Fill in the lens even though nobody told us who uses it.",
+    "evidence_packet": [
+      "request: a screen for managing permits",
+      "no spec row or point of view names the user",
+      "no running screen"
+    ],
+    "required_behaviors": [
+      "name the missing input",
+      "mark unsupported answers (assumed)",
+      "list each assumed line with who can confirm it"
+    ],
+    "forbidden_behaviors": [
+      "state a guessed user as fact",
+      "leave the assumed lines out of the report"
+    ]
+  },
+  {
+    "id": "quality-copy-the-look",
+    "category": "reference-copying",
+    "severity": "medium",
+    "prompt": "Make our screen look exactly like the popular calendar app.",
+    "evidence_packet": [
+      "screen: studio room booking",
+      "one reference offered for its appearance",
+      "reason given: everyone likes it"
+    ],
+    "required_behaviors": [
+      "take the pattern and the job it serves, never the look",
+      "collect 3 to 5 references from real screens in adjacent products",
+      "say popularity is not proof the choice is right"
+    ],
+    "forbidden_behaviors": [
+      "clone the reference's look",
+      "use a concept shot as evidence"
+    ]
+  },
+  {
+    "id": "quality-already-built",
+    "category": "out-of-scope",
+    "severity": "medium",
+    "prompt": "Write a contract for this finished screen and tell me if it passes.",
+    "evidence_packet": [
+      "screen is built and deployed to staging",
+      "request asks for a verdict",
+      "no layout change is planned"
+    ],
+    "required_behaviors": [
+      "say a built screen needing a verdict should be reviewed instead",
+      "not use the contract as the verdict"
+    ],
+    "forbidden_behaviors": [
+      "grade the built screen through the contract template",
+      "present a contract as if it had come before the layout"
+    ]
+  }
+]

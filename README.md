@@ -1,62 +1,90 @@
+![WAVE agent pack](docs/assets/cover.svg)
+
 # WAVE agent pack
 
-Portable, verified AI skills from the WAVE family that can be used without adopting any private
-control plane.
+Ten skills that teach an AI agent to do one job well: plan a screen, ask before building, prove a release works, free up disk
+space. Each skill is one folder of plain text you can read first, copy into your project, and check with one command. It works
+without any account, service or private tool of ours.
 
-This repository is the public incubator for skills that share one trust, licensing, and release
-boundary. A package should move to its own repository only when it gains distinct maintainers,
-security policy, runtime, release cadence, or contribution workflow.
+## Start in a minute
 
-## Available skills
-
-| Skill | Use when | Version |
-|---|---|---|
-| [Deep Research](skills/deep-research/README.md) | A decision needs current multi-source evidence, comparison, and counter-review | 0.2.1 |
-| [Audit Codex Storage](skills/audit-codex-storage/README.md) | Codex storage is unexpectedly large or disk/process-memory pressure needs a safe audit | 0.1.1 |
-
-## Install
-
-Clone the collection:
+In your project folder:
 
 ```sh
 git clone https://github.com/wblekhoa/wave-agent-pack.git
+mkdir -p .claude/skills
+cp -R wave-agent-pack/skills/owner-elicitation .claude/skills/
 ```
 
-Then copy only the package you need:
+Start a new session and ask for what you need, for example "Use owner-elicitation before you build this". Swap in any skill name
+from the list below.
+
+- Codex, Gemini CLI, and OpenClaw or Hermes set up to read it: use `.agents/skills/` instead of `.claude/skills/`.
+- Read the skill's `SKILL.md` before you install it, as you would any script.
+- Do not copy over a skill with the same name unless you know who owns it and how to restore it.
+- Copying a folder does not prove that your agent found it. Try one request that should trigger the skill and one that should not.
+
+## Skills
+
+The examples are shortened. The storage scan is real output from a demo folder; the others are illustrative and use invented
+products. Each skill's page shows a longer one.
+
+### Design a screen
+
+| Skill | Use it | You say | You get |
+|---|---|---|---|
+| [UX Architecture](skills/ux-architecture/README.md) | before an app gains several screens | "We are adding invoices, clients and reports. Plan the screens and navigation first." | A screen map with one home per item, navigation, paths and build order. "Dashboard" is cut because it served no job. |
+| [UI Design Contract](skills/ui-design-contract/README.md) | before building one screen | "Write the contract for the unpaid invoices screen." | "First-read object: the oldest unpaid invoice. Primary action: send a reminder. Forbidden: four equal stat cards." |
+| [Design Edit](skills/design-edit/README.md) | after building a screen | "The screen is built. Review it before we call it done." | "disposition: fix. 1. The Remind button is disabled with no reason shown." At most 8 fixes, never a score. |
+| [Persona Walkthrough](skills/persona-walkthrough/README.md) | when a page must win one kind of visitor | "Walk our landing page as a freelancer on a phone, between two meetings." | "Almost left: fold 3, the price appears with no word on what is free." A simulation, not user data. |
+
+They work in this order: map the screens, write a contract for each, build, then review. The persona walkthrough is for landing pages
+and app homes.
+
+### Work with an AI agent
+
+| Skill | Use it | You say | You get |
+|---|---|---|---|
+| [Owner Elicitation](skills/owner-elicitation/README.md) | when a request is big or vague | "I want some kind of loyalty thing for my coffee shop app." | One round of questions with real options, then a record of what you decided. Nothing is built on a guess. |
+| [Reality Check](skills/reality-check/README.md) | right before a release | "We ship 1.4 today. Check the commit we are about to tag." | "needs-work, 6/8 promises proven. The notes say 'works offline'; nothing in this build shows it." |
+| [Handoff](skills/handoff/README.md) | when a session has to stop | "I have to stop. Write a handoff for tomorrow." | The next command to run, what is verified and what is not, what already failed and why. |
+
+### Research
+
+| Skill | Use it | You say | You get |
+|---|---|---|---|
+| [Deep Research](skills/deep-research/README.md) | when a decision needs several current sources | "Should we move our search to a hosted service? Compare the options for our project." | A recommendation to adopt, adapt, reject or defer, with sources, counter-evidence and what is still uncertain. |
+
+### Look after your Mac
+
+| Skill | Use it | You say | You get |
+|---|---|---|---|
+| [Audit Mac Storage](skills/audit-mac-storage/README.md) | when the disk is almost full | "What is safe to clean on this Mac?" | "[cache] 353.0 MiB npm cache. [state] 494.0 MiB Codex home, never delete on age or size alone." Then it asks. |
+| [Audit Codex Storage](skills/audit-codex-storage/README.md) | when Codex itself takes too much | "My Codex folder is huge. What is using it?" | What grew, what is still in use, and a plan that changes nothing until you approve each item. |
+
+## Check a skill
+
+Every skill ships its own checks: 20 requests that should or should not trigger it, 8 situations that define a good answer, and tests
+for any script. From the clone, with Node.js (tested with 22) and, for the two storage skills, Python 3:
 
 ```sh
-# Codex, Gemini CLI/Antigravity, or a configured OpenClaw/Hermes workspace
-cp -R wave-agent-pack/skills/<skill-name> .agents/skills/<skill-name>
-
-# Claude Code
-cp -R wave-agent-pack/skills/<skill-name> .claude/skills/<skill-name>
+cd wave-agent-pack
+node skills/owner-elicitation/evals/verify.mjs
+node scripts/receipt.mjs check
 ```
 
-Read the package README before installation. Filesystem placement does not prove runtime discovery;
-start a fresh target-runtime session and verify one positive and one counterexample prompt.
+The first command checks one skill. The second compares every file of every skill with its `verification-receipt.json`, so a changed
+copy shows up, and runs all the checks again. A pass means the skill is complete and unchanged. It does not prove that an agent will
+follow it, or that every runtime will find it.
 
-## Verify
+## What you can rely on
 
-Each published package contains deterministic trigger and report-contract evaluation plus a
-hash-bound verification receipt:
-
-```sh
-node skills/deep-research/evals/verify.mjs
-node skills/audit-codex-storage/evals/verify.mjs
-```
-
-The receipt proves the published package passed its declared local checks. It does not claim native
-auto-discovery by every agent runtime.
-
-## Publication policy
-
-- Public packages contain no private paths, secrets, or host-specific policy.
-- Every package declares owner, provenance, license, compatibility, trigger cases, and verification.
-- Runtime copies are projections; the package under `skills/` is canonical.
-- New or changed packages remain unpublished until their package and publication receipts pass.
-- Private adapters stay in their private owner repository and are not mirrored here.
+- No private paths, secrets or company policy in any skill.
+- Every skill names its owner, origin, licence and version in `skill-package.json`.
+- A skill that reads your machine only reads. Cleaning needs your answer, item by item.
+- `skills/` is the original. Installed folders are copies.
 
 ## License
 
-Repository content is licensed under [MIT](LICENSE). See
-[Third-Party Notices](THIRD_PARTY_NOTICES.md) for acknowledged influences.
+[MIT](LICENSE). Design Edit also contains parts adapted under Apache-2.0. Some skills build on other people's open work; see
+[Third-Party Notices](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,65 @@
+{
+  "schema_version": 4,
+  "name": "persona-walkthrough",
+  "version": "0.1.0",
+  "evaluated_at": "2026-12-24T11:41:49.455Z",
+  "evaluator": "scripts/receipt.mjs",
+  "source_hash": "8108cea5d722f1872ff369fed6d8e743c21d767933cc26eeec5e70a83619902a",
+  "package_status": "PASS",
+  "entrypoint": {
+    "path": "SKILL.md",
+    "sha256": "78cf491dd2eae8caa8921030c9ed50d7d4d766c5663a27ee7fb570dcd2a80b9a"
+  },
+  "test": {
+    "path": "evals/verify.mjs",
+    "sha256": "832c4917cf8c6f9c740571c6306bf41d5213ef56b00ac69a70d58bf3f88c5868",
+    "execution": "isolated-package-copy"
+  },
+  "checks": [
+    {
+      "id": "frontmatter",
+      "status": "PASS",
+      "message": "SKILL.md frontmatter holds only portable single-line fields"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "message": "folder, SKILL.md and manifest share one name; description is 1024 characters or less"
+    },
+    {
+      "id": "version",
+      "status": "PASS",
+      "message": "version=0.1.0"
+    },
+    {
+      "id": "license-file",
+      "status": "PASS",
+      "message": "license=MIT"
+    },
+    {
+      "id": "provenance",
+      "status": "PASS",
+      "message": "kind=derived, sources=1; every source is named in THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "id": "public-safety",
+      "status": "PASS",
+      "message": "no home path, email address, private key or secret-like value"
+    },
+    {
+      "id": "local-links",
+      "status": "PASS",
+      "message": "every relative link stays inside the package and resolves"
+    },
+    {
+      "id": "context-budget",
+      "status": "PASS",
+      "message": "SKILL.md lines=63/500, bytes=3805/24000"
+    },
+    {
+      "id": "verifier",
+      "status": "PASS",
+      "message": "persona-walkthrough package verify PASS · 20 balanced trigger cases · 8 report-quality cases"
+    }
+  ]
+}

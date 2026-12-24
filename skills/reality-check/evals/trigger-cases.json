@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-pre-release",
+    "category": "release-gate",
+    "prompt": "We're releasing the desktop app this afternoon. Make sure it really works from the build we're shipping.",
+    "expected": "USE",
+    "rationale": "Last check before a release."
+  },
+  {
+    "id": "use-prove-done",
+    "category": "claim-retest",
+    "prompt": "Everyone says it's tested. I don't buy it. Verify the release candidate at commit 4f2a9c1 before it goes out.",
+    "expected": "USE",
+    "rationale": "Re-testing earlier done claims on the exact build."
+  },
+  {
+    "id": "use-package-publish",
+    "category": "package",
+    "prompt": "About to publish version 3.0 of our parsing library. Is it actually ready?",
+    "expected": "USE",
+    "rationale": "Packages are in scope before release."
+  },
+  {
+    "id": "use-site-launch",
+    "category": "site",
+    "prompt": "last look before the new booking site goes live tonight?",
+    "expected": "USE",
+    "rationale": "A site about to be released."
+  },
+  {
+    "id": "use-mark-verified",
+    "category": "spec-verify",
+    "prompt": "Before I flip the invoicing spec to verified, check every acceptance line against the real thing.",
+    "expected": "USE",
+    "rationale": "The description covers marking a spec verified."
+  },
+  {
+    "id": "use-release-notes",
+    "category": "claims",
+    "prompt": "Release notes say offline mode works and the app starts twice as fast. Check that for the build we're about to tag.",
+    "expected": "USE",
+    "rationale": "Outgoing claims must have evidence before release."
+  },
+  {
+    "id": "use-agent-said-pass",
+    "category": "claim-retest",
+    "prompt": "The last session reported all PASS. We ship tomorrow, so don't take its word for it.",
+    "expected": "USE",
+    "rationale": "Earlier PASS claims are re-tested before release."
+  },
+  {
+    "id": "use-hotfix-ship",
+    "category": "after-fix",
+    "prompt": "We patched the crash and want to push the new build to customers. Run the whole release verdict again.",
+    "expected": "USE",
+    "rationale": "A fix makes a new build that needs the check again."
+  },
+  {
+    "id": "use-store-submit",
+    "category": "app-submission",
+    "prompt": "Submitting the mobile app update to the store on Friday. Tell me if anything blocks it.",
+    "expected": "USE",
+    "rationale": "A release of an app is the trigger."
+  },
+  {
+    "id": "use-named-reality-check",
+    "category": "explicit-invocation",
+    "prompt": "Do a reality-check on the extension build before it goes out.",
+    "expected": "USE",
+    "rationale": "The skill is named for a build going out."
+  },
+  {
+    "id": "skip-diff-review",
+    "category": "diff-review",
+    "prompt": "Look over my pull request and point out rule violations.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A diff review is excluded."
+  },
+  {
+    "id": "skip-one-screen",
+    "category": "screen-review",
+    "prompt": "Walk the new profile screen I just built and list fixes before I call it done.",
+    "expected": "DO_NOT_USE",
+    "rationale": "One screen belongs to design-edit."
+  },
+  {
+    "id": "skip-quality-grade",
+    "category": "rating",
+    "prompt": "Give the whole app a quality grade from A to F.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The skill never scores quality."
+  },
+  {
+    "id": "skip-in-progress",
+    "category": "unfinished-work",
+    "prompt": "The sync feature is half written. Is my approach sane so far?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Work is still in progress and nothing is reviewed."
+  },
+  {
+    "id": "skip-docs-only",
+    "category": "documentation-only",
+    "prompt": "I only updated the README wording. Good to merge?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A documentation-only change is excluded."
+  },
+  {
+    "id": "skip-experiment",
+    "category": "experiment",
+    "prompt": "Spike branch to try a new renderer, we'll delete it. Does it run?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A throwaway experiment is excluded."
+  },
+  {
+    "id": "skip-do-the-deploy",
+    "category": "deployment",
+    "prompt": "Deploy the site to production now.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The skill judges and never deploys, publishes or tags."
+  },
+  {
+    "id": "skip-visitor-appeal",
+    "category": "visitor-walk",
+    "prompt": "Would a first-time gardener understand our landing page?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Winning a visitor belongs to persona-walkthrough."
+  },
+  {
+    "id": "skip-plan-screen",
+    "category": "planning",
+    "prompt": "Plan what the upcoming release dashboard screen should show.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Planning a screen belongs to ui-design-contract."
+  },
+  {
+    "id": "skip-unrelated-email",
+    "category": "unrelated",
+    "prompt": "Draft an email inviting the team to the launch party.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Writing an invitation is unrelated to verifying a build."
+  }
+]

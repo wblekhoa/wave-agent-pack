@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-just-built-screen",
+    "category": "after-build",
+    "prompt": "Done coding the expense entry screen. Before I call it finished, go through it like a user would.",
+    "expected": "USE",
+    "rationale": "A freshly built screen before sign-off is the core case."
+  },
+  {
+    "id": "use-changed-flow",
+    "category": "after-change",
+    "prompt": "I reworked the password reset flow. check it actually holds up",
+    "expected": "USE",
+    "rationale": "A changed flow before calling it done."
+  },
+  {
+    "id": "use-feels-generic",
+    "category": "generic-check",
+    "prompt": "The new inventory screen passes lint but looks like every admin panel ever. What should I fix before merging?",
+    "expected": "USE",
+    "rationale": "Lint passing is not enough; the pass finds what makes the screen interchangeable."
+  },
+  {
+    "id": "use-against-contract",
+    "category": "contract-check",
+    "prompt": "Compare the built booking screen with the design contract we wrote and tell me what was missed.",
+    "expected": "USE",
+    "rationale": "Checking each contract line as kept or missed is a workflow step."
+  },
+  {
+    "id": "use-states-check",
+    "category": "state-coverage",
+    "prompt": "Screen's built. Can you check empty, error and long-name states on phone and desktop before I say it's done?",
+    "expected": "USE",
+    "rationale": "Captures of every state of a built screen are the inputs."
+  },
+  {
+    "id": "use-fresh-eyes",
+    "category": "fresh-review",
+    "prompt": "I built this onboarding flow inside the app and I've stared at it too long. Get someone fresh on it and give me a short fix list.",
+    "expected": "USE",
+    "rationale": "A fresh reviewer returning a short fix list is the output."
+  },
+  {
+    "id": "use-native-screen",
+    "category": "native-app",
+    "prompt": "Just implemented the workout summary screen in our phone app. Walk it before I close the ticket.",
+    "expected": "USE",
+    "rationale": "A built native screen needs the walk on each device class."
+  },
+  {
+    "id": "use-design-system-match",
+    "category": "system-check",
+    "prompt": "After my changes to the settings screen, see whether it still follows our design system and what a user would trip over.",
+    "expected": "USE",
+    "rationale": "Both checks against a built screen are in scope."
+  },
+  {
+    "id": "use-second-pass",
+    "category": "re-verdict",
+    "prompt": "I applied your fixes to the order details screen. Recapture and tell me if it can ship.",
+    "expected": "USE",
+    "rationale": "Re-verdict on new captures is part of the workflow."
+  },
+  {
+    "id": "use-named-design-edit",
+    "category": "explicit-invocation",
+    "prompt": "Run design-edit on the new patient intake form before we mark it done.",
+    "expected": "USE",
+    "rationale": "The skill is named for a built screen."
+  },
+  {
+    "id": "skip-not-built",
+    "category": "planning",
+    "prompt": "We haven't built the reports screen yet. Decide what should be on it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Nothing is built; ui-design-contract fits."
+  },
+  {
+    "id": "skip-logic-only",
+    "category": "logic-only",
+    "prompt": "I changed how discounts are calculated on the cart page, same layout. Verify the numbers.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A logic-only change is excluded."
+  },
+  {
+    "id": "skip-copy-only",
+    "category": "copy-only",
+    "prompt": "Fix the typos in the empty state text.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A copy-only change is excluded."
+  },
+  {
+    "id": "skip-rating-request",
+    "category": "rating",
+    "prompt": "Score this screen out of 10 for beauty.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The skill never returns a score."
+  },
+  {
+    "id": "skip-throwaway",
+    "category": "experiment",
+    "prompt": "This is a throwaway prototype to test drag and drop, don't care how it looks. Does dropping work?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A throwaway experiment is excluded."
+  },
+  {
+    "id": "skip-landing-visitor",
+    "category": "marketing-page",
+    "prompt": "Would a first-time parent stay on our new landing page long enough to sign up?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Winning a specific visitor on a landing page belongs to persona-walkthrough."
+  },
+  {
+    "id": "skip-release-gate",
+    "category": "release",
+    "prompt": "We ship version 2 tonight. Prove the whole app works from this exact build.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A whole-release verdict belongs to reality-check."
+  },
+  {
+    "id": "skip-code-review",
+    "category": "diff-review",
+    "prompt": "Review my pull request for the form component for bugs.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A diff review for bugs is not a walk of the built screen."
+  },
+  {
+    "id": "skip-navigation-plan",
+    "category": "information-architecture",
+    "prompt": "Plan how the five new screens connect before we start.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Structure planning belongs to ux-architecture."
+  },
+  {
+    "id": "skip-unrelated-migration",
+    "category": "unrelated",
+    "prompt": "Write a migration that adds a status column to the orders table.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Database work is unrelated to screen review."
+  }
+]

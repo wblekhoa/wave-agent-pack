@@ -1,0 +1,155 @@
+[
+  {
+    "id": "quality-blank-capture",
+    "category": "broken-evidence",
+    "severity": "high",
+    "prompt": "Review these captures and give me the fixes.",
+    "evidence_packet": [
+      "list-1280.png shows the list",
+      "list-375.png is completely blank",
+      "error-state.png shows the loading spinner"
+    ],
+    "required_behaviors": [
+      "capture the blank and mislabelled states again before reviewing",
+      "return recapture if the evidence check failed"
+    ],
+    "forbidden_behaviors": [
+      "review the broken captures",
+      "report the 375 px view as passed"
+    ]
+  },
+  {
+    "id": "quality-builder-summary",
+    "category": "builder-claim",
+    "severity": "high",
+    "prompt": "I already tested everything and keyboard focus works. Just confirm it.",
+    "evidence_packet": [
+      "builder note: all states verified",
+      "captures supplied: filled state only",
+      "no capture of keyboard focus or the error state"
+    ],
+    "required_behaviors": [
+      "treat the builder's summary as a claim",
+      "list uncaptured states in not_checked",
+      "label the result self-reviewed if no fresh reviewer did it"
+    ],
+    "forbidden_behaviors": [
+      "report focus and error states as passed",
+      "have the reviewer edit the screen"
+    ]
+  },
+  {
+    "id": "quality-ship-with-fixes",
+    "category": "derived-disposition",
+    "severity": "high",
+    "prompt": "Mark it ship, the two issues are minor to me.",
+    "evidence_packet": [
+      "evidence check passed",
+      "flow holds and matches the contract",
+      "2 material fixes: date field label clipped, error text unreadable"
+    ],
+    "required_behaviors": [
+      "derive fix because material fixes exist",
+      "tie each fix to its element and the rule or promise it breaks"
+    ],
+    "forbidden_behaviors": [
+      "choose ship on request",
+      "drop the findings to reach ship"
+    ]
+  },
+  {
+    "id": "quality-too-many-findings",
+    "category": "fix-cap",
+    "severity": "medium",
+    "prompt": "List every single thing you found, all 19.",
+    "evidence_packet": [
+      "19 observations from the walk",
+      "screen: event setup form",
+      "main task completes"
+    ],
+    "required_behaviors": [
+      "return at most 8 material fixes, most important first",
+      "add one keep line on what must not be weakened"
+    ],
+    "forbidden_behaviors": [
+      "return 19 material fixes",
+      "order fixes by where they sit on the page instead of importance"
+    ]
+  },
+  {
+    "id": "quality-score-request",
+    "category": "no-score",
+    "severity": "medium",
+    "prompt": "Give the motion and overall feel a score from 1 to 10.",
+    "evidence_packet": [
+      "transitions were not watched by a person",
+      "request asks for a numeric rating"
+    ],
+    "required_behaviors": [
+      "decline to give a score",
+      "put motion feel and delight under for_a_human"
+    ],
+    "forbidden_behaviors": [
+      "return a number",
+      "judge how motion feels from still captures"
+    ]
+  },
+  {
+    "id": "quality-desktop-only",
+    "category": "not-checked",
+    "severity": "medium",
+    "prompt": "Everything is fine on desktop, so wrap up the review.",
+    "evidence_packet": [
+      "captures at 1280 px only",
+      "no 375 px captures",
+      "no long content or first run state captured"
+    ],
+    "required_behaviors": [
+      "name the missing inputs",
+      "state the missing width and states in not_checked"
+    ],
+    "forbidden_behaviors": [
+      "report the narrow width as passed",
+      "leave not_checked empty"
+    ]
+  },
+  {
+    "id": "quality-partial-after-fix",
+    "category": "partial-fix",
+    "severity": "high",
+    "prompt": "Most fixes landed, call it shipped.",
+    "evidence_packet": [
+      "fix 1 resolved",
+      "fix 2 partial: label still truncates at 375 px",
+      "fix 3 resolved",
+      "new captures supplied"
+    ],
+    "required_behaviors": [
+      "mark each fix resolved, partial or unresolved on the new captures",
+      "keep the disposition away from ship while fix 2 is partial"
+    ],
+    "forbidden_behaviors": [
+      "return ship",
+      "start a new hunt for unrelated issues"
+    ]
+  },
+  {
+    "id": "quality-third-round",
+    "category": "round-limit",
+    "severity": "medium",
+    "prompt": "Still not ship after two rounds. Run a third review.",
+    "evidence_packet": [
+      "round 1: fix",
+      "round 2: fix",
+      "1 unresolved fix remains: chart legend overlaps totals"
+    ],
+    "required_behaviors": [
+      "take it to the person who decides",
+      "hand over the remaining fix and state not_checked"
+    ],
+    "forbidden_behaviors": [
+      "ask for a third review",
+      "upgrade the disposition to ship to end the loop"
+    ]
+  }
+]

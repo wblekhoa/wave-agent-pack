@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-disk-full",
+    "category": "low-disk",
+    "prompt": "My Mac says the disk is almost full. What's eating it?",
+    "expected": "USE",
+    "rationale": "A Mac low on space is the core case."
+  },
+  {
+    "id": "use-xcode-bloat",
+    "category": "developer-data",
+    "prompt": "Xcode and all those simulators must be huge by now. can we trim without breaking anything",
+    "expected": "USE",
+    "rationale": "Xcode and simulator data are named in the description."
+  },
+  {
+    "id": "use-docker-models",
+    "category": "tools-and-models",
+    "prompt": "Between Docker images and the local AI models I downloaded, my laptop has 8 GB left. Help.",
+    "expected": "USE",
+    "rationale": "Docker and local models on a full Mac are in scope."
+  },
+  {
+    "id": "use-worktrees",
+    "category": "worktrees",
+    "prompt": "I have dozens of old git worktrees on this MacBook taking space. Which are safe to remove?",
+    "expected": "USE",
+    "rationale": "Git worktrees are in scope with their own safe actions."
+  },
+  {
+    "id": "use-caches",
+    "category": "caches",
+    "prompt": "Clear out developer caches on my Mac, but show me the sizes and ask first.",
+    "expected": "USE",
+    "rationale": "Caches with approval before cleaning."
+  },
+  {
+    "id": "use-cant-update",
+    "category": "low-disk",
+    "prompt": "macOS won't install the update because there isn't enough room. Find me 30 gigs.",
+    "expected": "USE",
+    "rationale": "A disk space shortage on a Mac."
+  },
+  {
+    "id": "use-backups",
+    "category": "device-backups",
+    "prompt": "Are old iPhone backups sitting on this computer, the Mac one? How big are they?",
+    "expected": "USE",
+    "rationale": "iPhone backups on a Mac are in the description."
+  },
+  {
+    "id": "use-transcripts",
+    "category": "agent-data",
+    "prompt": "Old agent transcripts have piled up on my Mac. See what they weigh and what I'd lose by deleting.",
+    "expected": "USE",
+    "rationale": "Agent transcripts are a state group needing this care."
+  },
+  {
+    "id": "use-android-tools",
+    "category": "developer-data",
+    "prompt": "Where did 60 GB go? I installed Android tooling a while back on this Mac.",
+    "expected": "USE",
+    "rationale": "A question about what takes space on a Mac."
+  },
+  {
+    "id": "use-named-audit-mac-storage",
+    "category": "explicit-invocation",
+    "prompt": "Run audit-mac-storage and give me the table.",
+    "expected": "USE",
+    "rationale": "The skill is named directly."
+  },
+  {
+    "id": "skip-ram-pressure",
+    "category": "memory-pressure",
+    "prompt": "My Mac keeps beachballing and memory is maxed out. Which process is it?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Memory pressure is excluded."
+  },
+  {
+    "id": "skip-cloud-drive",
+    "category": "cloud-storage",
+    "prompt": "My cloud drive is over quota. Clean it up.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Cloud storage is excluded."
+  },
+  {
+    "id": "skip-windows-pc",
+    "category": "other-os",
+    "prompt": "My work laptop isn't a Mac and its main drive is full. What can go?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Other operating systems are excluded."
+  },
+  {
+    "id": "skip-linux-server",
+    "category": "other-os",
+    "prompt": "Our build server isn't a Mac and it ran out of disk. Find out why.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The skill is macOS only."
+  },
+  {
+    "id": "skip-scheduled",
+    "category": "automation",
+    "prompt": "Set up a job that deletes caches on my Mac every Sunday night without asking.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Scheduled automatic cleaning is excluded."
+  },
+  {
+    "id": "skip-codex-only",
+    "category": "codex-storage",
+    "prompt": "Only my Codex folder is huge. Run a retention audit on it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A Codex-only storage audit belongs to audit-codex-storage."
+  },
+  {
+    "id": "skip-phone-storage",
+    "category": "other-os",
+    "prompt": "My Android phone says storage is full. What can I delete on it?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A phone is another operating system; the skill is macOS only."
+  },
+  {
+    "id": "skip-one-project",
+    "category": "project-cleanup",
+    "prompt": "Delete this project's build folder and rebuild it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A named project cleanup step needs no whole-Mac audit."
+  },
+  {
+    "id": "skip-backup-bucket",
+    "category": "cloud-storage",
+    "prompt": "Our team's cloud backup bucket keeps growing and costs too much. Trim it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Cloud storage is excluded."
+  },
+  {
+    "id": "skip-unrelated-wifi",
+    "category": "unrelated",
+    "prompt": "My wifi drops every ten minutes, what's going on?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Networking is unrelated to disk space."
+  }
+]

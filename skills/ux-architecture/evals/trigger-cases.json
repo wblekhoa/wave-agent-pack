@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-new-app-many-screens",
+    "category": "new-product",
+    "prompt": "We're starting a gym booking app with classes, trainers, payments and a profile area. Before anyone draws a screen, figure out what screens there are and how people get between them.",
+    "expected": "USE",
+    "rationale": "A new app with several screens needs a screen map and navigation before screen design."
+  },
+  {
+    "id": "use-add-reports-section",
+    "category": "new-section",
+    "prompt": "The invoicing tool is getting a whole Reports area with four views. Where does it sit and what links into it?",
+    "expected": "USE",
+    "rationale": "A new section changes the screen map and navigation."
+  },
+  {
+    "id": "use-tab-bar-overflow",
+    "category": "navigation-change",
+    "prompt": "our tab bar has 9 things in it and nobody can find anything. regroup it",
+    "expected": "USE",
+    "rationale": "The request is a change to the primary navigation."
+  },
+  {
+    "id": "use-sidebar-to-top",
+    "category": "navigation-change",
+    "prompt": "We want to move from one long sidebar to a few top-level areas. Work out the structure first so three builders don't each invent their own.",
+    "expected": "USE",
+    "rationale": "A changed navigation with several builders is the stated trigger."
+  },
+  {
+    "id": "use-spec-has-no-structure",
+    "category": "spec-gap",
+    "prompt": "The spec lists features but never says which screens exist. Can you add that part before we build? It's a note-taking app with sharing and search.",
+    "expected": "USE",
+    "rationale": "Several screens are about to be built with no structure decided."
+  },
+  {
+    "id": "use-onboarding-plus-settings",
+    "category": "several-screens",
+    "prompt": "Adding signup, a three-step setup, a team page and billing settings to the product this sprint. How should they hang together?",
+    "expected": "USE",
+    "rationale": "The app gains several screens at once."
+  },
+  {
+    "id": "use-where-content-lives",
+    "category": "content-homes",
+    "prompt": "We're adding Favorites, Meal Plan and Search screens to the recipe app, and recipes show up in all of them. Sort out where things actually live.",
+    "expected": "USE",
+    "rationale": "Giving each content item one home across several screens is part of the workflow."
+  },
+  {
+    "id": "use-desktop-app-shell",
+    "category": "native-app",
+    "prompt": "For the new desktop mail client, decide the windows, main navigation, keyboard order and what gets built first.",
+    "expected": "USE",
+    "rationale": "Screen map, navigation, keyboard skeleton and build order are the output contract."
+  },
+  {
+    "id": "use-second-role-area",
+    "category": "new-section",
+    "prompt": "Admins are getting their own area with users, audit log and plans. Map it out against the screens we already have.",
+    "expected": "USE",
+    "rationale": "A new section with several screens changes the existing map."
+  },
+  {
+    "id": "use-named-ux-architecture",
+    "category": "explicit-invocation",
+    "prompt": "Run ux-architecture on this spec for the clinic scheduling app.",
+    "expected": "USE",
+    "rationale": "The skill is named for an app spec with many screens."
+  },
+  {
+    "id": "skip-one-screen-change",
+    "category": "single-screen",
+    "prompt": "Add a date filter and an export button to the orders screen. Everything else stays where it is.",
+    "expected": "DO_NOT_USE",
+    "rationale": "One screen changes and navigation stays the same; ui-design-contract fits a redesign of that screen better."
+  },
+  {
+    "id": "skip-landing-page",
+    "category": "marketing-page",
+    "prompt": "Plan the sections of a landing page for our new budgeting app.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A landing page is built around an argument, not a screen map."
+  },
+  {
+    "id": "skip-portfolio",
+    "category": "marketing-page",
+    "prompt": "I need a portfolio site that makes studios want to hire me. What goes where?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Portfolios are excluded from the skill."
+  },
+  {
+    "id": "skip-game-menus",
+    "category": "game",
+    "prompt": "Design how the levels, inventory and crafting fit together in my farming game.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Games are an explicit exclusion."
+  },
+  {
+    "id": "skip-code-modules",
+    "category": "code-structure",
+    "prompt": "Our folders are a mess. Propose a module layout for the app's source code.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Code structure is excluded."
+  },
+  {
+    "id": "skip-screen-verdict",
+    "category": "review",
+    "prompt": "Here are screenshots of the five screens we shipped. Tell me what's wrong with them.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A verdict on existing screens is excluded; design-edit reviews built screens."
+  },
+  {
+    "id": "skip-colour-palette",
+    "category": "visual-design",
+    "prompt": "Pick a colour palette and type scale for the app.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The skill produces structure only, not colours or type."
+  },
+  {
+    "id": "skip-which-component",
+    "category": "component-choice",
+    "prompt": "Should this be a dropdown or a segmented control? There are three options.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Component choice belongs to the design system, not to structure."
+  },
+  {
+    "id": "skip-campaign-page",
+    "category": "marketing-page",
+    "prompt": "Lay out the page for our spring sale campaign.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Campaign pages are excluded."
+  },
+  {
+    "id": "skip-unrelated-query",
+    "category": "unrelated",
+    "prompt": "This SQL query takes eight seconds. Why is it so slow?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Database performance has nothing to do with screen structure."
+  }
+]

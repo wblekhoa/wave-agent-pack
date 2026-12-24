@@ -4,13 +4,21 @@ type: release
 product: wave-agent-pack
 title: "WAVE agent pack — Releases"
 status: active
-updated: 2026-10-11
-summary: "No GitHub releases or tags exist; packages are versioned in their own skill-package.json on main, with the deep-research and audit-codex-storage version history listed."
+updated: 2026-12-24
+summary: "No GitHub releases or tags exist; packages are versioned in their own skill-package.json on main, with each package's version history listed."
 tags: [area/release]
 relations:
   presentedBy: []
 ---
 # WAVE agent pack — Releases (newest first)
+
+## Waiting for the owner's push
+
+- 2026-12-24: 8 new packages, each 0.1.0: ux-architecture, ui-design-contract, design-edit, persona-walkthrough,
+  owner-elicitation, reality-check, handoff, audit-mac-storage. New root README, cover image and `scripts/receipt.mjs`.
+  deep-research 0.2.1 and audit-codex-storage 0.1.1 are unchanged.
+
+## GitHub releases
 
 None published as of 2026-10-11 (checked: `gh release list -R wblekhoa/wave-agent-pack` and `git tag` both empty).
 

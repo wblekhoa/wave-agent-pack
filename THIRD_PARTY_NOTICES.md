@@ -1,18 +1,45 @@
 # Third-Party Notices
 
+## Deep Research
+
 Deep Research is a portable workflow authored for this collection. Its design was informed by the following
 MIT-licensed public projects; no source text or code is copied into this package.
 
-## daymade/claude-code-skills
+### daymade/claude-code-skills
 
 - Source: https://github.com/daymade/claude-code-skills/tree/main/deep-research
 - License: MIT
 - Influence: source typing, staged research, and quality-gate structure
 
-## Weizhena/Deep-Research-skills
+### Weizhena/Deep-Research-skills
 
 - Source: https://github.com/Weizhena/Deep-Research-skills
 - License: MIT
 - Influence: outline-before-investigation workflow
 
 The upstream licenses and copyright notices remain authoritative for their respective projects.
+
+## UX Architecture, UI Design Contract, Persona Walkthrough, Reality Check
+
+Parts of these four skills are adapted from msitarzewski/agency-agents and rewritten. Each package carries the full licence text,
+the source file and the changes in its own `THIRD_PARTY_NOTICES.md`.
+
+- Source: https://github.com/msitarzewski/agency-agents
+- License: MIT, Copyright (c) 2025 AgentLand Contributors
+- Notices: [ux-architecture](skills/ux-architecture/THIRD_PARTY_NOTICES.md),
+  [ui-design-contract](skills/ui-design-contract/THIRD_PARTY_NOTICES.md),
+  [persona-walkthrough](skills/persona-walkthrough/THIRD_PARTY_NOTICES.md),
+  [reality-check](skills/reality-check/THIRD_PARTY_NOTICES.md)
+
+## Design Edit
+
+The reviewer contract is adapted from pbakaus/impeccable and rewritten. The package carries the full licence text and the list of
+changes.
+
+- Source: https://github.com/pbakaus/impeccable
+- License: Apache-2.0, Copyright 2025 Paul Bakaus
+- Notice: [design-edit](skills/design-edit/THIRD_PARTY_NOTICES.md)
+
+## Owner Elicitation, Handoff, Audit Mac Storage, Audit Codex Storage
+
+Written for this collection. No third-party text or code is included.

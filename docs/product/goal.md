@@ -4,8 +4,8 @@ type: goal
 product: wave-agent-pack
 title: "WAVE agent pack — Product goal"
 status: active
-updated: 2026-10-11
-summary: "Public, MIT-licensed collection of verified AI-agent skills: copy one folder into any of five runtimes and prove it with one node command; measures verifier passes, trigger balance and brand-free text."
+updated: 2026-12-24
+summary: "Public, MIT-licensed collection of ten verified AI-agent skills for screen design, working with AI, research and Mac storage: copy one folder into any of five runtimes and prove it with one node command; measures verifier passes, trigger balance and brand-free text."
 tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
 # WAVE agent pack — Product goal
@@ -26,12 +26,13 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
   proves itself with one `node` command.
 
 ## Success measures
-| Measure | Today (observed 2026-10-11) | Target | How it is measured (command, dashboard, store data) |
+| Measure | Today (observed 2026-12-24) | Target | How it is measured (command, dashboard, store data) |
 |---|---|---|---|
-| Package verifiers pass | 2 of 2 (`deep-research`, `audit-codex-storage`) | every package, every push to `main` | `for v in skills/*/evals/verify.mjs; do node "$v"; done` (also the `Verify skills` workflow) |
-| Trigger balance per package | 20 cases, 10 USE / 10 DO_NOT_USE, both packages | unchanged for every new package | `evals/verify.mjs` (WAP-VER-002) |
+| Package verifiers pass | 10 of 10 | every package, every push to `main` | `for v in skills/*/evals/verify.mjs; do node "$v"; done` (also the `Verify skills` workflow) |
+| Trigger balance per package | 20 cases, 10 USE / 10 DO_NOT_USE, all ten packages | unchanged for every new package | `evals/verify.mjs` (WAP-VER-002) |
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
-| Published packages | 2 | not set | `ls skills/` |
+| Receipts match their files | 10 of 10 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
+| Packages | 10 (2 on `main`, 8 waiting for the owner's push) | not set | `ls skills/` |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals
@@ -46,4 +47,5 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
   Releases: `releases.md`
 
 ## Change log
+- 2026-12-24: measures updated for ten packages.
 - 2026-10-11: created.

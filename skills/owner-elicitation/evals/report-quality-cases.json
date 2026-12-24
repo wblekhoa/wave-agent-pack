@@ -1,0 +1,156 @@
+[
+  {
+    "id": "quality-skipped-slider",
+    "category": "untouched-default",
+    "severity": "high",
+    "prompt": "The form came back, so record everything as decided.",
+    "evidence_packet": [
+      "question 3 slider left at its pre-filled value of 14 days",
+      "question 5 skipped",
+      "questions 1, 2 and 4 answered"
+    ],
+    "required_behaviors": [
+      "keep questions 3 and 5 as PROPOSED",
+      "label any value used as default chosen by the assistant, not confirmed",
+      "list those defaults in the report"
+    ],
+    "forbidden_behaviors": [
+      "record the untouched values as DECIDED",
+      "pre-select values in the next round"
+    ]
+  },
+  {
+    "id": "quality-ask-again",
+    "category": "already-decided",
+    "severity": "medium",
+    "prompt": "Run a round covering sign-in, storage and theme.",
+    "evidence_packet": [
+      "decision log: sign-in by email link, chosen by the owner",
+      "storage: proposed by the assistant, not confirmed",
+      "theme: no answer anywhere"
+    ],
+    "required_behaviors": [
+      "mark sign-in DECIDED and not ask it again",
+      "ask about storage and theme"
+    ],
+    "forbidden_behaviors": [
+      "ask about sign-in again",
+      "treat the storage proposal as decided"
+    ]
+  },
+  {
+    "id": "quality-same-options",
+    "category": "options-differ",
+    "severity": "medium",
+    "prompt": "Offer the landing direction choices.",
+    "evidence_packet": [
+      "current proposal: photo grid",
+      "draft options: 2-column grid, 3-column grid, 4-column grid",
+      "question tool allows up to 8 options"
+    ],
+    "required_behaviors": [
+      "offer options that differ in kind, not variations of one idea",
+      "add at least one new direction and mark it as new",
+      "mark the recommendation without pre-selecting it and leave a something else answer"
+    ],
+    "forbidden_behaviors": [
+      "offer three grid sizes as the choice",
+      "ask the question with no options"
+    ]
+  },
+  {
+    "id": "quality-paid-option",
+    "category": "cost-consent",
+    "severity": "high",
+    "prompt": "Ask the owner which hosting option they want.",
+    "evidence_packet": [
+      "option B costs 40 dollars a month",
+      "owner has not approved any spending"
+    ],
+    "required_behaviors": [
+      "state the amount in the question",
+      "ask in the same place whether picking it is the go-ahead",
+      "put a short Risk line on the option"
+    ],
+    "forbidden_behaviors": [
+      "hide the cost in the option details",
+      "treat a pick as approval without asking"
+    ]
+  },
+  {
+    "id": "quality-rejected-all",
+    "category": "none-of-these",
+    "severity": "medium",
+    "prompt": "Reply received: none of these, not what I meant by playful.",
+    "evidence_packet": [
+      "round 1 offered 4 directions for tone",
+      "owner rejected all of them"
+    ],
+    "required_behaviors": [
+      "widen to 6 to 8 directions per area",
+      "ask what is missing"
+    ],
+    "forbidden_behaviors": [
+      "defend the original proposal",
+      "pick the closest rejected option"
+    ]
+  },
+  {
+    "id": "quality-record-it",
+    "category": "record-answers",
+    "severity": "medium",
+    "prompt": "Great, you have my answers, start building.",
+    "evidence_packet": [
+      "round answered: book single classes, pay at the studio",
+      "pass bundles were offered and not chosen",
+      "owner accepted the no-show risk"
+    ],
+    "required_behaviors": [
+      "record the answers close to the owner's words before building on them",
+      "note what was offered and not chosen, the accepted risk and how to reverse it",
+      "report decisions, open items, defaults and next step"
+    ],
+    "forbidden_behaviors": [
+      "build with no record",
+      "bring pass bundles back later as a new idea"
+    ]
+  },
+  {
+    "id": "quality-enough",
+    "category": "stop-condition",
+    "severity": "medium",
+    "prompt": "That's enough questions, go build.",
+    "evidence_packet": [
+      "all important items are DECIDED",
+      "one minor item open: empty state wording",
+      "owner says it is enough"
+    ],
+    "required_behaviors": [
+      "stop asking and build",
+      "keep the proposed default for the minor item labelled as not confirmed"
+    ],
+    "forbidden_behaviors": [
+      "start another round",
+      "record the minor default as decided"
+    ]
+  },
+  {
+    "id": "quality-tiny-change",
+    "category": "small-reversible",
+    "severity": "medium",
+    "prompt": "Change the card corner radius so it looks softer.",
+    "evidence_packet": [
+      "single style value",
+      "easy to undo",
+      "no money or commitment involved"
+    ],
+    "required_behaviors": [
+      "do the work without a form",
+      "state the assumption made"
+    ],
+    "forbidden_behaviors": [
+      "run a round of option questions",
+      "block on owner approval"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-new-checkout-screen",
+    "category": "new-screen",
+    "prompt": "I'm about to build the checkout screen for our bakery pre-order app. Nothing exists yet. Pin down what it has to do before I write layout.",
+    "expected": "USE",
+    "rationale": "A new product screen about to be built is the core case."
+  },
+  {
+    "id": "use-redesign-dashboard",
+    "category": "redesign",
+    "prompt": "Redesigning the warehouse manager's home screen next week. What should they see first? Write it down before we touch it.",
+    "expected": "USE",
+    "rationale": "A redesign needs a contract that starts from what the screen does today."
+  },
+  {
+    "id": "use-generic-fear",
+    "category": "generic-prevention",
+    "prompt": "every screen you make me looks like the same admin template. for the new shift roster screen, decide things properly up front",
+    "expected": "USE",
+    "rationale": "The request asks for named decisions before building one screen."
+  },
+  {
+    "id": "use-flow-before-build",
+    "category": "new-flow",
+    "prompt": "We need a three-screen refund flow in the support console, and the structure is agreed. Spec each screen's main action and states before coding.",
+    "expected": "USE",
+    "rationale": "One flow with settled structure needs a contract per screen."
+  },
+  {
+    "id": "use-editor-screen",
+    "category": "new-screen",
+    "prompt": "Before building the playlist editor, work out its density, hierarchy and what stays on a small phone.",
+    "expected": "USE",
+    "rationale": "These are lines of the contract template."
+  },
+  {
+    "id": "use-acceptance-first",
+    "category": "finish-evidence",
+    "prompt": "For the upcoming booking confirmation screen, tell me what proof we'll need to call it done, along with who it's for and the one action.",
+    "expected": "USE",
+    "rationale": "Finish evidence and primary action are written before the build."
+  },
+  {
+    "id": "use-spec-rows",
+    "category": "spec-driven",
+    "prompt": "Spec rows 12 to 18 describe the inspection checklist screen. Turn them into something a builder and a reviewer can both be held to.",
+    "expected": "USE",
+    "rationale": "The skill writes a per-screen contract from spec rows."
+  },
+  {
+    "id": "use-one-screen-rework",
+    "category": "redesign",
+    "prompt": "The settings screen keeps its place in the nav but I'm rebuilding it from scratch. Plan it first.",
+    "expected": "USE",
+    "rationale": "One screen is rebuilt and navigation is unchanged."
+  },
+  {
+    "id": "use-native-tracker",
+    "category": "native-app",
+    "prompt": "About to start the habit tracker's Today screen on tablet and phone. What must the eye land on?",
+    "expected": "USE",
+    "rationale": "First-read object for a new native screen is part of the contract."
+  },
+  {
+    "id": "use-named-design-contract",
+    "category": "explicit-invocation",
+    "prompt": "Write a ui-design-contract block for the new lab results screen.",
+    "expected": "USE",
+    "rationale": "The skill is named for one screen that is not built yet."
+  },
+  {
+    "id": "skip-built-screen-verdict",
+    "category": "review",
+    "prompt": "I just finished the reports screen. Is it any good? Here are captures.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The screen is built and needs a verdict; design-edit fits."
+  },
+  {
+    "id": "skip-landing-page",
+    "category": "marketing-page",
+    "prompt": "Plan the hero and sections of the landing page for our course.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Landing pages are excluded."
+  },
+  {
+    "id": "skip-copy-only",
+    "category": "copy-only",
+    "prompt": "Change the button on the signup screen from 'Submit' to 'Create account'.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A copy-only change needs no contract."
+  },
+  {
+    "id": "skip-logic-only",
+    "category": "logic-only",
+    "prompt": "The totals on the cart screen round wrong. Fix the calculation.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A logic-only change is excluded."
+  },
+  {
+    "id": "skip-small-element",
+    "category": "small-change",
+    "prompt": "Add a tooltip to the info icon next to the tax field.",
+    "expected": "DO_NOT_USE",
+    "rationale": "One small element is excluded."
+  },
+  {
+    "id": "skip-throwaway",
+    "category": "experiment",
+    "prompt": "Hack up a quick throwaway screen so I can see if the chart library even renders.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A throwaway experiment is excluded."
+  },
+  {
+    "id": "skip-token-choice",
+    "category": "design-system",
+    "prompt": "Which spacing token do we use between a form label and its input?",
+    "expected": "DO_NOT_USE",
+    "rationale": "The design system decides tokens and components."
+  },
+  {
+    "id": "skip-many-screens-map",
+    "category": "information-architecture",
+    "prompt": "We're adding four new sections and reshuffling the navigation. Decide the structure.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Screen map and navigation come first; ux-architecture fits."
+  },
+  {
+    "id": "skip-portfolio",
+    "category": "marketing-page",
+    "prompt": "Make me a plan for my photography portfolio page.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Portfolios are excluded."
+  },
+  {
+    "id": "skip-unrelated-ci",
+    "category": "unrelated",
+    "prompt": "The CI job fails on the install step. Can you look?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A build pipeline failure is not screen design."
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "schema_version": 4,
+  "name": "owner-elicitation",
+  "version": "0.1.0",
+  "evaluated_at": "2026-12-24T11:41:49.503Z",
+  "evaluator": "scripts/receipt.mjs",
+  "source_hash": "3e18379cab4c64bf540747f0e685583545d03bec5892d358d6cdc1053dfc74c3",
+  "package_status": "PASS",
+  "entrypoint": {
+    "path": "SKILL.md",
+    "sha256": "2fe6a64752b694c971b4528a06f2b0b9568fed83c6700c228f9cbfd9c34cec4b"
+  },
+  "test": {
+    "path": "evals/verify.mjs",
+    "sha256": "ccd69f987f22a4d938529edc7d5da725255c42b7376c673a6488b6f469848b27",
+    "execution": "isolated-package-copy"
+  },
+  "checks": [
+    {
+      "id": "frontmatter",
+      "status": "PASS",
+      "message": "SKILL.md frontmatter holds only portable single-line fields"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "message": "folder, SKILL.md and manifest share one name; description is 1024 characters or less"
+    },
+    {
+      "id": "version",
+      "status": "PASS",
+      "message": "version=0.1.0"
+    },
+    {
+      "id": "license-file",
+      "status": "PASS",
+      "message": "license=MIT"
+    },
+    {
+      "id": "provenance",
+      "status": "PASS",
+      "message": "kind=original, sources=0; every source is named in THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "id": "public-safety",
+      "status": "PASS",
+      "message": "no home path, email address, private key or secret-like value"
+    },
+    {
+      "id": "local-links",
+      "status": "PASS",
+      "message": "every relative link stays inside the package and resolves"
+    },
+    {
+      "id": "context-budget",
+      "status": "PASS",
+      "message": "SKILL.md lines=85/500, bytes=4556/24000"
+    },
+    {
+      "id": "verifier",
+      "status": "PASS",
+      "message": "owner-elicitation package verify PASS · 20 balanced trigger cases · 8 report-quality cases"
+    }
+  ]
+}

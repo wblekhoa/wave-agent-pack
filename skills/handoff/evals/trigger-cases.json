@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-write-handoff",
+    "category": "explicit-request",
+    "prompt": "Write a handoff so another agent can pick up the payment bug tomorrow.",
+    "expected": "USE",
+    "rationale": "An explicit request to pass the work on."
+  },
+  {
+    "id": "use-next-session",
+    "category": "next-session",
+    "prompt": "I'm closing the laptop. Prepare context for the next session, we're not done.",
+    "expected": "USE",
+    "rationale": "The user asks for context for the next session."
+  },
+  {
+    "id": "use-colleague",
+    "category": "person",
+    "prompt": "My colleague takes over the import job Monday. Put everything they need into one document.",
+    "expected": "USE",
+    "rationale": "Handing current work to another person."
+  },
+  {
+    "id": "use-other-machine",
+    "category": "device",
+    "prompt": "I want to continue this on my other computer. Write up where we are so I can paste it there.",
+    "expected": "USE",
+    "rationale": "Handing work to another device."
+  },
+  {
+    "id": "use-casual-brain-dump",
+    "category": "casual",
+    "prompt": "ok dump the state for whoever gets this next, including what didn't work",
+    "expected": "USE",
+    "rationale": "An explicit ask to pass on state and failures."
+  },
+  {
+    "id": "use-switch-agent",
+    "category": "another-agent",
+    "prompt": "Switching to a different coding assistant now. Give it what it needs to carry on with the migration.",
+    "expected": "USE",
+    "rationale": "Handing work to another agent."
+  },
+  {
+    "id": "use-ops-takeover",
+    "category": "person",
+    "prompt": "The on-call engineer is taking this incident from me. Write the takeover note from what's really in the repo.",
+    "expected": "USE",
+    "rationale": "Another person takes over unfinished work and needs gathered state."
+  },
+  {
+    "id": "use-fresh-chat",
+    "category": "next-session",
+    "prompt": "This chat is getting long. Write a note I can start a fresh one from.",
+    "expected": "USE",
+    "rationale": "The user explicitly asks for a document for a new session."
+  },
+  {
+    "id": "use-plan-midway",
+    "category": "long-work",
+    "prompt": "We're on phase 3 of the plan and someone else will finish it. Document it for them.",
+    "expected": "USE",
+    "rationale": "Long work following a plan handed to another person."
+  },
+  {
+    "id": "use-named-handoff",
+    "category": "explicit-invocation",
+    "prompt": "/handoff for the reporting feature please",
+    "expected": "USE",
+    "rationale": "The skill is named directly."
+  },
+  {
+    "id": "skip-finished-work",
+    "category": "finished",
+    "prompt": "Great, that's all merged and done. Thanks!",
+    "expected": "DO_NOT_USE",
+    "rationale": "Finished work needs no transfer."
+  },
+  {
+    "id": "skip-status-update",
+    "category": "status",
+    "prompt": "Give me a quick status on where we are.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A status update is excluded."
+  },
+  {
+    "id": "skip-resume",
+    "category": "resuming",
+    "prompt": "Here's the note the last session left. Read it and carry on.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Resuming from someone else's note is excluded."
+  },
+  {
+    "id": "skip-guess-ending",
+    "category": "no-request",
+    "prompt": "I have to grab lunch in a bit. Keep going with the tests.",
+    "expected": "DO_NOT_USE",
+    "rationale": "No request to transfer work; a guess that the session ends is excluded."
+  },
+  {
+    "id": "skip-long-session",
+    "category": "no-request",
+    "prompt": "We've been at this for hours. What's still failing?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A question about state is not a request to pass work on."
+  },
+  {
+    "id": "skip-changelog",
+    "category": "release-notes",
+    "prompt": "Write the changelog entry for this release.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A changelog is not a transfer of unfinished work."
+  },
+  {
+    "id": "skip-commit-push",
+    "category": "git",
+    "prompt": "Commit what we have and push it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A git operation, not a transfer document."
+  },
+  {
+    "id": "skip-release-verdict",
+    "category": "release",
+    "prompt": "Before we ship, check the build really does what we claim.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A release verdict belongs to reality-check."
+  },
+  {
+    "id": "skip-new-idea",
+    "category": "elicitation",
+    "prompt": "Before building the new module, ask me what you need to know.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Collecting owner decisions belongs to owner-elicitation."
+  },
+  {
+    "id": "skip-unrelated-translate",
+    "category": "unrelated",
+    "prompt": "Translate this error message into French.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Translation is unrelated to passing work on."
+  }
+]
