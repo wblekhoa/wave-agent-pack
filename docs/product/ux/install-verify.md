@@ -41,8 +41,8 @@ relations:
   helper's unit tests and `--help`).
 - Each package ships `verification-receipt.json`, bound by hash to the package files and to `SKILL.md`. The receipt
   says the package passed its declared checks at `evaluated_at`; it does not claim native auto-discovery.
-  `node scripts/receipt.mjs check` runs every package check again, compares the files with the receipt and
-  the folders with the README list.
+  `node scripts/receipt.mjs check` compares the files with the receipt and the folders with the README
+  list, and runs every package check again where the files still match.
 - Every push to `main` and every pull request runs all package verifiers in GitHub Actions; the run fails if no
   verifier is found.
 

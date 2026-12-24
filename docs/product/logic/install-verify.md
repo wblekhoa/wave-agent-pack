@@ -36,7 +36,7 @@ workflow.
 | WAP-VER-005 | CI runs every `skills/*/evals/verify.mjs` on pushes to `main`, pull requests and manual dispatch, and fails when no verifier exists. | live | `.github/workflows/verify.yml` |
 | WAP-VER-006 | A package's storage helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). The `audit-mac-storage` scanner writes only the report named by `--out`. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` |
 | WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |
-| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. `check` runs every package check again, fails a folder without a manifest or receipt, and fails when the folders and the README list differ. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
+| WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. `check` fails a package whose files changed without running its code, runs every check again on the others, fails a folder without a manifest or receipt, and fails when the folders and the README list differ. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
 
 ## States and transitions
 | State | Trigger | Next state | Edge case |

@@ -159,10 +159,10 @@ def git(cwd, *args):
     return run('git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', str(cwd), *args, timeout=60)
 
 
-def find_repos(root, depth=4):
+def find_repos(root, unreadable, depth=4):
     """Main checkouts under a folder: a .git directory, not the .git file of a linked worktree."""
     root, repos = Path(root), []
-    for dirpath, dirnames, _ in os.walk(root):
+    for dirpath, dirnames, _ in os.walk(root, onerror=lambda error: unreadable.append(f'folder {error.filename}')):
         here = Path(dirpath)
         if (here / '.git').is_dir():
             repos.append(here)
@@ -256,7 +256,7 @@ def scan(days, timeout, repo_roots):
         if not root.is_dir():
             unreadable.append(f'--repos folder {root}: not a folder')
             continue
-        for repo in find_repos(root):
+        for repo in find_repos(root, unreadable):
             worktrees += scan_worktrees(repo, timeout, folders, unreadable)
     return {
         'at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),

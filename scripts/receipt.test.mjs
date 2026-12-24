@@ -43,7 +43,10 @@ test("check runs the checks again instead of trusting the stored PASS", (t) => {
   fs.writeFileSync(path.join(root, "evals", "verify.mjs"), "throw new Error('broken verifier');\n");
   const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
   fs.writeFileSync(file, JSON.stringify({ ...receipt, source_hash: sourceHash(root) }));
-  assert.match(checkReceipt(root, NAME).join(), /^verifier: /);
+  assert.match(checkReceipt(root, NAME).join(), /^verifier: ./);
+  fs.writeFileSync(path.join(root, "evals", "verify.mjs"), "process.exit(3);\n");
+  assert.deepEqual(checkReceipt(root, NAME), ["package files changed after the receipt was written"]);
+  assert.match(runChecks(root, NAME).checks.at(-1).message, /exit code 3/);
 });
 
 test("a folder that lost its manifest or receipt fails, and a missing or unlisted package is named", (t) => {

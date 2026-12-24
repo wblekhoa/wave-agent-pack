@@ -22,7 +22,7 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
   - Four of them adapt an MIT-licensed project and one adapts an Apache-2.0 project and a second MIT project. Those
     five ship the full licence texts and a list of changes; their manifests say `derived`.
   - `scripts/receipt.mjs` writes and checks `verification-receipt.json` with this repository alone, so WAP-VER-008 is live.
-    `check` runs every check again and compares the folders with the README list. Receipts are self-issued: they catch a
+    `check` runs every check again where the files still match, and compares the folders with the README list. Receipts are self-issued: they catch a
     forgotten change, not a forger. Receipts of the two older packages were written by the earlier private tool and pass
     the new check unchanged.
   - Examples in the READMEs are real output or labelled illustrative. Install commands are only those that were run.

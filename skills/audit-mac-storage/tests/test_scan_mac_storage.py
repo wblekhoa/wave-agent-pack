@@ -129,7 +129,16 @@ class Worktrees(TempHome):
         for folder in ('one/.git', 'node_modules/dep/.git', 'a/b/c/d/e/.git', 'linked'):
             (self.root / folder).mkdir(parents=True)
         (self.root / 'linked/.git').write_text('gitdir: elsewhere')
-        self.assertEqual(scan.find_repos(self.root), [self.root / 'one'])
+        self.assertEqual(scan.find_repos(self.root, []), [self.root / 'one'])
+
+    @unittest.skipIf(os.geteuid() == 0, 'root can read everything')
+    def test_folder_without_permission_is_named(self):
+        closed = self.root / 'closed'
+        closed.mkdir(mode=0)
+        self.addCleanup(closed.chmod, 0o700)
+        unreadable = []
+        self.assertEqual(scan.find_repos(self.root, unreadable), [])
+        self.assertEqual(unreadable, [f'folder {closed}'])
 
     def test_real_worktree_is_read_and_left_as_it_was(self):
         env = {**os.environ, 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1'}

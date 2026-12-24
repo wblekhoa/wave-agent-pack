@@ -114,7 +114,7 @@ export function runChecks(root, name) {
     fs.cpSync(root, path.join(copy, name), { recursive: true });
     const run = spawnSync(process.execPath, [manifest.verification.test], { cwd: path.join(copy, name), encoding: "utf8" });
     const output = (run.status === 0 ? run.stdout : run.stderr).trim();
-    add("verifier", run.status === 0, output.split("\n").at(run.status === 0 ? -1 : 0));
+    add("verifier", run.status === 0, output.split("\n").at(run.status === 0 ? -1 : 0) || `exit code ${run.status}, no message`);
   } finally {
     fs.rmSync(copy, { recursive: true, force: true });
   }
@@ -148,6 +148,8 @@ export function checkReceipt(root, name) {
   if (receipt.name !== name || receipt.version !== manifest.version) problems.push("receipt names another package or version");
   if (receipt.source_hash !== sourceHash(root)) problems.push("package files changed after the receipt was written");
   if (receipt.package_status !== "PASS") problems.push(`package_status is ${receipt.package_status}`);
+  // A changed copy is not trusted, so its verifier must not run.
+  if (problems.length) return problems;
   for (const check of runChecks(root, name).checks) if (check.status !== "PASS") problems.push(`${check.id}: ${check.message}`);
   return problems;
 }

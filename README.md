@@ -73,10 +73,10 @@ node skills/owner-elicitation/evals/verify.mjs
 node scripts/receipt.mjs check
 ```
 
-The first command checks one skill. The second runs all the checks of every skill again and compares its files with
-`verification-receipt.json`, so a forgotten change shows up. We write the receipts ourselves: they do not protect you from someone who
-changes a skill and its receipt together, so clone from this repository. A pass does not prove that an agent will follow a skill, or
-that every runtime will find it.
+The first command checks one skill. The second compares the files of every skill with `verification-receipt.json`, so a forgotten
+change shows up, and runs all the checks again where nothing changed. We write the receipts ourselves: they do not protect you
+from someone who changes a skill and its receipt together, so clone from this repository. A pass does not prove that an agent will
+follow a skill, or that every runtime will find it.
 
 ## Publication policy
 
