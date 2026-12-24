@@ -12,10 +12,10 @@
   html, body { margin: 0; background: transparent; }
   #cover { position: relative; width: 1280px; height: 600px; border-radius: 24px; overflow: hidden; background: #0e0f13; }
   canvas { position: absolute; inset: 0; width: 1280px; height: 600px; }
-  #copy { position: absolute; left: 72px; top: 0; height: 564px; display: flex; flex-direction: column; justify-content: center;
+  #copy { position: absolute; left: 72px; top: 0; height: 556px; display: flex; flex-direction: column; justify-content: center;
     font-family: Body, 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; color: #f6f6fa; }
-  h1 { margin: 0; font-family: Head, 'Helvetica Neue', sans-serif; font-size: 112px; line-height: .94; font-weight: 500; letter-spacing: -6px; word-spacing: 12px; color: transparent; }
-  p { margin: 62px 0 0; font-size: 28px; line-height: 1.36; letter-spacing: -.5px; color: #c3c5d6; }
+  h1 { margin: 0; font-family: Head, 'Helvetica Neue', sans-serif; font-size: 112px; line-height: .94; font-weight: 500; letter-spacing: -5px; word-spacing: 8px; }
+  p { margin: 52px 0 0; font-size: 28px; line-height: 1.36; letter-spacing: -.5px; color: #c3c5d6; }
 </style>
 <div id="cover">
   <canvas id="c" width="2560" height="1200"></canvas>
@@ -23,7 +23,7 @@
 </div>
 <script>
 const W = 1280, H = 600, S = 2, PW = W * S, PH = H * S;
-const ctx = document.getElementById('c').getContext('2d'), main = ctx;
+const ctx = document.getElementById('c').getContext('2d');
 let seed = 0x57415645;
 const rnd = () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.28318 * rnd());
@@ -99,7 +99,7 @@ ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source
 // Glyphs, light to dense; now and then a letter of the name.
 ctx.scale(S, S); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 const ramp = '.:+*=#%', name = 'WAVE';
-const glyph = (x, y, l, a, size = 9.5, tint = 0, ctx = main) => {
+const glyph = (x, y, l, a, size = 9.5, tint = 0) => {
   const ch = rnd() < .2 && l > .12 ? name[Math.floor(rnd() * 4)] : ramp[clamp(Math.floor(l * 7 + rnd() * 1.2 - .4), 0, 6)];
   const w = clamp(l * 1.1 + tint); ctx.fillStyle = `rgba(${mix(116, 240, w)},${mix(112, 240, w)},${mix(246, 255, w)},${a})`;
   ctx.font = `600 ${size}px Menlo, monospace`; ctx.fillText(ch, x, y); };
@@ -134,35 +134,5 @@ for (let y = -RY * 1.3; y <= RY * 1.3; y += 8.2) for (let x = -RX * 1.3; x <= RX
 for (let q = 0; q < 150; q++) { const x = rnd() * W, y = rnd() * H * .8, a = Math.pow(rnd(), 3) * .7 + .08;
   if (x < 650 && y > 105 && y < 440) continue;
   if (rnd() < .3) glyph(x, y, rnd() * .5, a * .8, 7.5); else { ctx.fillStyle = `rgba(200,202,255,${a})`; ctx.fillRect(x, y, 1.4, 1.4); } }
-
-// The title stands in the same space as the wave: it turns away towards the star, has thin walls, and trails off into glyphs.
-(async () => {
-  await document.fonts.load("600 112px Head");
-  const left = 72, base = [184, 300], lines = ['WAVE', 'agent pack'], horizon = 262;
-  const layer = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(S, S);
-    g.font = "600 130px Head, 'Helvetica Neue', sans-serif"; g.letterSpacing = '-6px'; g.wordSpacing = '10px'; return [c, g]; };
-  const words = g => lines.forEach((line, i) => g.fillText(line, left, base[i]));
-  const at = (g, t) => { g.setTransform(S * (1 - t), 0, 0, S * (1 - t), starAt.x * t * S, starAt.y * t * S); words(g); g.setTransform(S, 0, 0, S, 0, 0); };
-  const [out, o] = layer();
-  // Trail: how far back each letter reaches, drawn as glyphs that thin out with depth.
-  const [, far] = layer(), TRAIL = .17, WALL = .026;
-  for (let n = 90; n > 0; n--) { far.fillStyle = `rgb(${Math.round(255 * (1 - n / 90))},0,0)`; at(far, WALL + n / 90 * TRAIL); }
-  const data = far.getImageData(0, 0, PW, PH).data;
-  o.save(); o.textAlign = 'center'; o.textBaseline = 'middle';
-  for (let y = 4; y < H; y += 9) for (let x = 4; x < 900; x += 7.4) { const k = (Math.floor(y * S) * PW + Math.floor(x * S)) * 4;
-    if (!data[k + 3]) continue; const near = data[k] / 255; if (rnd() > .1 + near * .8) continue;
-    glyph(x, y, near * .55 * (.5 + rnd() * .6), .1 + near * near * .55, 7.6, 0, o); }
-  o.restore();
-  // Walls: thin and dark, a little brighter next to the face.
-  for (let n = 46; n > 0; n--) { const e = Math.pow(1 - n / 46, 1.6); o.fillStyle = `rgb(${mix(17, 74, e)},${mix(16, 62, e)},${mix(34, 176, e)})`; at(o, n / 46 * WALL); }
-  // Face: lit from the star.
-  const light = o.createRadialGradient(starAt.x, starAt.y, 300, starAt.x, starAt.y, 960);
-  light.addColorStop(0, '#ffffff'); light.addColorStop(.5, '#f6f5fd'); light.addColorStop(1, '#cfcdee'); o.fillStyle = light; words(o);
-  // Turn the sheet: full size at the left edge, smaller towards the star, around one horizon.
-  ctx.imageSmoothingQuality = 'high';
-  const turn = .00042;
-  for (let X = left * S; X < 900 * S; X++) { const d = (X / S - left), u = d / (1 - turn * d), k = 1 / (1 + turn * u), sx = (left + u) * S; if (sx > PW - 2) break;
-    ctx.drawImage(out, sx, 0, 1 / (k * k), PH, X / S, horizon - horizon * k, 1 / S, H * k); }
-  document.body.dataset.ready = '1';
-})();
+document.body.dataset.ready = '1';
 </script>
