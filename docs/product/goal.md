@@ -4,7 +4,7 @@ type: goal
 product: wave-agent-pack
 title: "WAVE agent pack — Product goal"
 status: active
-updated: 2026-12-24
+updated: 2026-12-25
 summary: "Public, MIT-licensed collection of thirteen verified AI-agent skills for screen design, working with AI, research and Mac storage: copy one folder into any of five runtimes and check its files with one node command; measures verifier passes, trigger balance and brand-free text."
 tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
@@ -26,7 +26,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 ## Promise
 - Copy one folder and you get a skill that declares its owner, provenance, licence and runtime adapters, and that
   comes with one `node` command that checks its files, its rules' wording and its scripts' tests. It does not prove that an agent
-  follows the skill, or does better work with it.
+  follows the skill, or does better work with it; a separate blind comparison tests that, one skill at a time.
 
 ## Success measures
 | Measure | Today (observed 2026-12-24) | Target | How it is measured (command, dashboard, store data) |
@@ -36,7 +36,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
 | Receipts match their files | 13 of 13 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
 | Packages | 13, all on `main` | not set | `ls skills/` |
-| Skills shown to improve an agent's work | 0 of 13 | every published skill | not built: same task with and without the skill, judged blind |
+| Skills shown to improve an agent's work | 5 of 13 (2026-12-25): audit-codex-storage, audit-mac-storage, in-your-own-words, learn, reflect. Small sample: one or two tasks each | every published skill | same task with and without the skill, on two models, judged blind by two judges per pair; the scripts are not in this repository |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals
@@ -51,5 +51,6 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
   Releases: `releases.md`
 
 ## Change log
+- 2026-12-25: first results of the blind comparison.
 - 2026-12-24: measures updated for ten packages, then for thirteen.
 - 2026-10-11: created.

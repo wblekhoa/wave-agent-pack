@@ -12,6 +12,12 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
+## Not on `main` yet
+
+- 2026-12-25: shorter design-edit 0.2.0, ux-architecture 0.2.0, persona-walkthrough 0.2.0, deep-research 0.3.0 and
+  audit-mac-storage 0.3.0. The safety rules of audit-mac-storage are unchanged. design-edit has no limit of 8 findings any more:
+  it gives one entry for each problem, the dangerous ones first. ux-architecture gives every requirement a place or a written reason.
+
 ## On `main` since 2026-12-25 (f7c337b)
 
 - 2026-12-24: audit-codex-storage 0.2.0. Fixes: unreadable folders were reported as 0 bytes; full command lines, which can hold

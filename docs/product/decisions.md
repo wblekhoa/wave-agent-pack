@@ -4,13 +4,26 @@ type: decision
 product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
-updated: 2026-12-24
-summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, and the growth to thirteen packages with a public receipt tool."
+updated: 2026-12-25
+summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, and five skills shortened after a blind comparison."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-25 · Five skills shortened after a blind comparison
+- **Context**: nine skills were compared with no skill at all: same task, two models, two blind judges per pair. Four won every
+  vote. Five did not: audit-mac-storage, deep-research, persona-walkthrough, ux-architecture and design-edit.
+- **Decision**:
+  - Shorten those five to what their answers need, and compare them again on new tasks.
+  - audit-mac-storage 0.3.0 then won every vote against no skill, and tied with the longer version. It stays.
+  - The other four were edited once more. Their last comparison is not finished, so there is no verdict on them yet.
+  - Checks changed on purpose: design-edit's limit of 8 findings became "One entry for each problem"; its quality cases dropped the
+    limit and test for one fix per problem; ux-architecture has one more fixed sentence.
+- **Limits**: one or two tasks per skill, one run per model, and all judges are the same model. The scripts are not in this repository.
+- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`.
+- **Reversal**: restore the five folders from dc2f0ea.
 
 ## 2026-12-24 · Three more skills for working with an AI agent
 - **Context**: the group covered asking, proving and handing over, but not checking the agent's understanding, keeping lessons
