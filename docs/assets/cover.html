@@ -13,13 +13,20 @@
   #cover { position: relative; width: 1280px; height: 600px; border-radius: 24px; overflow: hidden; background: #0e0f13; }
   canvas { position: absolute; inset: 0; width: 1280px; height: 600px; }
   #copy { position: absolute; left: 72px; top: 0; height: 556px; display: flex; flex-direction: column; justify-content: center;
-    font-family: Body, 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; color: #f6f6fa; }
-  h1 { margin: 0; font-family: Head, 'Helvetica Neue', sans-serif; font-size: 112px; line-height: .94; font-weight: 500; letter-spacing: -5px; word-spacing: 8px; }
+    font-family: Body, 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; color: #fff; }
+  h1 { margin: 0 0 0 -4px; font-family: Head, 'Helvetica Neue', sans-serif; font-size: 112px; line-height: .94; font-weight: 500; letter-spacing: -5px; word-spacing: 8px; }
+  #logo { display: flex; align-items: center; gap: 24px; height: 84px; margin-bottom: 22px; }
+  #symbol { height: 84px; }
+  #wordmark { height: 84px; }
   p { margin: 52px 0 0; font-size: 28px; line-height: 1.36; letter-spacing: -.5px; color: #c3c5d6; }
 </style>
 <div id="cover">
   <canvas id="c" width="2560" height="1200"></canvas>
-  <div id="copy"><h1>WAVE<br>agent pack</h1><p>Skills that streamline the way you work<br>on your computer with AI agents</p></div>
+  <div id="copy">
+    <!-- The WAVE logo, white version, paths unchanged: symbol and wordmark. -->
+    <div id="logo"><svg id="symbol" viewBox="1.2227 1.1094 19.5546 19.5556" fill="#fff"><path d="M11 18.2207C11 19.5707 9.90564 20.665 8.55566 20.665C7.20564 20.665 6.11133 19.5707 6.11133 18.2207C6.1114 16.8707 7.20568 15.7764 8.55566 15.7764H11V18.2207ZM18.333 15.7764C19.683 15.7764 20.7773 16.8707 20.7773 18.2207C20.7773 19.5707 19.683 20.665 18.333 20.665C16.9831 20.6649 15.8887 19.5706 15.8887 18.2207C15.8887 16.8708 16.9832 15.7765 18.333 15.7764ZM3.66699 10.8877C5.01687 10.8879 6.11133 11.9821 6.11133 13.332C6.11128 14.6819 5.01684 15.7762 3.66699 15.7764C2.31699 15.7764 1.2227 14.682 1.22266 13.332C1.22266 11.982 2.31696 10.8877 3.66699 10.8877ZM13.4443 10.8877C14.7944 10.8877 15.8887 11.982 15.8887 13.332C15.8886 14.682 14.7943 15.7764 13.4443 15.7764H11V13.332C11 11.982 12.0944 10.8878 13.4443 10.8877ZM8.55566 5.99902C9.90564 5.99908 11 7.09337 11 8.44336C10.9998 9.79321 9.90554 10.8876 8.55566 10.8877C7.20573 10.8877 6.11149 9.79325 6.11133 8.44336V5.99902H8.55566ZM18.333 5.99902C19.683 5.99902 20.7773 7.09333 20.7773 8.44336C20.7772 9.79325 19.6829 10.8877 18.333 10.8877C16.9832 10.8875 15.8888 9.79314 15.8887 8.44336C15.8887 7.09344 16.9831 5.9992 18.333 5.99902ZM3.66699 1.10938C5.01672 1.10955 6.11108 2.204 6.11133 3.55371V5.99902H3.66699C2.31696 5.99902 1.22266 4.90374 1.22266 3.55371C1.22291 2.20389 2.31712 1.10938 3.66699 1.10938ZM13.4443 1.10938C14.7942 1.10938 15.8884 2.20389 15.8887 3.55371C15.8887 4.90374 14.7944 5.99902 13.4443 5.99902C12.0944 5.99896 11 4.9037 11 3.55371C11.0002 2.20393 12.0945 1.10943 13.4443 1.10938Z"/></svg>
+    <svg id="wordmark" viewBox="0 0 53.1395 13.6888" fill="#fff"><path d="M47.3707 8.0373V11.1075H53.1395V13.6888H44.672V0H53.0417V2.58132H47.3707V5.49509H52.5529V8.0373H47.3707Z"/><path d="M38.7377 13.6888H35.3937L30.7982 0H33.7315L37.0755 10.5208L40.3999 0H43.3528L38.7377 13.6888Z"/><path d="M31.4644 13.6888H28.5311L27.7098 11.2248H22.2538L21.4325 13.6888H18.5187L23.3098 0H26.6538L31.4644 13.6888ZM24.9916 3.10932L23.1142 8.70218H26.8689L24.9916 3.10932Z"/><path d="M6.90308 13.6888H3.83287L0 1.59344e-06H2.83554L5.45597 10.1493L8.31107 1.59344e-06H10.6186L13.4933 10.1493L16.1137 1.59344e-06H18.9492L15.1164 13.6888H12.0462L9.46484 4.6542L6.90308 13.6888Z"/></svg></div>
+    <h1>agent pack</h1><p>Skills that streamline the way you work<br>on your computer with AI agents</p></div>
 </div>
 <script>
 const W = 1280, H = 600, S = 2, PW = W * S, PH = H * S;
