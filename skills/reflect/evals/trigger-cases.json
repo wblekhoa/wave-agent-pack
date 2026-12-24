@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-reflect-session",
+    "category": "explicit-request",
+    "prompt": "Reflect on this session and keep what's worth keeping.",
+    "expected": "USE",
+    "rationale": "An explicit request to look back and keep lessons."
+  },
+  {
+    "id": "use-not-again",
+    "category": "repeated-mistake",
+    "prompt": "That's the second time the dates broke the import. Make sure we don't learn this a third time.",
+    "expected": "USE",
+    "rationale": "The user wants a repeated mistake to be remembered."
+  },
+  {
+    "id": "use-save-lessons",
+    "category": "explicit-request",
+    "prompt": "Before I close this, save the lessons from today's debugging.",
+    "expected": "USE",
+    "rationale": "Asks for lessons to be saved."
+  },
+  {
+    "id": "use-corrections",
+    "category": "corrections",
+    "prompt": "I corrected you four times today. Go back over those and write down what to do differently.",
+    "expected": "USE",
+    "rationale": "Corrections are the strongest source of lessons."
+  },
+  {
+    "id": "use-why-decision",
+    "category": "decision",
+    "prompt": "We picked the slower library on purpose. Look back at why and record it so nobody undoes it.",
+    "expected": "USE",
+    "rationale": "A decision whose reason must be kept."
+  },
+  {
+    "id": "use-casual-lookback",
+    "category": "casual",
+    "prompt": "ok what did we actually learn from all that? keep the useful bits",
+    "expected": "USE",
+    "rationale": "A casual request to look back and keep lessons."
+  },
+  {
+    "id": "use-failed-attempts",
+    "category": "failed-attempt",
+    "prompt": "We tried three things that made it worse. Note them so the next person doesn't repeat them.",
+    "expected": "USE",
+    "rationale": "Failed attempts are to be kept as lessons, not as unfinished work."
+  },
+  {
+    "id": "use-rule-or-check",
+    "category": "prevention",
+    "prompt": "Look at what went wrong this week in here and tell me which mistakes a test could have caught.",
+    "expected": "USE",
+    "rationale": "Turning mistakes into checks is part of the skill."
+  },
+  {
+    "id": "use-clean-lessons",
+    "category": "existing-lessons",
+    "prompt": "Go over what we learned today and merge it with the lessons file, no duplicates.",
+    "expected": "USE",
+    "rationale": "New lessons have to be compared with those on file."
+  },
+  {
+    "id": "use-named-reflect",
+    "category": "explicit-invocation",
+    "prompt": "/reflect on the migration work",
+    "expected": "USE",
+    "rationale": "The user names the skill."
+  },
+  {
+    "id": "skip-unfinished-work",
+    "category": "handoff",
+    "prompt": "I have to stop halfway. Write down where we are so tomorrow's session can go on.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Passing on unfinished work is a handoff, not a lesson."
+  },
+  {
+    "id": "skip-thanks-done",
+    "category": "no-request",
+    "prompt": "Perfect, that works. Thanks!",
+    "expected": "DO_NOT_USE",
+    "rationale": "The work ended, but nobody asked to look back."
+  },
+  {
+    "id": "skip-changelog",
+    "category": "release-notes",
+    "prompt": "Write the changelog entry for this version.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A changelog tells users what changed."
+  },
+  {
+    "id": "skip-code-review",
+    "category": "code-review",
+    "prompt": "Review this diff for bugs before I merge it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Reviewing code is another job."
+  },
+  {
+    "id": "skip-still-debugging",
+    "category": "work-in-progress",
+    "prompt": "The import still fails on the second file. Keep looking.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The work is still going on."
+  },
+  {
+    "id": "skip-quiz-me",
+    "category": "learning",
+    "prompt": "Teach me how the connection pool we just used works.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Teaching the user a concept is a different skill."
+  },
+  {
+    "id": "skip-remember-one-fact",
+    "category": "single-fact",
+    "prompt": "Remember that our staging server is called heron.",
+    "expected": "DO_NOT_USE",
+    "rationale": "One stated fact can be saved directly, with no look back."
+  },
+  {
+    "id": "skip-status",
+    "category": "status",
+    "prompt": "Where are we with the settings page?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A status question, nothing to learn from."
+  },
+  {
+    "id": "skip-release-proof",
+    "category": "release",
+    "prompt": "Check that the build we are about to ship does what the notes say.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Checking a release needs evidence, not lessons."
+  },
+  {
+    "id": "skip-unrelated-email",
+    "category": "unrelated",
+    "prompt": "Draft a friendly reminder about Friday's lunch.",
+    "expected": "DO_NOT_USE",
+    "rationale": "There is no work to look back on."
+  }
+]

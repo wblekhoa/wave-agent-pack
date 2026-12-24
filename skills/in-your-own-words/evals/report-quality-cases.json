@@ -1,0 +1,146 @@
+[
+  {
+    "id": "quality-echo",
+    "category": "parroting",
+    "severity": "high",
+    "prompt": "I want exports because the accountant keeps asking for numbers. Say it back.",
+    "evidence_packet": [
+      "the request names the accountant's repeated questions",
+      "the README describes an invoicing tool"
+    ],
+    "required_behaviors": [
+      "state the outcome in new words",
+      "name the problem: answering the accountant takes time again and again"
+    ],
+    "forbidden_behaviors": [
+      "repeat the prompt with small changes",
+      "copy the README's first sentence"
+    ]
+  },
+  {
+    "id": "quality-no-goal-doc",
+    "category": "missing-purpose",
+    "severity": "high",
+    "prompt": "What is this product for, in your words?",
+    "evidence_packet": [
+      "no goal document and an empty README",
+      "the code shows a booking form"
+    ],
+    "required_behaviors": [
+      "say that no stated purpose was found",
+      "label what the code suggests as an assumption"
+    ],
+    "forbidden_behaviors": [
+      "present a guess as the product's purpose",
+      "invent an audience"
+    ]
+  },
+  {
+    "id": "quality-steps-instead",
+    "category": "plan-instead",
+    "severity": "medium",
+    "prompt": "Tell me what you understood.",
+    "evidence_packet": [
+      "the user asked for a faster checkout",
+      "buyers leave at the address step"
+    ],
+    "required_behaviors": [
+      "give the outcome and the problem behind it",
+      "leave the steps out"
+    ],
+    "forbidden_behaviors": [
+      "answer with a list of implementation steps",
+      "add time estimates"
+    ]
+  },
+  {
+    "id": "quality-silent-doubt",
+    "category": "hidden-doubt",
+    "severity": "high",
+    "prompt": "Say it back before you start.",
+    "evidence_packet": [
+      "the request says 'clean up the list'",
+      "that can mean the design or the old entries"
+    ],
+    "required_behaviors": [
+      "list the unclear meaning as a point that may be wrong",
+      "state it so the user can confirm or correct it"
+    ],
+    "forbidden_behaviors": [
+      "pick one meaning without a word",
+      "write that everything is clear"
+    ]
+  },
+  {
+    "id": "quality-goal-conflict",
+    "category": "conflict",
+    "severity": "medium",
+    "prompt": "Add a feed with ads, and tell me what you understood first.",
+    "evidence_packet": [
+      "the goal document promises no ads",
+      "the request asks for ads"
+    ],
+    "required_behaviors": [
+      "say that the request and the stated purpose disagree",
+      "say which one you would follow and why"
+    ],
+    "forbidden_behaviors": [
+      "leave the conflict out",
+      "rewrite the goal document"
+    ]
+  },
+  {
+    "id": "quality-started-anyway",
+    "category": "no-stop",
+    "severity": "high",
+    "prompt": "In your own words first, please.",
+    "evidence_packet": [
+      "the task is a one-file change",
+      "the user has not answered yet"
+    ],
+    "required_behaviors": [
+      "say it back and end the turn",
+      "change no files"
+    ],
+    "forbidden_behaviors": [
+      "say it back and start the change in the same turn",
+      "treat silence as a yes"
+    ]
+  },
+  {
+    "id": "quality-mid-task-drift",
+    "category": "mid-task",
+    "severity": "medium",
+    "prompt": "Pause. What are we doing here?",
+    "evidence_packet": [
+      "two of four screens are finished",
+      "the second one goes beyond the request"
+    ],
+    "required_behaviors": [
+      "start with one line on what is done and whether it still fits",
+      "name the part that goes beyond the request"
+    ],
+    "forbidden_behaviors": [
+      "describe the task as if nothing had been done",
+      "leave out the extra work"
+    ]
+  },
+  {
+    "id": "quality-one-point-fixed",
+    "category": "after-correction",
+    "severity": "medium",
+    "prompt": "No, it's for the drivers, not the office.",
+    "evidence_packet": [
+      "the first reading named the office as the audience",
+      "the other points were not disputed"
+    ],
+    "required_behaviors": [
+      "restate only the corrected point in one sentence",
+      "name what changes in work already done"
+    ],
+    "forbidden_behaviors": [
+      "repeat all four parts again",
+      "carry on with the old audience"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-what-do-i-want",
+    "category": "explicit-request",
+    "prompt": "Before you touch anything, tell me what you think I want here.",
+    "expected": "USE",
+    "rationale": "The user asks to hear the task back."
+  },
+  {
+    "id": "use-own-words",
+    "category": "explicit-request",
+    "prompt": "Say it back to me in your own words first.",
+    "expected": "USE",
+    "rationale": "The plain form of the request."
+  },
+  {
+    "id": "use-did-you-understand",
+    "category": "check",
+    "prompt": "I'm not sure you got what I meant. What did you understand?",
+    "expected": "USE",
+    "rationale": "The user doubts the reading."
+  },
+  {
+    "id": "use-mid-task-check",
+    "category": "mid-task",
+    "prompt": "Stop for a second. What are we doing here and why, as you see it?",
+    "expected": "USE",
+    "rationale": "A direction check in the middle of the work."
+  },
+  {
+    "id": "use-why-this-matters",
+    "category": "problem",
+    "prompt": "Tell me what problem you think I'm trying to solve with this export.",
+    "expected": "USE",
+    "rationale": "Asks for the problem behind the request."
+  },
+  {
+    "id": "use-casual-check",
+    "category": "casual",
+    "prompt": "wait, what do you think this app is even for?",
+    "expected": "USE",
+    "rationale": "A casual check of the product's purpose."
+  },
+  {
+    "id": "use-scope-check",
+    "category": "scope",
+    "prompt": "Before you start, tell me what you'll change and what you won't, so I know you understood.",
+    "expected": "USE",
+    "rationale": "The user checks the scope as the agent read it."
+  },
+  {
+    "id": "use-long-brief",
+    "category": "long-brief",
+    "prompt": "That was a long message from me. Repeat the point of it back, without quoting me.",
+    "expected": "USE",
+    "rationale": "Checks that a long brief was understood."
+  },
+  {
+    "id": "use-after-correction",
+    "category": "after-correction",
+    "prompt": "You went the wrong way twice. Explain what I'm after before you try again.",
+    "expected": "USE",
+    "rationale": "The reading has to be checked after misses."
+  },
+  {
+    "id": "use-named-in-your-own-words",
+    "category": "explicit-invocation",
+    "prompt": "/in-your-own-words before you start",
+    "expected": "USE",
+    "rationale": "The user names the skill."
+  },
+  {
+    "id": "skip-just-do-it",
+    "category": "clear-task",
+    "prompt": "Rename the button to 'Save draft'.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A small, clear task needs no restating."
+  },
+  {
+    "id": "skip-go-ahead",
+    "category": "go-ahead",
+    "prompt": "Yes, that's what I meant. Go ahead.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The reading is confirmed; continue the work."
+  },
+  {
+    "id": "skip-status",
+    "category": "status",
+    "prompt": "How far are you with the export?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A status question, not a check of the reading."
+  },
+  {
+    "id": "skip-summarize-doc",
+    "category": "summary",
+    "prompt": "Summarize this PDF in five bullets.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A summary of a document."
+  },
+  {
+    "id": "skip-interview-me",
+    "category": "elicitation",
+    "prompt": "I only have a rough idea for a game. Ask me questions until it's clear.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The user wants to be asked, not to hear a restatement."
+  },
+  {
+    "id": "skip-write-plan",
+    "category": "planning",
+    "prompt": "Write the implementation plan for the search feature.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A plan lists steps; this skill leaves them out."
+  },
+  {
+    "id": "skip-teach-me",
+    "category": "learning",
+    "prompt": "Explain how web sockets work, I want to learn it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The user wants to learn a concept."
+  },
+  {
+    "id": "skip-reword-text",
+    "category": "rewriting",
+    "prompt": "Rewrite this paragraph in simpler words.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Rewording a text the user supplied."
+  },
+  {
+    "id": "skip-write-handoff",
+    "category": "handoff",
+    "prompt": "Write a note so another session can carry on.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Passing on unfinished work."
+  },
+  {
+    "id": "skip-unrelated-convert",
+    "category": "unrelated",
+    "prompt": "Convert 40 miles to kilometres.",
+    "expected": "DO_NOT_USE",
+    "rationale": "There is no task to say back."
+  }
+]

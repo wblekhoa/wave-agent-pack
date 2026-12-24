@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "name": "learn",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "derived",
+    "statement": "Written for this collection from the maintainer's own private study routine. Its design was informed by the public sources below; no source text or code is included.",
+    "sources": [
+      {
+        "url": "https://github.com/HKUDS/DeepTutor",
+        "license": "Apache-2.0",
+        "contribution": "Idea only: a concept passes on a correct answer, and questions come one at a time"
+      },
+      {
+        "url": "https://www.youtube.com/@aliabdaal",
+        "license": "not applicable, ideas only",
+        "contribution": "Ideas from the video 'How to Learn So Fast People Assume You're Naturally Gifted (with AI)': predict before the explanation, small pieces, comparisons with something familiar"
+      }
+    ]
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/learn",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/learn",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/learn",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/learn",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/learn",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/learn",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-review-list-or-owned-fork",
+    "default_prompt": "Use learn to teach me one concept from this session. One small piece at a time, then quiz me one question at a time."
+  }
+}

@@ -2,7 +2,7 @@
 
 # WAVE agent pack
 
-Ten skills that teach an AI agent to do one job well: plan a screen, ask before building, prove a release works, free up disk
+Thirteen skills that teach an AI agent to do one job well: plan a screen, ask before building, prove a release works, free up disk
 space. Each skill is one folder of plain text you can read first, copy into your project, and check with one command. It works
 without any account, service or private tool of ours.
 
@@ -46,8 +46,14 @@ and app homes.
 | Skill | Use it | You say | You get |
 |---|---|---|---|
 | [Owner Elicitation](skills/owner-elicitation/README.md) | when a request is big or vague | "I want some kind of loyalty thing for my coffee shop app." | One round of questions with real options, then a record of what you decided. Nothing is built on a guess. |
+| [In Your Own Words](skills/in-your-own-words/README.md) | before the work, or when it drifts | "Before you start, tell me what you think I want." | What it is for, what you want and why, what stays untouched, where it may be wrong. Then it stops for your correction. |
 | [Reality Check](skills/reality-check/README.md) | right before a release | "We ship 1.4 today. Check the commit we are about to tag." | "needs-work, 6/8 promises proven. The notes say 'works offline'; nothing in this build shows it." |
+| [Reflect](skills/reflect/README.md) | when the work is done | "Reflect on this session and save what's worth keeping." | "Kept: 2. Dropped: 2." The exact text of each lesson, and a test that would stop the mistake. Saved only on your yes. |
+| [Learn](skills/learn/README.md) | when it works and you want to know why | "Teach me the caching idea we just used, then quiz me." | One small piece at a time, one question at a time. A concept passes only on a correct answer. |
 | [Handoff](skills/handoff/README.md) | when a session has to stop | "I have to stop. Write a handoff for tomorrow." | The next command to run, what is verified and what is not, what already failed and why. |
+
+In Your Own Words extends a skill by [Lauren Tan (poteto)](https://github.com/poteto). Reflect and Handoff differ in what they keep:
+lessons for every later session, or the state of unfinished work for the next one.
 
 ### Research
 

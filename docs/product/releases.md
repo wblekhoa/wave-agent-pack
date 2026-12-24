@@ -14,6 +14,7 @@ relations:
 
 ## Waiting for the owner's push
 
+- 2026-12-24: 3 more packages, each 0.1.0: reflect, learn, in-your-own-words.
 - 2026-12-24: 8 new packages, each 0.1.0: ux-architecture, ui-design-contract, design-edit, persona-walkthrough,
   owner-elicitation, reality-check, handoff, audit-mac-storage. New root README, cover image and `scripts/receipt.mjs`.
   deep-research 0.2.1 and audit-codex-storage 0.1.1 are unchanged.

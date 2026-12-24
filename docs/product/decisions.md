@@ -5,12 +5,24 @@ product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
 updated: 2026-12-24
-summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, and the growth to ten packages with a public receipt tool."
+summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, and the growth to thirteen packages with a public receipt tool."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-24 · Three more skills for working with an AI agent
+- **Context**: the group covered asking, proving and handing over, but not checking the agent's understanding, keeping lessons
+  or learning from the work.
+- **Decision**:
+  - Add reflect, learn and in-your-own-words at 0.1.0.
+  - in-your-own-words is another author's idea. A copy equal to the original would not be added; this one extends it, so it
+    ships as `derived`, with the MIT licence text and credit to Lauren Tan (poteto) in the README, manifest and notices.
+  - learn is original text informed by two public sources, which its notice names.
+  - Left out: private skills that adapt someone else's public skill without adding much, and skills tied to private tools.
+- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`.
+- **Reversal**: delete the three folders and their rows in the README and `THIRD_PARTY_NOTICES.md`.
 
 ## 2026-12-24 · Eight more packages, a fuller README and a public receipt tool
 - **Context**: the pack had two skills and a bare README, while the maintainer's private collection had grown. The owner

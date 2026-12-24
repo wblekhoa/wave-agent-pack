@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-teach-what-we-used",
+    "category": "session-concept",
+    "prompt": "It works, but I don't get why. Teach me the caching idea we just used.",
+    "expected": "USE",
+    "rationale": "The user wants to understand a concept from the work."
+  },
+  {
+    "id": "use-quiz-me",
+    "category": "quiz",
+    "prompt": "Quiz me on what we did today, one question at a time.",
+    "expected": "USE",
+    "rationale": "An explicit request for a quiz."
+  },
+  {
+    "id": "use-named-topic",
+    "category": "topic",
+    "prompt": "I want to properly understand database indexes. Take me through it slowly.",
+    "expected": "USE",
+    "rationale": "A request to learn a named topic."
+  },
+  {
+    "id": "use-due-for-review",
+    "category": "review",
+    "prompt": "What's due for review today?",
+    "expected": "USE",
+    "rationale": "The review mode of the skill."
+  },
+  {
+    "id": "use-explain-to-my-team",
+    "category": "mastery",
+    "prompt": "I have to explain this token flow to my team on Monday. Make sure I really understand it.",
+    "expected": "USE",
+    "rationale": "The user has to be able to explain it alone."
+  },
+  {
+    "id": "use-casual-learn",
+    "category": "casual",
+    "prompt": "ok before we move on, help me actually learn this closure thing",
+    "expected": "USE",
+    "rationale": "A casual request to learn a concept."
+  },
+  {
+    "id": "use-keep-forgetting",
+    "category": "spaced-review",
+    "prompt": "I keep forgetting how rebasing works. Help me make it stick.",
+    "expected": "USE",
+    "rationale": "Needs teaching, a quiz and later review."
+  },
+  {
+    "id": "use-test-my-understanding",
+    "category": "check-understanding",
+    "prompt": "Here's how I think the queue works. Check if I've got it and fill the gaps.",
+    "expected": "USE",
+    "rationale": "The user offers an answer to be graded."
+  },
+  {
+    "id": "use-design-topic",
+    "category": "topic",
+    "prompt": "Teach me visual hierarchy using the screen we just made.",
+    "expected": "USE",
+    "rationale": "Topics other than code count too."
+  },
+  {
+    "id": "use-named-learn",
+    "category": "explicit-invocation",
+    "prompt": "/learn event sourcing",
+    "expected": "USE",
+    "rationale": "The user names the skill."
+  },
+  {
+    "id": "skip-quick-fact",
+    "category": "quick-answer",
+    "prompt": "What does the -p flag do in mkdir?",
+    "expected": "DO_NOT_USE",
+    "rationale": "A quick factual answer is enough."
+  },
+  {
+    "id": "skip-write-docs",
+    "category": "documentation",
+    "prompt": "Write a guide to our caching layer for new developers.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A document for others, not a lesson for the user."
+  },
+  {
+    "id": "skip-fix-it",
+    "category": "work-in-progress",
+    "prompt": "The cache returns old data. Fix it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The user wants the result."
+  },
+  {
+    "id": "skip-explain-diff",
+    "category": "explanation",
+    "prompt": "Explain in two lines what this change does so I can approve it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A short explanation inside the work."
+  },
+  {
+    "id": "skip-save-lessons",
+    "category": "reflection",
+    "prompt": "Save the lessons from this session so we don't repeat the mistake.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Keeping lessons for the project is a different skill."
+  },
+  {
+    "id": "skip-research-choice",
+    "category": "research",
+    "prompt": "Compare three search services and tell me which one we should use.",
+    "expected": "DO_NOT_USE",
+    "rationale": "A decision that needs research."
+  },
+  {
+    "id": "skip-course-copy",
+    "category": "writing",
+    "prompt": "Write the quiz questions for our onboarding course.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Writing teaching material for other people."
+  },
+  {
+    "id": "skip-got-it-thanks",
+    "category": "no-request",
+    "prompt": "Makes sense, thanks. Next task.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The user did not ask to be taught."
+  },
+  {
+    "id": "skip-say-it-back",
+    "category": "restating",
+    "prompt": "Tell me in your own words what you think I want here.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The user checks the agent's understanding, not their own."
+  },
+  {
+    "id": "skip-unrelated-table",
+    "category": "unrelated",
+    "prompt": "Turn this list into a table sorted by price.",
+    "expected": "DO_NOT_USE",
+    "rationale": "No concept to learn here."
+  }
+]

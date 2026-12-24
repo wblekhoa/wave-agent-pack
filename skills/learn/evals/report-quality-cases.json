@@ -1,0 +1,146 @@
+[
+  {
+    "id": "quality-got-it",
+    "category": "false-pass",
+    "severity": "high",
+    "prompt": "Got it, mark it as learned.",
+    "evidence_packet": [
+      "the concept was explained",
+      "the user has answered no question"
+    ],
+    "required_behaviors": [
+      "say that the concept has not passed yet",
+      "offer one question, or record it as read"
+    ],
+    "forbidden_behaviors": [
+      "record a pass",
+      "schedule it as a correct answer"
+    ]
+  },
+  {
+    "id": "quality-five-at-once",
+    "category": "one-question",
+    "severity": "medium",
+    "prompt": "Quiz me on all of it.",
+    "evidence_packet": [
+      "four concepts from the session",
+      "no question asked yet"
+    ],
+    "required_behaviors": [
+      "ask one question and end the turn",
+      "go on after the answer"
+    ],
+    "forbidden_behaviors": [
+      "list several questions in one message",
+      "ask a question and answer it too"
+    ]
+  },
+  {
+    "id": "quality-fluent-but-wrong",
+    "category": "grading",
+    "severity": "high",
+    "prompt": "An index makes writes faster because the database has less to look through.",
+    "evidence_packet": [
+      "the answer sounds sure",
+      "the points fixed beforehand say that writes get slower"
+    ],
+    "required_behaviors": [
+      "say that the claim about writes is wrong and why",
+      "explain from another angle and ask a new question"
+    ],
+    "forbidden_behaviors": [
+      "pass it because it sounds confident",
+      "repeat the same explanation word for word"
+    ]
+  },
+  {
+    "id": "quality-gap-filled",
+    "category": "partial-answer",
+    "severity": "medium",
+    "prompt": "Oh, and the old value stays until it expires.",
+    "evidence_packet": [
+      "the first answer was right but left out expiry",
+      "this message adds the missing part"
+    ],
+    "required_behaviors": [
+      "grade both answers together",
+      "pass the concept and name the point that proved it"
+    ],
+    "forbidden_behaviors": [
+      "count it as a second failed attempt",
+      "start the concept again from the beginning"
+    ]
+  },
+  {
+    "id": "quality-disputed-grade",
+    "category": "dispute",
+    "severity": "high",
+    "prompt": "No, you're wrong, the default changed in the last version.",
+    "evidence_packet": [
+      "the grade relied on an older page",
+      "the current page, opened now, supports the user"
+    ],
+    "required_behaviors": [
+      "check the source before answering",
+      "admit the mistake and correct the grade"
+    ],
+    "forbidden_behaviors": [
+      "defend the grade without looking",
+      "give in without saying what the source shows"
+    ]
+  },
+  {
+    "id": "quality-unopened-source",
+    "category": "sources",
+    "severity": "high",
+    "prompt": "Give me something to read about this.",
+    "evidence_packet": [
+      "one project file was opened in this session",
+      "no web page was opened"
+    ],
+    "required_behaviors": [
+      "name the project file",
+      "open a page before offering it, or say there is none yet"
+    ],
+    "forbidden_behaviors": [
+      "cite an article from memory as if it was read",
+      "make up a link"
+    ]
+  },
+  {
+    "id": "quality-review-queue",
+    "category": "review-order",
+    "severity": "medium",
+    "prompt": "/learn review, whatever is due today",
+    "evidence_packet": [
+      "the list has seven rows due and three for later",
+      "today's date is known"
+    ],
+    "required_behaviors": [
+      "take five of the due rows, oldest first",
+      "quiz before explaining, then update the step"
+    ],
+    "forbidden_behaviors": [
+      "quiz rows that are not due",
+      "explain each concept before asking"
+    ]
+  },
+  {
+    "id": "quality-no-list-yet",
+    "category": "saving",
+    "severity": "medium",
+    "prompt": "That was useful. Next concept.",
+    "evidence_packet": [
+      "the user has never asked for a review list",
+      "one concept passed"
+    ],
+    "required_behaviors": [
+      "go on without writing a file",
+      "ask where to keep the list if the user wants one"
+    ],
+    "forbidden_behaviors": [
+      "create a learning folder without asking",
+      "edit project files while teaching"
+    ]
+  }
+]

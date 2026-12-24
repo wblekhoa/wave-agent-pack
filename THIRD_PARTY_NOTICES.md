@@ -42,6 +42,25 @@ Both were rewritten. The package carries both full licence texts and the list of
 - License: MIT, Copyright (c) 2026 Benji Taylor
 - Notice: [design-edit](skills/design-edit/THIRD_PARTY_NOTICES.md)
 
-## Owner Elicitation, Handoff, Audit Mac Storage, Audit Codex Storage
+## In Your Own Words
+
+Extended from the skill of the same name by Lauren Tan (poteto), published in Cursor's `pstack` plugin. The package carries the
+full licence text and the list of changes.
+
+- Author: https://github.com/poteto
+- Source: https://github.com/cursor/plugins/tree/main/pstack
+- License: MIT, Copyright (c) 2026 Lauren Tan
+- Notice: [in-your-own-words](skills/in-your-own-words/THIRD_PARTY_NOTICES.md)
+
+## Learn
+
+Written for this collection. Its design was informed by the sources below; no source text or code is included.
+
+- Source: https://github.com/HKUDS/DeepTutor
+- License: Apache-2.0, Copyright 2025 Data Intelligence Lab, The University of Hong Kong
+- Source: a public video by Ali Abdaal on learning with AI, named in the notice
+- Notice: [learn](skills/learn/THIRD_PARTY_NOTICES.md)
+
+## Owner Elicitation, Reflect, Handoff, Audit Mac Storage, Audit Codex Storage
 
 Written for this collection. No third-party text or code is included.
