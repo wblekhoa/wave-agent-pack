@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "deep-research",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "owner": {
     "kind": "public-repository",
     "id": "wblekhoa/wave-agent-pack"

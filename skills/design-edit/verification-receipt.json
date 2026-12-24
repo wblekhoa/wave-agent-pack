@@ -1,18 +1,18 @@
 {
   "schema_version": 4,
   "name": "design-edit",
-  "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:48:13.085Z",
+  "version": "0.2.0",
+  "evaluated_at": "2026-12-24T17:49:38.314Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "e8bcc6abae17a2b0e4e5705f593d1231686efa0490f39025f407efefb54ae24b",
+  "source_hash": "95ba533f9457e815320e0f8a58081a4685dfc79152784b36461aeb7946328a37",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "6cdc1b17c09366ae810fd116dfd89880de43d7cb14e54dda18b322ce00dd6ab5"
+    "sha256": "1018a102028d68594af31e8cde551bec2ace135e4e5ff63b7379baf0f6dbd662"
   },
   "test": {
     "path": "evals/verify.mjs",
-    "sha256": "5245fb14e74bdb5c9567b03193ec1682210e990b1b135ba1e331ff670cff0cf2",
+    "sha256": "da5948f8ab8ba99ae99717301767eb365d685ccb6d9c8b808b9a4456a3927146",
     "execution": "isolated-package-copy"
   },
   "checks": [
@@ -29,7 +29,7 @@
     {
       "id": "version",
       "status": "PASS",
-      "message": "version=0.1.0"
+      "message": "version=0.2.0"
     },
     {
       "id": "license-file",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=68/500, bytes=4095/24000"
+      "message": "SKILL.md lines=56/500, bytes=3396/24000"
     },
     {
       "id": "verifier",

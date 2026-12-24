@@ -1,6 +1,6 @@
 ---
 name: ux-architecture
-description: Use before designing individual screens when an app gains several screens, a new section or a changed navigation. Writes one information-architecture section (jobs, screen map, navigation, content order, user paths, keyboard skeleton, build order) so the builder makes no structure decisions. Not for a single screen, a marketing page, a game, code structure, or colours and components.
+description: Use before designing individual screens when an app gains several screens, a new section or a changed navigation. Writes one information-architecture section (decisions, homes for content, screen map, access, navigation, paths, build order) so the builder makes no structure decisions. Not for a single screen, a marketing page, a game, code structure, or colours and components.
 ---
 
 # UX architecture
@@ -8,66 +8,48 @@ description: Use before designing individual screens when an app gains several s
 Someone always decides which screens exist, how they are grouped and how a person moves between them. When nobody writes it
 down, each builder decides alone and the parts do not fit. This skill makes those decisions once, before any layout.
 
-It produces structure only. It does not choose colours, type, spacing, components, breakpoints or code modules; the project's
-design system and stack own those.
+It produces structure only. It does not choose colours, type, spacing, components, breakpoints or code modules.
 
 ## Do not use it when
 
-- One screen changes and the screen map and navigation stay the same. Write a contract for that screen instead.
-- The page is a landing page, portfolio or campaign. Those are built around an argument, not a screen map.
+- One screen changes and the screen map and navigation stay the same.
+- The page is a landing page, portfolio or campaign.
 - The work is a game, a verdict on screens that already exist, or code structure.
 
 ## Inputs
 
-Name any that are missing. Never fill one with a guess.
-
-1. The request or the spec.
-2. Who the product is for and what it promises them.
-3. The screens and flows that exist today. If the product runs, walk its navigation and list what is there.
-4. The content that needs a home: the real objects and features, not placeholder names.
+The request or spec, who the product is for, the screens and routes that exist today, and the real objects that need a home. If
+one is missing, ask or name it as open. Never fill it with a guess.
 
 ## Workflow
 
-Each step ends with a check. Do not start the next step until it holds.
-
-1. **List the jobs.** Write who, what they finish, and where that came from. Mark a job with no source `(assumed)` until the
-   person who owns the product confirms it.
-   Check: every job has a source or the `(assumed)` mark.
-2. **Map the screens.** One table: `screen | job | parent or section | reached from`. Cut a screen that serves no job. Give each
-   content item one home; every other place links to it.
-   Check: every job has a screen, every screen has a job, and every content item has exactly one home.
-3. **Set the navigation.** Name what is in the primary navigation, what is reached only from inside a screen, and what the
-   navigation becomes at the narrowest supported size. Use words from the product's own domain as labels.
-   Check: at most 7 primary sections, or a written reason for more.
-4. **Order the content of each screen.** Write it as `H1 → H2 → H3` and mark where the next action sits. This is order, not
-   layout.
-   Check: one line per screen, and nothing the job does not need.
-5. **Walk the paths.** Trace each job through the table from the place the person lands. Include the first run, and the way back
-   after an error. Count the steps.
-   Check: no dead ends. If the product sets no step limit, report the longest path instead of inventing one.
-6. **Fix the keyboard and screen-reader skeleton.** Name the landmarks, the tab order of the shell, and where focus goes when a
-   screen changes or a dialog closes. For native apps, use the platform's equivalents.
-   Check: one block that covers the whole product.
-7. **Order the build.** Shell and routes first, then shared screen parts, then real content in its order, then interaction
-   polish.
-   Check: every requirement has a position, and its dependencies are named.
+1. **Find the jobs.** Who does what, and where that came from. Mark a job with no source `(assumed)`. If nobody has asked the
+   people it is for, do not design its screens: leave it out, say why, and list what to find out.
+2. **Give each content item exactly one home.** One place where it is edited; every other place reads from it. Where the
+   requirements store the same fact twice or contradict each other, decide and write the decision down.
+3. **Map the screens.** Place the existing ones first. Cut a screen that serves no job.
+4. **Set the navigation** in the words the users use: at most 7 primary sections, or a written reason for more, and what it becomes
+   at the narrowest supported size.
+5. **Walk each job** from where the person lands, including first run, refusal, failure, and what happens to other people when
+   something is cancelled or changed. There are no dead ends: every error has a way back.
+6. **Order the build** by what depends on what.
 
 ## Output contract
 
-Add one section called `## Information architecture` to the spec, or return it as a document if there is no spec. It holds:
+Add one section called `## Information architecture` to the spec, or return it as a document if there is no spec. Do not rewrite
+the requirements or repeat them. Keep it short enough that a builder reads all of it, in this order:
 
-- jobs with sources;
-- the screen map;
-- navigation, including the narrowest size;
-- content order per screen;
-- paths with step counts;
-- the keyboard and screen-reader skeleton;
-- build order.
+1. **Decisions**: the structure choices a builder would otherwise have to make, one line each with the reason.
+2. **Content**: a table of `item | home | who changes it | shown also in | rule`.
+3. **Screens**: a table of `screen | what the person does there | reached from | first thing on it`.
+4. **Access**: a table of who can see and do what, if there is more than one kind of user.
+5. **Navigation**: the primary sections for each kind of user, and the narrowest size.
+6. **Paths**: a few lines for each path that branches or can fail. Skip the ones the screen table already explains.
+7. **Focus and keyboard**: a few lines for the whole product. Where focus goes when a screen opens or a dialog closes, how changes
+   are announced, and the tab order of the shell.
+8. **Build order.**
+9. **Open questions**: everything `(assumed)` or left out, and who can answer it.
 
-Keep every `(assumed)` mark visible. Then report the map in a few lines, what is still assumed, any navigation above 7 sections,
-and the longest path.
+In the reply, give only the decisions the owner should check and the open questions.
 
 If the structure changes during the build, change this section first and write the reason next to it.
-
-**Done when** every job is traced from start to finish, every content item has one home, and a builder can start without
-making a structure decision.

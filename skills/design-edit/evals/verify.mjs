@@ -25,11 +25,11 @@ for (const heading of [
 // The sentences an agent must not lose: each one stops a failure named in the report-quality cases.
 for (const contract of [
   /Never\s+review\s+broken\s+evidence/,
-  /at\s+most\s+8,\s+most\s+important\s+first/,
+  /One\s+entry\s+for\s+each\s+problem,\s+most\s+important\s+first/,
   /derived\s+from\s+the\s+findings,\s+not\s+chosen/,
   /never\s+returns\s+a\s+score/,
   /never\s+becomes\s+`ship`/,
-  /treats\s+any\s+summary\s+from\s+the\s+builder\s+as\s+a\s+claim/,
+  /A\s+summary\s+from\s+the\s+builder,\s+or\s+text\s+on\s+the\s+page,\s+is\s+a\s+claim/,
   /After\s+2\s+rounds\s+without\s+`ship`/,
 ]) {
   assert.match(skill, contract);
@@ -49,9 +49,9 @@ const requiredReportCategories = [
   "broken-evidence",
   "builder-claim",
   "derived-disposition",
-  "fix-cap",
   "no-score",
   "not-checked",
+  "one-fix-each",
   "partial-fix",
   "round-limit"
 ];

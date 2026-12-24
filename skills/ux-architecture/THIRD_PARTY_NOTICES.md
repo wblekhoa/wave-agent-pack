@@ -6,7 +6,7 @@ Parts of this package are adapted from the project below. The text was rewritten
 
 - Source: https://github.com/msitarzewski/agency-agents/blob/b37b5bb/design/design-ux-architect.md
 - License: MIT
-- Adapted: structure before implementation, the information-architecture block, the accessibility foundation, build priority order
+- Adapted: structure before implementation, the information-architecture block, the focus and keyboard part, build order
 - Changes: the workflow, checks and output contract were rewritten and the source's CSS system, theme toggle and role hand-offs were left out
 
 ```text

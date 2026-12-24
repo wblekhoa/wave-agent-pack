@@ -21,26 +21,25 @@ minutes.
 
 The scanner only reads. The one file it writes is the report named by `--out`. Read its marks literally:
 
-- `timeout` means the size is unknown, not zero.
-- `at least` means macOS refused access to part of the folder.
+- `timeout` means the size is unknown, not zero. `at least` means macOS refused part of the folder.
 - `[unknown]` lists what could not be read. Report it as unknown, never as nothing found.
-- `was not measured` is the used space no measured group explains, often most of the disk. Always say how much it is, and never
-  present the measured groups as everything on the Mac. If the user wants to know more, ask which folder, then measure it with `du -sh`.
-- `inside X` means the size is already counted in X. Do not add the two, and remember that deleting X deletes both.
+- `was not measured` is the used space no group explains, often most of the disk. Say how much it is, and never present the
+  measured groups as everything on the Mac.
+- `inside X` means the size is already counted in X, and deleting X deletes both.
 
 ## 2. Classes and the only safe action for each
 
 | Class | Examples | Safe action |
 |---|---|---|
-| `cache` | `~/.cache`, `~/Library/Caches`, npm, pip, uv, browser test binaries, Xcode DerivedData | Delete after the user picks it, with the tool's own clean command when it has one. Say what has to download or rebuild. |
-| `app` | Docker, Android SDK, Ollama models, iOS simulators | Use the tool's own cleanup: `xcrun simctl delete unavailable`, or for Docker `docker system df`, then `docker system prune`. Otherwise the user uninstalls the app. |
-| `versions` | Old Claude Code versions | Only the versions the scanner lists. It keeps the newest, the one the launcher points to and any that is running. |
+| `cache` | `~/Library/Caches`, npm, pip, uv, browser test binaries, Xcode DerivedData | Delete after the user picks it, with the tool's own clean command when it has one. Say what has to download or rebuild. |
+| `app` | Docker, Android SDK, Ollama models, iOS simulators | The tool's own cleanup: `xcrun simctl delete unavailable`, or `docker system df`, then `docker system prune`. |
+| `versions` | Old Claude Code versions | Only the versions the scanner lists. |
 | `state` | Agent transcripts, Codex home, iPhone backups | Never on age or size alone. Name what is lost. The user deletes backups in Finder. |
 | `worktree` | Linked git worktrees | Follow the scanner's `next` step, below. |
 | `trash` | `~/.Trash` | The user empties it. |
-| `review` | Time Machine local snapshots, anything unknown | Report only. macOS frees local snapshots by itself under pressure. |
+| `review` | Local snapshots, anything unknown | Report only. |
 
-Two traps in the first rows:
+Traps:
 
 - A cache folder can hold a login. `~/.cache/huggingface/token` is one, so clean the models inside it, not the whole folder, and look
   before you delete any other cache folder.
@@ -74,12 +73,11 @@ If git refuses a plain remove, report why. Forcing it is the user's decision.
 
 ## 4. Ask, then act
 
-1. Ask one question per group: size, class, what is lost, what comes back by itself. Recommend, but never pre-select a `state` or
-   `review` item.
+1. Ask once, with one numbered list the user can answer in a word: exact path, size, what is lost or has to come back, and what you
+   recommend. Never recommend a `state` or `review` item. If a yes is vague, act only on what it clearly covers and ask about the
+   rest.
 2. Clean only the picked items. Check that each path exists and is the one that was shown before you touch it.
 3. Run `df -h` again and report the real gain.
-
-If nothing safe is left, say so. Do not widen the search until something can be deleted.
 
 ## Hard gates
 
@@ -93,9 +91,14 @@ If nothing safe is left, say so. Do not widen the search until something can be 
 
 ## Output contract
 
-- Free space before and after, from `df`.
-- One table: group, size, class, what is lost, recommendation.
-- What was cleaned, what was left and why.
-- What could not be measured, listed as unknown, and how much used space was not measured.
+Before cleaning:
 
-**Done when** every picked item is cleaned or explained, and the reported gain comes from `df`.
+- Free space now, and in one sentence how much of the used space these groups explain.
+- The numbered list of what can go, largest first.
+- What stays and why, one line each, only for things the user might expect to be cleaned or could lose by mistake.
+- What could not be read, in one line.
+
+After cleaning: free space before and after from `df`, what was removed, what was picked but not removed and why, and any one
+question still open.
+
+Say each thing once. Leave out class names, scanner options, commands that failed on the way and groups too small to matter.

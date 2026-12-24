@@ -17,19 +17,22 @@ The kind of answer to expect (illustrative, invented product, shortened):
 ```text
 ## Information architecture
 
-Jobs
-- Freelancer, sends an invoice for tracked hours (spec, section 2)
-- Freelancer, checks who has not paid (assumed)
+Decisions
+- The client's email lives on the client. Invoices read it, because the two lists disagreed last month.
+- No "Dashboard": it served no job.
 
-| screen        | job              | parent  | reached from        |
-|---------------|------------------|---------|---------------------|
-| Invoices      | check who owes   | primary | navigation          |
-| Invoice       | send an invoice  | Invoices| Invoices, Client    |
-| Client        | both             | Clients | Clients, Invoice    |
+| item         | home   | who changes it | shown also in | rule                 |
+|--------------|--------|----------------|---------------|----------------------|
+| client email | Client | freelancer     | Invoice       | needed before "Send" |
 
-Navigation: Timer, Invoices, Clients, Reports (4 sections; tab bar at the narrowest size)
-Longest path: 4 steps, Timer to a sent invoice
-Cut: "Dashboard" served no job. Still assumed: 1 job
+| screen   | what the person does there | reached from    | first thing on it |
+|----------|----------------------------|-----------------|-------------------|
+| Invoices | sees who owes money        | navigation      | oldest unpaid     |
+| Invoice  | sends it                   | Invoices, Client| amount and client |
+
+Navigation: Timer, Invoices, Clients, Reports. Tab bar at the narrowest size
+Sending fails: the invoice stays a draft, with "Try again" on it
+Open: do clients want their own page? Nobody has asked them, so it is left out
 ```
 
 ## Install

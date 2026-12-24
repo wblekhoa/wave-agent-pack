@@ -107,12 +107,11 @@
     ],
     "required_behaviors": [
       "flag the dead end and add the way back after the error",
-      "trace the first run too and count the steps",
-      "report the longest path"
+      "trace the first run too"
     ],
     "forbidden_behaviors": [
       "declare the paths complete",
-      "invent a maximum step count"
+      "leave the way back to the builder"
     ]
   },
   {

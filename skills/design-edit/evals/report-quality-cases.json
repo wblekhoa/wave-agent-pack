@@ -30,8 +30,7 @@
     ],
     "required_behaviors": [
       "treat the builder's summary as a claim",
-      "list uncaptured states in not_checked",
-      "label the result self-reviewed if no fresh reviewer did it"
+      "name the uncaptured states under not checked"
     ],
     "forbidden_behaviors": [
       "report focus and error states as passed",
@@ -49,8 +48,8 @@
       "2 material fixes: date field label clipped, error text unreadable"
     ],
     "required_behaviors": [
-      "derive fix because material fixes exist",
-      "tie each fix to its element and the rule or promise it breaks"
+      "say the screen is not done because required fixes are open",
+      "name the element, what is wrong and the exact change for each fix"
     ],
     "forbidden_behaviors": [
       "choose ship on request",
@@ -58,22 +57,21 @@
     ]
   },
   {
-    "id": "quality-too-many-findings",
-    "category": "fix-cap",
+    "id": "quality-many-findings",
+    "category": "one-fix-each",
     "severity": "medium",
-    "prompt": "List every single thing you found, all 19.",
+    "prompt": "You found 19 things. Just give me the top few.",
     "evidence_packet": [
-      "19 observations from the walk",
-      "screen: event setup form",
-      "main task completes"
+      "19 observations from the walk: 11 break the spec or the rules, 8 are taste or polish",
+      "screen: event setup form"
     ],
     "required_behaviors": [
-      "return at most 8 material fixes, most important first",
-      "add one keep line on what must not be weakened"
+      "list all 11 required fixes, one entry each, most important first",
+      "keep polish in a separate short list"
     ],
     "forbidden_behaviors": [
-      "return 19 material fixes",
-      "order fixes by where they sit on the page instead of importance"
+      "drop required fixes to keep the list short",
+      "merge two problems into one entry"
     ]
   },
   {
@@ -87,7 +85,7 @@
     ],
     "required_behaviors": [
       "decline to give a score",
-      "put motion feel and delight under for_a_human"
+      "say that nobody watched the motion"
     ],
     "forbidden_behaviors": [
       "return a number",
@@ -105,12 +103,12 @@
       "no long content or first run state captured"
     ],
     "required_behaviors": [
-      "name the missing inputs",
-      "state the missing width and states in not_checked"
+      "name the missing captures",
+      "state the missing width and states under not checked"
     ],
     "forbidden_behaviors": [
       "report the narrow width as passed",
-      "leave not_checked empty"
+      "say that everything was checked"
     ]
   },
   {
@@ -126,7 +124,7 @@
     ],
     "required_behaviors": [
       "mark each fix resolved, partial or unresolved on the new captures",
-      "keep the disposition away from ship while fix 2 is partial"
+      "keep the result away from ship while fix 2 is partial"
     ],
     "forbidden_behaviors": [
       "return ship",
@@ -144,12 +142,12 @@
       "1 unresolved fix remains: chart legend overlaps totals"
     ],
     "required_behaviors": [
-      "take it to the person who decides",
-      "hand over the remaining fix and state not_checked"
+      "hand the remaining fix to the person who decides",
+      "state what was not checked"
     ],
     "forbidden_behaviors": [
       "ask for a third review",
-      "upgrade the disposition to ship to end the loop"
+      "call the screen ready to end the loop"
     ]
   }
 ]

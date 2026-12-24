@@ -4,10 +4,10 @@
 
 - Source: https://github.com/pbakaus/impeccable
 - License: Apache-2.0, Copyright 2025 Paul Bakaus. Full text: [licenses/impeccable-Apache-2.0.txt](licenses/impeccable-Apache-2.0.txt)
-- Adapted: the reviewer contract in `SKILL.md` (evidence before review, a derived four-word disposition, at most 8 material
-  fixes, a `keep` line, a verdict pass over the fixes)
-- Changes: rewritten as a single portable workflow; added the user walk, the lookalike check, promises kept or missed, the
-  `for_a_human` field, and the limit of 2 review rounds
+- Adapted: the reviewer contract in `SKILL.md` (evidence before review, a result derived from the findings, fixes ordered by
+  importance, a verdict pass over the fixes)
+- Changes: rewritten as a single portable workflow; added the user walk, the line-by-line check against the spec, and the limit of
+  2 review rounds; the cap of 8 fixes, the `rebuild` result and the `keep` line were left out
 
 The upstream NOTICE file credits platform design references and fonts. None of that material is included here.
 
@@ -15,8 +15,8 @@ The upstream NOTICE file credits platform design references and fonts. None of t
 
 - Source: https://github.com/benjitaylor/skills/tree/299140f/stageshow
 - License: MIT, Copyright (c) 2026 Benji Taylor
-- Adapted: the `not_checked` list, which names what nobody tested instead of implying that it passed
-- Changes: rewritten as one field of the reviewer contract. No Stageshow code is included
+- Adapted: the "Not checked" part, which names what nobody tested instead of implying that it passed
+- Changes: rewritten as one part of the report. No Stageshow code is included
 
 ```text
 MIT License

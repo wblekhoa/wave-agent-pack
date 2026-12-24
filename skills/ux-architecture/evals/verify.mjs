@@ -29,6 +29,7 @@ for (const contract of [
   /Mark\s+a\s+job\s+with\s+no\s+source\s+`\(assumed\)`/,
   /at\s+most\s+7\s+primary\s+sections/,
   /no\s+dead\s+ends/,
+  /do\s+not\s+design\s+its\s+screens/,
   /It\s+produces\s+structure\s+only/,
 ]) {
   assert.match(skill, contract);

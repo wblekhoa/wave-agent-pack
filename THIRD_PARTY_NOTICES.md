@@ -33,7 +33,7 @@ the source file and the changes in its own `THIRD_PARTY_NOTICES.md`.
 
 ## Design Edit
 
-The reviewer contract is adapted from pbakaus/impeccable, and its `not_checked` list from the Stageshow skill in benjitaylor/skills.
+The reviewer contract is adapted from pbakaus/impeccable, and its "Not checked" part from the Stageshow skill in benjitaylor/skills.
 Both were rewritten. The package carries both full licence texts and the list of changes.
 
 - Source: https://github.com/pbakaus/impeccable

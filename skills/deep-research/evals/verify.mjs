@@ -24,7 +24,7 @@ for (const contract of [
   assert.match(skill, contract);
 }
 assert.equal(manifest.name, "deep-research"); // WAP-VER-001
-assert.equal(manifest.version, "0.2.1");
+assert.equal(manifest.version, "0.3.0");
 assert.equal(manifest.compatibility.format, "agentskills.io");
 assert.deepEqual(Object.keys(manifest.compatibility.adapters).sort(), ["claude-code", "codex", "gemini-cli", "hermes", "openclaw"]); // WAP-INST-001
 assert.equal(triggerCases.length, 20); // WAP-VER-002

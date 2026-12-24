@@ -15,15 +15,13 @@ phone, between two meetings.
 The kind of answer to expect (illustrative, invented product, shortened):
 
 ```text
-Persona: freelancer, phone, 2 minutes. Unknown: which tool they use today
-Five-second test
-- What is this? Yes, "invoices from tracked hours"
-- Is it for me? Partly, the picture shows a team of ten
-- What do I do next? Yes, "Try it"
-Almost left: fold 3, the price appears with no word on what is free
-Most engaged: fold 2, a timer turning into an invoice
-Fixes: 1. fold 1, show one person's week instead of the team. 2. fold 3, state the free limit first
-Dropped: "add testimonials". The product has none, and proof is never invented
+Maybe. They understand what it does, but not what it costs them.
+Almost left: fold 3. "Ok, a price. Is anything free, or do I pay to find out?"
+Change
+1. Fold 3: put "Free for your first 3 invoices" above the price.
+2. Fold 1: replace "Work, unified" with "Turn tracked hours into invoices".
+Leave alone: no testimonials. The product has none yet, and proof is never invented.
+Unknown: which tool they use today.
 
 This is a simulation of one persona, a hypothesis to check against real visits, not data.
 ```

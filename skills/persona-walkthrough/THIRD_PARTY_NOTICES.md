@@ -6,8 +6,8 @@ Parts of this package are adapted from the project below. The text was rewritten
 
 - Source: https://github.com/msitarzewski/agency-agents/blob/b37b5bb/design/design-persona-walkthrough.md
 - License: MIT
-- Adapted: the persona profile, five-second test, two voices per fold, the almost-left moment and fix tiers
-- Changes: 1-10 scores and named persuasion frameworks were removed and a fresh walker, triage rules and a re-walk were added
+- Adapted: the persona profile, five-second test, two voices per fold and the almost-left moment
+- Changes: 1-10 scores, fix tiers and named persuasion frameworks were removed; a fresh walker, checks against recorded decisions and a re-walk were added
 
 ```text
 MIT License

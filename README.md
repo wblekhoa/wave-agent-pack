@@ -37,7 +37,7 @@ products. Each skill's page shows a longer one.
 |---|---|---|---|
 | [UX Architecture](skills/ux-architecture/README.md) | before an app gains several screens | "We are adding invoices, clients and reports. Plan the screens and navigation first." | A screen map with one home per item, navigation, paths and build order. "Dashboard" is cut because it served no job. |
 | [UI Design Contract](skills/ui-design-contract/README.md) | before building one screen | "Write the contract for the unpaid invoices screen." | "First-read object: the oldest unpaid invoice. Primary action: send a reminder. Forbidden: four equal stat cards." |
-| [Design Edit](skills/design-edit/README.md) | after building a screen | "The screen is built. Review it before we call it done." | "disposition: fix. 1. The Remind button is disabled with no reason shown." At most 8 fixes, never a score. |
+| [Design Edit](skills/design-edit/README.md) | after building a screen | "The screen is built. Review it before we call it done." | "Not done yet: 3 things. 1. The Remind button is disabled with no reason shown. Say why." One fix per problem, never a score. |
 | [Persona Walkthrough](skills/persona-walkthrough/README.md) | when a page must win one kind of visitor | "Walk our landing page as a freelancer on a phone, between two meetings." | "Almost left: fold 3, the price appears with no word on what is free." A simulation, not user data. |
 
 They work in this order: map the screens, write a contract for each, build, then review. The persona walkthrough is for landing pages

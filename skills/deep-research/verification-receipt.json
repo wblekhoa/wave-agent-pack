@@ -1,131 +1,65 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "name": "deep-research",
-  "version": "0.2.1",
-  "evaluated_at": "2026-10-11T09:58:18.713Z",
-  "evaluator": "scripts/skill-package.mjs",
-  "source_hash": "4b3c5c94a51b149658f3e970b29eeccda0435e60bae7b392eadaf11ed7c58a2e",
+  "version": "0.3.0",
+  "evaluated_at": "2026-12-24T17:49:41.159Z",
+  "evaluator": "scripts/receipt.mjs",
+  "source_hash": "ddac93866af9bbb21f485112f9c36ba3c9f05886dc68bef7489dc039fa768369",
   "package_status": "PASS",
-  "publication_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "720df32fc9e7321c7f9f19da6d9b45b0d91c269a133257b7f76f78b0879d21d3"
+    "sha256": "89966a8ecbfa4f31eaf54d5b58ee39aaea896ac44a7c5728944b37d10b9c0d54"
   },
   "test": {
     "path": "evals/verify.mjs",
-    "sha256": "aaa134297b2bb69368da78f78b2d04613233506f6ecff0131d006ce73ee4b91d",
-    "execution": "isolated-package-copy",
-    "status": "PASS",
-    "evidence": "deep-research package verify PASS · 20 balanced trigger cases · 8 report-quality cases"
+    "sha256": "1d0399dcabe8f9fbb36d77f0aaba0e161097e658f0f2b4ae69cb1340a17247ee",
+    "execution": "isolated-package-copy"
   },
   "checks": [
     {
-      "id": "manifest-schema",
+      "id": "frontmatter",
       "status": "PASS",
-      "message": "schema_version must equal 1"
-    },
-    {
-      "id": "package-tree",
-      "status": "PASS",
-      "message": "package contains regular files and directories only",
-      "evidence": []
-    },
-    {
-      "id": "frontmatter-syntax",
-      "status": "PASS",
-      "message": "frontmatter matches the supported portable YAML subset"
+      "message": "SKILL.md frontmatter holds only portable single-line fields"
     },
     {
       "id": "identity",
       "status": "PASS",
-      "message": "manifest and SKILL.md need the same valid name plus a description"
-    },
-    {
-      "id": "portable-frontmatter",
-      "status": "PASS",
-      "message": "frontmatter uses portable Agent Skills fields"
+      "message": "folder, SKILL.md and manifest share one name; description is 1024 characters or less"
     },
     {
       "id": "version",
       "status": "PASS",
-      "message": "version must be semver"
-    },
-    {
-      "id": "owner",
-      "status": "PASS",
-      "message": "owner.kind and owner.id are required"
-    },
-    {
-      "id": "distribution",
-      "status": "PASS",
-      "message": "publication intent and decision must use the governed taxonomy"
-    },
-    {
-      "id": "hold-reason",
-      "status": "PASS",
-      "message": "not held"
-    },
-    {
-      "id": "provenance",
-      "status": "PASS",
-      "message": "provenance and source rights are explicit",
-      "evidence": []
-    },
-    {
-      "id": "license",
-      "status": "PASS",
-      "message": "license=MIT"
+      "message": "version=0.3.0"
     },
     {
       "id": "license-file",
       "status": "PASS",
-      "message": "package-local license=LICENSE"
+      "message": "license=MIT"
     },
     {
-      "id": "runtime-compatibility",
+      "id": "provenance",
       "status": "PASS",
-      "message": "all five DS lanes declare explicit discovery adapters"
-    },
-    {
-      "id": "consumer-guide",
-      "status": "PASS",
-      "message": "package-local consumer guide=README.md"
-    },
-    {
-      "id": "trigger-cases",
-      "status": "PASS",
-      "message": "cases=20, use=10, do_not_use=10, unique_ids=20"
+      "message": "kind=derived, sources=2; every source is named in THIRD_PARTY_NOTICES.md"
     },
     {
       "id": "public-safety",
       "status": "PASS",
-      "message": "no secret-like values, private paths, configured private markers, or broken local links",
-      "evidence": []
+      "message": "no home path, email address, private key or secret-like value"
+    },
+    {
+      "id": "local-links",
+      "status": "PASS",
+      "message": "every relative link stays inside the package and resolves"
     },
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=182/500, bytes=8236/24000, estimated_tokens=2059"
+      "message": "SKILL.md lines=76/500, bytes=4183/24000"
     },
     {
-      "id": "verification-freshness",
+      "id": "verifier",
       "status": "PASS",
-      "message": "last_verified age_days=0; receipt path verification-receipt.json"
-    },
-    {
-      "id": "verification-test",
-      "status": "PASS",
-      "message": "package-local test=evals/verify.mjs"
-    },
-    {
-      "id": "public-owner",
-      "status": "PASS",
-      "message": "PUBLIC requires an explicit GitHub canonical repository and skills/<name> path"
-    },
-    {
-      "id": "verification-receipt",
-      "status": "PASS",
-      "message": "receipt generation pre-audit"
+      "message": "deep-research package verify PASS · 20 balanced trigger cases · 8 report-quality cases"
     }
   ]
 }

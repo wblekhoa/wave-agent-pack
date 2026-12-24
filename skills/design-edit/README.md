@@ -1,7 +1,7 @@
 # Design Edit
 
-Reviews a built screen or flow like a user would, then returns one derived disposition and at most 8 fixes tied to
-elements. It never returns a score.
+Reviews a built screen or flow like a user would, then returns what has to change: one concrete fix per problem. It never
+returns a score.
 
 Not for: planning a screen, logic-only or copy-only changes, or scoring beauty.
 
@@ -14,14 +14,13 @@ The unpaid invoices screen is built. Use design-edit on it before we call it don
 The kind of answer to expect (illustrative, invented product, shortened):
 
 ```text
-disposition: fix
-material_fixes:
-1. Row "Remind" button: disabled with no reason shown when the client has no email. Say why, link to the client.
-2. List at 375 px: days overdue is hidden, but the contract keeps it. Keep it, drop the issue date.
-3. Empty state: reads "No data". Say that nobody owes anything and show the last paid invoice.
-keep: the oldest invoice is the first thing the eye finds; do not add cards above it
-for_a_human: whether the reminder confirmation feels too formal
-not_checked: 40 rows, keyboard focus after sending
+Not done yet: 3 things have to change.
+1. "Remind" button: it is disabled with no reason when the client has no email. Show "Add an email to remind them" with a
+   link to the client.
+2. List at 375 px: days overdue is hidden, but the spec keeps it. Show it and drop the issue date.
+3. Empty state: reads "No data". Write "Nobody owes you anything" and show the last paid invoice.
+Could be better: right-align the amounts.
+Not checked: 40 rows, keyboard focus after sending.
 ```
 
 ## Install
