@@ -1,4 +1,4 @@
-![WAVE agent pack](docs/assets/cover.svg)
+![WAVE agent pack: a breaking wave of light and text characters curls around a star](docs/assets/cover.webp)
 
 # WAVE agent pack
 

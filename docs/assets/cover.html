@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>WAVE agent pack cover (source)</title>
+<!-- Source of cover.webp. A breaking wave in 3D, drawn as light and as text glyphs. Same seed, same picture.
+     Fonts, not in this repo: Plus Jakarta Sans 600 (jakarta.woff2) and Google Sans Flex (gsf.woff2), both next to this file.
+     Render: chrome-headless-shell --headless --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000
+     --force-device-scale-factor=2 --window-size=1280,600 --virtual-time-budget=60000 --screenshot=cover.png file://<path>/cover.html
+     then: cwebp -q 90 -alpha_q 100 cover.png -o cover.webp -->
+<style>
+  @font-face { font-family: Head; src: url(jakarta.woff2); }
+  @font-face { font-family: Body; font-weight: 100 900; src: url(gsf.woff2); }
+  html, body { margin: 0; background: transparent; }
+  #cover { position: relative; width: 1280px; height: 600px; border-radius: 24px; overflow: hidden; background: #0e0f13; }
+  canvas { position: absolute; inset: 0; width: 1280px; height: 600px; }
+  #copy { position: absolute; left: 72px; top: 0; height: 540px; display: flex; flex-direction: column; justify-content: center;
+    font-family: Body, 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; color: #f6f6fa; }
+  h1 { margin: 0; font-family: Head, 'Helvetica Neue', sans-serif; font-size: 112px; line-height: .94; font-weight: 500; letter-spacing: -6px; word-spacing: 12px; }
+  p { margin: 30px 0 0; font-size: 28px; line-height: 1.36; letter-spacing: -.5px; color: #c3c5d6; }
+</style>
+<div id="cover">
+  <canvas id="c" width="2560" height="1200"></canvas>
+  <div id="copy"><h1>WAVE<br>agent pack</h1><p>Skills that streamline the way you work<br>on your computer with AI agents</p></div>
+</div>
+<script>
+const W = 1280, H = 600, S = 2, PW = W * S, PH = H * S;
+const ctx = document.getElementById('c').getContext('2d');
+let seed = 0x57415645;
+const rnd = () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.28318 * rnd());
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+const hash = (x, y) => { let v = Math.imul(x, 0x1f123bb5) ^ Math.imul(y, 0x5f356495); v = Math.imul(v ^ v >>> 16, 0x85ebca6b); v = Math.imul(v ^ v >>> 13, 0xc2b2ae35); return ((v ^ v >>> 16) >>> 0) / 4294967296; };
+const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = smooth(0, 1, x - i), g = smooth(0, 1, y - j);
+  return mix(mix(hash(i, j), hash(i + 1, j), f), mix(hash(i, j + 1), hash(i + 1, j + 1), f), g); };
+const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1 + 9, y * 2.1) * .28 + noise(x * 4.3, y * 4.3 + 5) * .17;
+
+// Cross-section of the wave: flat water from the left, a rising wall on the right, a lip that folds back over the hollow.
+const N = 1400, curl = 4.35;
+const section = close => { const pts = []; let x = -8.2, y = 0; const ds = 15.6 / N;
+  for (let i = 0; i <= N; i++) { const s = i / N, a = Math.pow(smooth(.42, 1.12, s), 1.05) * curl * close * 1.12; pts.push([x, y]); x += Math.cos(a) * ds; y += Math.sin(a) * ds; }
+  return pts; };
+const sections = Array.from({ length: 41 }, (_, i) => section(mix(1.0, .8, i / 40)));
+const surface = (s, v) => { const k = v * 40, i = Math.min(39, Math.floor(k)), f = k - i, m = clamp(s) * N, n = Math.min(N - 1, Math.floor(m)), h = m - n;
+  const at = c => [mix(c[n][0], c[n + 1][0], h), mix(c[n][1], c[n + 1][1], h)], a = at(sections[i]), b = at(sections[i + 1]);
+  const swell = Math.sin(s * 15 + v * 7) * .16 * (1 - smooth(.35, .6, s)) + Math.sin(v * 9 + s * 3) * .12;
+  return [mix(a[0], b[0], f) + v * 1.1, mix(a[1], b[1], f) + swell, v * 13]; };
+const cam = { x: -.55, y: 1.75, z: -5.2, f: 950, ox: 938, oy: 322 };
+const project = ([x, y, z]) => { const d = z - cam.z; return [cam.ox + (x - cam.x) * cam.f / d, cam.oy - (y - cam.y) * cam.f / d, d]; };
+
+const R = new Float32Array(PW * PH), G = new Float32Array(PW * PH), B = new Float32Array(PW * PH);
+const deep = [.08, .16, 1], violet = [.36, .2, 1], pale = [.95, .95, 1.1];
+const GX = 9, GY = 11, cols = Math.ceil(W / GX), rows = Math.ceil(H / GY);
+const cell = new Float32Array(cols * rows), solid = new Float32Array(cols * rows), solidN = new Float32Array(cols * rows);
+const plot = (x, y, r, g, b) => { const px = x * S, py = y * S, i = Math.floor(px), j = Math.floor(py); if (i < 0 || j < 0 || i >= PW - 1 || j >= PH - 1) return;
+  const f = px - i, h = py - j, k = j * PW + i;
+  for (const [o, w] of [[0, (1 - f) * (1 - h)], [1, f * (1 - h)], [PW, (1 - f) * h], [PW + 1, f * h]]) { R[k + o] += r * w; G[k + o] += g * w; B[k + o] += b * w; } };
+
+// Strands run along the section, so the light follows the way the water turns.
+const strands = 5200, steps = 4200;
+for (let q = 0; q < strands; q++) {
+  const v = Math.pow(rnd(), 1.5), band = fbm(v * 26, 3.1), fine = rnd();
+  const power = Math.pow(band, 2.6) * (.25 + fine * fine * 1.6);
+  const phase = rnd();
+  for (let i = 0; i < steps; i++) {
+    const s = (i + phase) / steps, p = surface(s, v), [x, y, d] = project(p);
+    if (x < -5 || x > W + 5 || y < -5 || y > H + 5) continue;
+    const sheet = fbm(s * 5 + v * 2, v * 17 + s * 2.5);
+    const wall = smooth(.36, .62, s), lip = smooth(.8, 1, s);
+    let e = power * Math.pow(sheet, 2.1) * (.13 + wall * 1.05) * (1 - lip * .35) * 9.6 / (d * .55 + 1.2);
+    e *= 1 - smooth(7, 17, d) * .75;
+    const hot = clamp(Math.pow(sheet * 1.32, 6) * wall * (.35 + band)), t = clamp(fbm(s * 4, v * 6 + 40) * 1.7 - .35);
+    const c = [0, 1, 2].map(n => mix(mix(deep[n], violet[n], t), pale[n], hot));
+    const loose = clamp(smooth(.58, .4, s) + smooth(.8, .97, s) + (fbm(x / 70, y / 70) - .56) * 1.1);
+    const g = e * (1 - loose * .9) * .15;
+    plot(x, y, c[0] * g, c[1] * g, c[2] * g);
+    const ci = Math.floor(x / GX), cj = Math.floor(y / GY);
+    if (ci >= 0 && cj >= 0 && ci < cols && cj < rows) { const k = cj * cols + ci; cell[k] += e; solid[k] += loose * e; solidN[k] += e; }
+  }
+}
+
+// Paint light.
+const img = ctx.createImageData(PW, PH), bg = [11, 12, 17];
+const starAt = { x: 1000, y: 300 };
+for (let j = 0; j < PH; j++) for (let i = 0; i < PW; i++) {
+  const k = j * PW + i, x = i / S, y = j / S, dx = x - starAt.x, dy = y - starAt.y, r = Math.hypot(dx, dy);
+  const glow = Math.exp(-r * r / 3600) * .42 + Math.exp(-r / 74) * .3, neb = Math.pow(fbm(x / 260 + 3, y / 200), 4) * .13;
+  const g = (rnd() - .5) * 2.2, L = [R[k] + glow * .34 + neb * .3, G[k] + glow * .27 + neb * .26, B[k] + glow * 1.15 + neb * .8];
+  for (let n = 0; n < 3; n++) img.data[k * 4 + n] = bg[n] + (255 - bg[n]) * (1 - Math.exp(-L[n] * 1.5)) + g;
+  img.data[k * 4 + 3] = 255;
+}
+ctx.putImageData(img, 0, 0);
+// Bloom: the bright parts light the dark around them.
+const copy = document.createElement('canvas'); copy.width = PW; copy.height = PH; copy.getContext('2d').drawImage(ctx.canvas, 0, 0);
+ctx.globalCompositeOperation = 'screen';
+for (const [b, a] of [[10, .3], [44, .3]]) { ctx.filter = `blur(${b}px) brightness(.8)`; ctx.globalAlpha = a; ctx.drawImage(copy, 0, 0); }
+ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+
+// Glyphs, light to dense; now and then a letter of the name.
+ctx.scale(S, S); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+const ramp = '.:+*=#%', name = 'WAVE';
+const glyph = (x, y, l, a, size = 9.5, tint = 0) => {
+  const ch = rnd() < .2 && l > .12 ? name[Math.floor(rnd() * 4)] : ramp[clamp(Math.floor(l * 7 + rnd() * 1.2 - .4), 0, 6)];
+  const w = clamp(l * 1.1 + tint); ctx.fillStyle = `rgba(${mix(116, 240, w)},${mix(112, 240, w)},${mix(246, 255, w)},${a})`;
+  ctx.font = `600 ${size}px Menlo, monospace`; ctx.fillText(ch, x, y); };
+for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+  const k = j * cols + i; if (!solidN[k]) continue;
+  const share = solid[k] / solidN[k], l = 1 - Math.exp(-cell[k] * share * .0052);
+  const px = i * GX + GX / 2, py = j * GY + GY / 2, near = Math.hypot((px - starAt.x) / 1, py - starAt.y);
+  const hush = smooth(70, 128, near) * (1 - .8 * smooth(640, 540, px) * smooth(505, 455, py));
+  if (rnd() > hush) continue;
+  if (l < .035 || rnd() > .35 + l * 2.2) continue;
+  glyph(i * GX + GX / 2, j * GY + GY / 2, l, clamp(.16 + l * 1.05) * (.4 + hush * .6));
+}
+// Spray thrown off the lip.
+for (let q = 0; q < 520; q++) {
+  const v = Math.pow(rnd(), 1.6) * .6, s = .86 + rnd() * .14, [x, y, d] = project(surface(s, v)), t = Math.pow(rnd(), 1.7);
+  const X = x - t * 270 + gauss() * (8 + t * 60), Y = y - t * 60 + t * t * 130 + gauss() * (8 + t * 52), a = (1 - t) * .85 + .06;
+  if (X < 655 && Y > 105 && Y < 440) continue;
+  const gx = Math.round(X / GX) * GX, gy = Math.round(Y / GY) * GY;
+  if (rnd() < .2) { const z = rnd() < .3 ? 5 : 2.6; ctx.fillStyle = `rgba(${rnd() < .4 ? '236,236,255' : '136,128,250'},${a})`; ctx.fillRect(gx, gy, z, z); }
+  else glyph(gx, gy, (1 - t) * .8 * rnd(), a * .9);
+}
+// The star in the hollow.
+const RX = 84, RY = 104;
+for (let y = -RY * 1.3; y <= RY * 1.3; y += 8.2) for (let x = -RX * 1.3; x <= RX * 1.3; x += 7) {
+  const m = Math.pow(Math.abs(x) / RX, .56) + Math.pow(Math.abs(y) / RY, .56), l = clamp((1.12 - m) * 1.5);
+  const edge = l > 0 ? 1 : 0; if (!edge && rnd() > Math.exp(-(m - 1.1) * 7) * .2) continue;
+  if (l < .2 && rnd() > .62) continue;
+  const lit = y < x * .25 ? .35 : 0;
+  glyph(starAt.x + x, starAt.y + y, edge ? .35 + l * .65 : rnd() * .4, edge ? .55 + l * .5 : .5, 8, lit);
+}
+// Far stars.
+for (let q = 0; q < 150; q++) { const x = rnd() * W, y = rnd() * H * .8, a = Math.pow(rnd(), 3) * .7 + .08;
+  if (x < 650 && y > 105 && y < 440) continue;
+  if (rnd() < .3) glyph(x, y, rnd() * .5, a * .8, 7.5); else { ctx.fillStyle = `rgba(200,202,255,${a})`; ctx.fillRect(x, y, 1.4, 1.4); } }
+document.body.dataset.ready = '1';
+</script>
