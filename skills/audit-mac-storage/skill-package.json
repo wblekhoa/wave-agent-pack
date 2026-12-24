@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "audit-mac-storage",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "original",
+    "statement": "Original workflow and read-only scanner created from repeated disk audits on macOS; no private audit data, path or host policy is included."
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/audit-mac-storage",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/audit-mac-storage",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/audit-mac-storage",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/audit-mac-storage",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/audit-mac-storage",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/audit-mac-storage",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "host-retention-policy-or-owned-fork",
+    "default_prompt": "Use audit-mac-storage to show what takes space on this Mac. Measure read-only, sort by how safe it is to clean, and ask before touching anything."
+  }
+}

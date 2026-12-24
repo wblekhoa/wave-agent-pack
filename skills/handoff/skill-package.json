@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "handoff",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "original",
+    "statement": "Written for this collection from the maintainer's own private handoff routine; private paths, project conventions and tool names were left out and no session content is included."
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/handoff",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/handoff",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/handoff",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/handoff",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/handoff",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/handoff",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-notes-folder-or-owned-fork",
+    "default_prompt": "Use handoff to write a document the next session can act on without this chat. Gather the state from commands first, and separate verified from unverified work."
+  }
+}

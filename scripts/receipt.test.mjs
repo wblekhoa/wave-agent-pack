@@ -1,0 +1,60 @@
+// node --test scripts/receipt.test.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { buildReceipt, checkReceipt, frontmatter, listFiles, runChecks, sourceHash } from "./receipt.mjs";
+
+const source = fileURLToPath(new URL("../skills/deep-research/", import.meta.url));
+const NAME = "deep-research";
+
+function copyPackage(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "receipt-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const root = path.join(dir, NAME);
+  fs.cpSync(source, root, { recursive: true });
+  return root;
+}
+const failing = (root) => runChecks(root, NAME).checks.filter((check) => check.status === "FAIL").map((check) => check.id);
+
+test("the hash matches a receipt written by the earlier tool", () => {
+  const receipt = JSON.parse(fs.readFileSync(path.join(source, "verification-receipt.json"), "utf8"));
+  assert.equal(sourceHash(source), receipt.source_hash);
+});
+
+test("a changed file makes the receipt stale, a rewrite makes it current", (t) => {
+  const root = copyPackage(t);
+  assert.deepEqual(checkReceipt(root, NAME), []);
+  fs.appendFileSync(path.join(root, "README.md"), "\nOne more line.\n");
+  assert.match(checkReceipt(root, NAME).join(), /changed after/);
+  const receipt = buildReceipt(root, NAME);
+  assert.equal(receipt.package_status, "PASS");
+  fs.writeFileSync(path.join(root, "verification-receipt.json"), JSON.stringify(receipt));
+  assert.deepEqual(checkReceipt(root, NAME), []);
+});
+
+test("tool leftovers do not change the file list", (t) => {
+  const root = copyPackage(t);
+  const before = listFiles(root);
+  fs.mkdirSync(path.join(root, "__pycache__"));
+  fs.writeFileSync(path.join(root, "__pycache__", "x.pyc"), "x");
+  assert.deepEqual(listFiles(root), before);
+});
+
+test("a home path, a broken link and an unnamed source each fail their own check", (t) => {
+  const root = copyPackage(t);
+  fs.appendFileSync(path.join(root, "README.md"), `\n${["", "Users", "someone", "notes"].join("/")}\n`);
+  assert.deepEqual(failing(root), ["public-safety"]);
+  fs.writeFileSync(path.join(root, "README.md"), "[missing](nowhere.md) [outside](../../README.md)\n");
+  assert.deepEqual(failing(root), ["local-links"]);
+  fs.writeFileSync(path.join(root, "README.md"), "ok\n");
+  fs.writeFileSync(path.join(root, "THIRD_PARTY_NOTICES.md"), "none\n");
+  assert.deepEqual(failing(root), ["provenance"]);
+});
+
+test("frontmatter that another YAML parser would read differently is refused", () => {
+  assert.equal(frontmatter("---\nname: a\ndescription: use this: always\n---\n"), null);
+  assert.equal(frontmatter("---\nname: a\ndescription: fine\n---\n").description, "fine");
+});

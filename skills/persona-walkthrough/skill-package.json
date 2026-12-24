@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "persona-walkthrough",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "derived",
+    "statement": "Portable rewrite of a private skill that adapted the MIT-licensed source below; 1-10 scores and named persuasion frameworks were removed and a fresh walker, triage rules and a re-walk were added.",
+    "sources": [
+      {
+        "url": "https://github.com/msitarzewski/agency-agents/blob/b37b5bb/design/design-persona-walkthrough.md",
+        "license": "MIT",
+        "contribution": "the persona profile, five-second test, two voices per fold, the almost-left moment and fix tiers"
+      }
+    ]
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/persona-walkthrough",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/persona-walkthrough",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/persona-walkthrough",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/persona-walkthrough",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/persona-walkthrough",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/persona-walkthrough",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-audience-notes-or-owned-fork",
+    "default_prompt": "Use persona-walkthrough on this page for one named visitor. Take the persona from the project's audience notes, mark unknown fields, and return the five-second answers, the moment they almost left and fixes tied to folds."
+  }
+}

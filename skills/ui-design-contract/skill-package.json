@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "ui-design-contract",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "derived",
+    "statement": "Portable rewrite of a private skill that adapted the MIT-licensed source below; the line tests and the example were written for this collection and the source's finish gate was left out.",
+    "sources": [
+      {
+        "url": "https://github.com/msitarzewski/agency-agents/blob/b37b5bb/design/design-ui-finish-gate-reviewer.md",
+        "license": "MIT",
+        "contribution": "the product lens, pattern-to-lesson references and the contract template"
+      }
+    ]
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/ui-design-contract",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/ui-design-contract",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/ui-design-contract",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/ui-design-contract",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/ui-design-contract",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/ui-design-contract",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-design-system-or-owned-fork",
+    "default_prompt": "Use ui-design-contract to write the contract for this screen before any layout: product lens, one block with every line filled and tested, finish evidence, and the list of assumptions."
+  }
+}

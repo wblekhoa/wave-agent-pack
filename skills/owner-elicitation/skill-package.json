@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "owner-elicitation",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "original",
+    "statement": "Original workflow written from repeated product-planning sessions; the sample form is invented and no private project, answer or decision is included."
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/owner-elicitation",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/owner-elicitation",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/owner-elicitation",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/owner-elicitation",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/owner-elicitation",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/owner-elicitation",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-decision-log-or-owned-fork",
+    "default_prompt": "Use owner-elicitation before building this. Sort what is decided, proposed and open, then ask me one round of questions with options, and record my answers."
+  }
+}

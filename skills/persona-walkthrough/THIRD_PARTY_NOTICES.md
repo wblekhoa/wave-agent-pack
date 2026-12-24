@@ -1,0 +1,34 @@
+# Third-Party Notices
+
+Parts of this package are adapted from the project below. The text was rewritten; its licence is kept in full.
+
+## msitarzewski/agency-agents
+
+- Source: https://github.com/msitarzewski/agency-agents/blob/b37b5bb/design/design-persona-walkthrough.md
+- License: MIT
+- Adapted: the persona profile, five-second test, two voices per fold, the almost-left moment and fix tiers
+- Changes: 1-10 scores and named persuasion frameworks were removed and a fresh walker, triage rules and a re-walk were added
+
+```text
+MIT License
+
+Copyright (c) 2025 AgentLand Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

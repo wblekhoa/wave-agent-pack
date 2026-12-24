@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "reality-check",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "derived",
+    "statement": "Portable rewrite of a private skill that adapted the MIT-licensed source below; letter grades, framework-specific commands, fixed timing numbers and timeline estimates were left out.",
+    "sources": [
+      {
+        "url": "https://github.com/msitarzewski/agency-agents/blob/b37b5bb/testing/testing-reality-checker.md",
+        "license": "MIT",
+        "contribution": "NEEDS WORK as the default, evidence for every claim, re-testing earlier reports, end-to-end journeys and automatic fails"
+      }
+    ]
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/reality-check",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/reality-check",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/reality-check",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/reality-check",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/reality-check",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/reality-check",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-release-check-or-owned-fork",
+    "default_prompt": "Use reality-check on the exact commit we are about to release. Start from needs-work, run the release check, prove each acceptance line, re-test earlier reviews, and return the disposition with evidence."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "design-edit",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "derived",
+    "statement": "Portable rewrite of a private skill whose reviewer contract was adapted from the Apache-2.0 source below; the changes are listed in THIRD_PARTY_NOTICES.md.",
+    "sources": [
+      {
+        "url": "https://github.com/pbakaus/impeccable",
+        "license": "Apache-2.0",
+        "contribution": "the reviewer contract: evidence first, a derived four-word disposition, at most 8 fixes, a keep line, and a verdict pass"
+      }
+    ]
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/design-edit",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT AND Apache-2.0",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/design-edit",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/design-edit",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/design-edit",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/design-edit",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/design-edit",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-24",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "project-design-system-or-owned-fork",
+    "default_prompt": "Use design-edit on this built screen: check the captures, walk the main task, then return the disposition, at most 8 fixes tied to elements, what to keep, and what was not checked."
+  }
+}
