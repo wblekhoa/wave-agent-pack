@@ -2,9 +2,11 @@
 
 # WAVE agent pack
 
-Thirteen skills that teach an AI agent to do one job well: plan a screen, ask before building, prove a release works, free up disk
-space. Each skill is one folder of plain text you can read first, copy into your project, and check with one command. It works
-without any account, service or private tool of ours.
+**Skills that streamline the way you work on your computer with AI agents.**
+
+Thirteen skills cover the work from start to finish: agree on what to build, plan and review a screen, prove a release works, keep
+what you learned, hand over to the next session, free up disk space. Each skill is one folder of plain text you
+can read first, copy into your project, and check with one command. It works without any account, service or private tool of ours.
 
 ## Start in a minute
 

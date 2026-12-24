@@ -12,7 +12,7 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
-## Waiting for the owner's push
+## On `main` since 2026-12-24 (40c2860)
 
 - 2026-12-24: 3 more packages, each 0.1.0: reflect, learn, in-your-own-words.
 - 2026-12-24: 8 new packages, each 0.1.0: ux-architecture, ui-design-contract, design-edit, persona-walkthrough,
@@ -25,4 +25,5 @@ None published as of 2026-10-11 (checked: `gh release list -R wblekhoa/wave-agen
 
 Packages are versioned in their own `skill-package.json` and ship on `main`; there are no GitHub releases or tags.
 Package versions on `main`, for reference: deep-research 0.1.0 (96cc5d9, 2026-08-11), 0.2.0 (8ac61cf, 2026-08-12),
-0.2.1 (2026-10-11, rename only); audit-codex-storage 0.1.0 (94fe09e, 2026-08-18), 0.1.1 (2026-10-11, rename only).
+0.2.1 (2026-10-11, rename only); audit-codex-storage 0.1.0 (94fe09e, 2026-08-18), 0.1.1 (2026-10-11, rename only);
+the eleven others 0.1.0 (40c2860, 2026-12-24).

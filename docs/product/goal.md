@@ -10,6 +10,8 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
 # WAVE agent pack — Product goal
 
+**Slogan:** Skills that streamline the way you work on your computer with AI agents.
+
 ## Problem
 - Useful AI-agent skills tend to live inside one private workspace, tangled with its paths, policies and adapters.
   Anyone else (or another of the owner's projects) cannot reuse them without inheriting that whole control plane, and
@@ -32,7 +34,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 | Trigger balance per package | 20 cases, 10 USE / 10 DO_NOT_USE, all thirteen packages | unchanged for every new package | `evals/verify.mjs` (WAP-VER-002) |
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
 | Receipts match their files | 13 of 13 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
-| Packages | 13 (2 on `main`, 11 waiting for the owner's push) | not set | `ls skills/` |
+| Packages | 13, all on `main` | not set | `ls skills/` |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals
