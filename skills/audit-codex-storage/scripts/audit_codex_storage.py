@@ -6,7 +6,9 @@ import argparse
 import heapq
 import json
 import os
+import re
 import shutil
+import stat
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -34,6 +36,9 @@ PROCESS_MARKERS = (
     "codex-code-mode-host",
     "Codex Computer Use.app",
 )
+CLI_BINARY = re.compile(r"codex(-(aarch64|x86_64).*)?")
+INTERPRETERS = re.compile(r"(node|bun|deno|ruby|python[\d.]*)", re.IGNORECASE)
+SCRIPT_FILE = re.compile(r"\w[\w.-]*")
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,7 +66,7 @@ def parse_now(value: str | None) -> datetime:
 
 
 def empty_stats() -> dict[str, Any]:
-    return {"bytes": 0, "files": 0, "oldest_mtime": None, "newest_mtime": None}
+    return {"bytes": 0, "files": 0, "complete": True, "oldest_mtime": None, "newest_mtime": None}
 
 
 def is_database(name: str) -> bool:
@@ -87,26 +92,38 @@ def update_stats(stats: dict[str, Any], size: int, mtime: float) -> None:
     stats["newest_mtime"] = mtime if stats["newest_mtime"] is None else max(stats["newest_mtime"], mtime)
 
 
-def scan_storage(root: Path, top_count: int, now: datetime) -> tuple[dict[str, Any], list[dict[str, Any]], int, int, int]:
+def scan_storage(
+    root: Path, top_count: int, now: datetime
+) -> tuple[dict[str, Any], list[dict[str, Any]], int, int, list[str]]:
     categories = {name: empty_stats() for name in ALL_CATEGORIES}
     largest: list[tuple[int, str]] = []
-    skipped = 0
+    unreadable: list[str] = []
     total_bytes = 0
     total_files = 0
 
-    for current_root, dirnames, filenames in os.walk(root, followlinks=False):
+    def not_read(error: OSError) -> None:
+        # A running session may remove a file while we look; anything else is unknown and must not look empty.
+        if isinstance(error, FileNotFoundError):
+            return
+        relative = Path(error.filename).relative_to(root)
+        unreadable.append(str(relative))
+        names = ALL_CATEGORIES if relative == Path(".") else (category_for(relative),)
+        for name in (*names, "databases") if "other" in names else names:  # databases are counted wherever they lie
+            categories[name]["complete"] = False
+
+    for current_root, dirnames, filenames in os.walk(root, onerror=not_read, followlinks=False):
         current = Path(current_root)
-        dirnames[:] = [name for name in dirnames if not (current / name).is_symlink()]
+        dirnames[:] = [name for name in dirnames if not os.path.islink(current / name)]
         for name in filenames:
             file_path = current / name
-            if file_path.is_symlink():
-                continue
             try:
-                file_stat = file_path.stat()
-                relative = file_path.relative_to(root)
-            except (OSError, ValueError):
-                skipped += 1
+                file_stat = file_path.lstat()
+            except OSError as error:
+                not_read(error)
                 continue
+            if stat.S_ISLNK(file_stat.st_mode):
+                continue
+            relative = file_path.relative_to(root)
             update_stats(categories[category_for(relative)], file_stat.st_size, file_stat.st_mtime)
             total_bytes += file_stat.st_size
             total_files += 1
@@ -127,12 +144,32 @@ def scan_storage(root: Path, top_count: int, now: datetime) -> tuple[dict[str, A
         {"path": item_path, "bytes": size}
         for size, item_path in sorted(largest, key=lambda item: (-item[0], item[1]))
     ]
-    return categories, largest_items, total_bytes, total_files, skipped
+    return categories, largest_items, total_bytes, total_files, sorted(unreadable)
 
 
-def summarize_process_table(process_table: str) -> dict[str, Any]:
+def process_name(command: str, program: str) -> str:
+    """Program name, plus the script file name for an interpreter. Arguments can hold secrets, so nothing else is kept."""
+    words = command.split()
+    if INTERPRETERS.fullmatch(program) and len(words) > 1 and Path(words[0]).name == program:
+        script = Path(words[1]).name
+        if "://" not in words[1] and SCRIPT_FILE.fullmatch(script):
+            return f"{program} {script}"
+    return program
+
+
+def is_codex(command: str, program: str) -> bool:
+    if any(marker in command for marker in PROCESS_MARKERS) or CLI_BINARY.fullmatch(program):
+        return True
+    script = next((word for word in command.split()[1:] if not word.startswith("-")), "")
+    return bool(INTERPRETERS.fullmatch(program)) and Path(script).name in {"codex", "codex.js"}
+
+
+def summarize_process_table(
+    process_table: str, programs: dict[int, str] | None = None, limit: int = 12
+) -> dict[str, Any]:
     rows: dict[int, dict[str, Any]] = {}
     children: dict[int, list[int]] = {}
+    direct: set[int] = set()
     for line in process_table.splitlines():
         parts = line.strip().split(maxsplit=3)
         if len(parts) != 4:
@@ -143,10 +180,13 @@ def summarize_process_table(process_table: str) -> dict[str, Any]:
             rss_bytes = int(parts[2]) * 1024
         except ValueError:
             continue
-        rows[pid] = {"pid": pid, "ppid": ppid, "rss_bytes": rss_bytes, "command": parts[3]}
+        program = (programs or {}).get(pid, "unknown")
+        name = process_name(parts[3], program)
+        rows[pid] = {"pid": pid, "ppid": ppid, "rss_bytes": rss_bytes, "name": name}
+        if is_codex(parts[3], program):
+            direct.add(pid)
         children.setdefault(ppid, []).append(pid)
 
-    direct = {pid for pid, row in rows.items() if any(marker in row["command"] for marker in PROCESS_MARKERS)}
     selected = set(direct)
     pending = list(direct)
     while pending:
@@ -164,24 +204,25 @@ def summarize_process_table(process_table: str) -> dict[str, Any]:
         "direct_match_count": len(direct),
         "direct_match_rss_bytes": sum(rows[pid]["rss_bytes"] for pid in direct),
         "total_rss_bytes": sum(item["rss_bytes"] for item in processes),
-        "processes": processes[:12],
+        "processes": processes[:limit],
     }
 
 
-def process_memory() -> dict[str, Any]:
+def list_processes(columns: str) -> str:
+    return subprocess.run(["ps", "-axo", columns], check=True, capture_output=True, text=True, errors="replace").stdout
+
+
+def process_memory(limit: int = 12) -> dict[str, Any]:
     try:
-        result = subprocess.run(
-            ["ps", "-axo", "pid=,ppid=,rss=,command="],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        table = list_processes("pid=,ppid=,rss=,command=")
+        # ucomm is the program the system started. Its own title, which can hold arguments, is not used.
+        rows = [line.split(maxsplit=1) for line in list_processes("pid=,ucomm=").splitlines()]
     except (OSError, subprocess.CalledProcessError) as error:
         return {"available": False, "error": str(error), "processes": [], "total_rss_bytes": 0}
-    return summarize_process_table(result.stdout)
+    return summarize_process_table(table, {int(row[0]): row[1].strip() for row in rows if len(row) == 2}, limit)
 
 
-def pressure_for(root: Path, root_bytes: int, args: argparse.Namespace) -> dict[str, Any]:
+def pressure_for(root: Path, root_bytes: int, complete: bool, args: argparse.Namespace) -> dict[str, Any]:
     usage = shutil.disk_usage(root)
     free_percent = usage.free / usage.total * 100 if usage.total else 0.0
     codex_percent = root_bytes / usage.total * 100 if usage.total else 0.0
@@ -199,17 +240,18 @@ def pressure_for(root: Path, root_bytes: int, args: argparse.Namespace) -> dict[
         "disk_free_bytes": usage.free,
         "disk_free_percent": round(free_percent, 2),
         "codex_root_bytes": root_bytes,
+        "codex_root_complete": complete,
         "codex_percent_of_disk": round(codex_percent, 2),
     }
 
 
 def build_report(root: Path, args: argparse.Namespace, now: datetime) -> dict[str, Any]:
-    categories, largest_items, total_bytes, total_files, skipped = scan_storage(root, max(0, args.top), now)
-    pressure = pressure_for(root, total_bytes, args)
+    categories, largest_items, total_bytes, total_files, unreadable = scan_storage(root, max(0, args.top), now)
+    pressure = pressure_for(root, total_bytes, not unreadable, args)
     local_script = root / "scripts" / "storage_retention.py"
     local_policy = root / "storage-retention.toml"
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": now.isoformat().replace("+00:00", "Z"),
         "mode": "read_only",
         "root": str(root),
@@ -218,6 +260,7 @@ def build_report(root: Path, args: argparse.Namespace, now: datetime) -> dict[st
         "total_files": total_files,
         "categories": categories,
         "largest_items": largest_items,
+        "unreadable": unreadable,
         "process_memory": {"available": False, "skipped": True, "processes": [], "total_rss_bytes": 0}
         if args.no_processes
         else process_memory(),
@@ -231,7 +274,6 @@ def build_report(root: Path, args: argparse.Namespace, now: datetime) -> dict[st
         "safety": {
             "reclaimable_bytes": 0,
             "requires_explicit_approval": True,
-            "skipped_files": skipped,
             "protected_categories": ["sessions", "archived_sessions", "cold_sessions", "databases"],
             "note": "Inventory only. This helper never deletes, moves, quarantines, purges, or applies a retention plan.",
         },
@@ -247,15 +289,23 @@ def human_bytes(value: int) -> str:
     return f"{amount:.1f} TiB"
 
 
+def show_size(value: int, complete: bool) -> str:
+    return human_bytes(value) if complete else f"at least {human_bytes(value)}"
+
+
 def print_text(report: dict[str, Any]) -> None:
     pressure = report["pressure"]
     print(f"Gate: {report['gate_status']} | mode: read_only")
     print(
         f"Disk free: {pressure['disk_free_percent']}% | "
-        f"Codex: {human_bytes(pressure['codex_root_bytes'])} ({pressure['codex_percent_of_disk']}% of disk)"
+        f"Codex: {show_size(pressure['codex_root_bytes'], pressure['codex_root_complete'])} ({pressure['codex_percent_of_disk']}% of disk)"
     )
     for name, stats in report["categories"].items():
-        print(f"- {name}: {human_bytes(stats['bytes'])}, {stats['files']} files")
+        print(f"- {name}: {show_size(stats['bytes'], stats['complete'])}, {stats['files']} files")
+    if report["unreadable"]:
+        print(f"Could not be read, so the size is unknown ({len(report['unreadable'])}):")
+        for item in report["unreadable"][:10]:
+            print(f"  {item}")
     print("Largest files:")
     for item in report["largest_items"]:
         print(f"  {human_bytes(item['bytes'])} {item['path']}")
@@ -266,6 +316,8 @@ def print_text(report: dict[str, Any]) -> None:
             f"across {memory['count']} processes "
             f"(direct matches: {human_bytes(memory['direct_match_rss_bytes'])})"
         )
+        for item in memory["processes"]:
+            print(f"  {human_bytes(item['rss_bytes'])} {item['name']} (pid {item['pid']})")
     print("Reclaimable by this helper: 0 B; explicit approval is required for every mutation.")
 
 

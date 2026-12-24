@@ -92,6 +92,24 @@ def disk_free():
     return {'freeGiB': round(usage.free / 2**30, 1), 'totalGiB': round(usage.total / 2**30, 1)}
 
 
+def used_kib():
+    usage = shutil.disk_usage('/')
+    return (usage.total - usage.free) // 1024
+
+
+def outside_groups(rows):
+    """Used space that no measured row explains. An estimate: du counts copy-on-write files once per copy."""
+    device = HOME.stat().st_dev
+    sizes = {}
+    for row in rows:
+        path = Path(os.path.realpath(row['path']))
+        if row['kib'] and path.exists() and path.stat().st_dev == device:  # a folder on another drive uses no space here
+            sizes[path] = row['kib']
+    measured = sum(kib for path, kib in sizes.items() if not any(parent in sizes for parent in path.parents))
+    used = used_kib()
+    return {'usedKib': used, 'measuredKib': measured, 'restKib': max(0, used - measured)}
+
+
 def scan_groups(timeout):
     found = [(label, cls, HOME / rel) for label, cls, rel in GROUPS if (HOME / rel).exists()]
     with ThreadPoolExecutor(8) as pool:
@@ -258,10 +276,12 @@ def scan(days, timeout, repo_roots):
             continue
         for repo in find_repos(root, unreadable):
             worktrees += scan_worktrees(repo, timeout, folders, unreadable)
+    groups = scan_groups(timeout)
     return {
         'at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
         'classes': CLASSES,
-        'groups': scan_groups(timeout),
+        'groups': groups,
+        'outside': outside_groups(groups + worktrees),
         'oldClaudeVersions': old_versions(versions, in_use),
         'oldTranscripts': old_transcripts(HOME / '.claude/projects', days),
         'localSnapshots': None if snapshots is None else sum(l.startswith('com.apple') for l in snapshots.splitlines()),
@@ -298,6 +318,9 @@ def print_report(report, days):
         for tree in sorted(report['worktrees'], key=lambda t: -(t['kib'] or 0)):
             print(f"  {show_size(tree['kib'], tree['note']):>18}  {tree['path']}  "
                   f"[{tree['branch'] or 'detached'}] next: {tree['next']}")
+    outside = report['outside']
+    print(f"\n[unknown] About {human(outside['restKib'])} of {human(outside['usedKib'])} used was not measured: "
+          'documents, photos, apps, macOS and any group above without a size')
     if report['unreadable']:
         print('\n[unknown] Could not be read, so nothing is claimed about:')
         for item in report['unreadable']:

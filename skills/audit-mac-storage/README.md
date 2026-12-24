@@ -12,7 +12,8 @@ other systems than macOS.
 My disk is almost full. Use audit-mac-storage to show me what is safe to clean.
 ```
 
-Real output of the scanner on a small demo home folder, without its first line (free disk space) and with the home
+Real output of the scanner on a small demo home folder, without its first line (free disk space), its last line (how much used
+space was not measured) and with the home
 folder shortened to `~`. The AI then explains it and asks what to clean:
 
 ```text

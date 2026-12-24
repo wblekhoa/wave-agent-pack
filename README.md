@@ -68,7 +68,7 @@ lessons for every later session, or the state of unfinished work for the next on
 | Skill | Use it | You say | You get |
 |---|---|---|---|
 | [Audit Mac Storage](skills/audit-mac-storage/README.md) | when the disk is almost full | "What is safe to clean on this Mac?" | "[cache] 353.0 MiB npm cache. [state] 494.0 MiB Codex home, never delete on age or size alone." Then it asks. |
-| [Audit Codex Storage](skills/audit-codex-storage/README.md) | when Codex itself takes too much | "My Codex folder is huge. What is using it?" | What grew, what is still in use, and a plan that changes nothing until you approve each item. |
+| [Audit Codex Storage](skills/audit-codex-storage/README.md) | when Codex itself takes too much | "My Codex folder is huge. What is using it?" | Size by category, the largest files, what could not be read and the memory Codex uses. Nothing changes until you pick an item. |
 
 ## Verify
 

@@ -63,6 +63,30 @@ class Sizes(TempHome):
         self.assertEqual({cls for _, cls, _ in scan.GROUPS} - set(scan.CLASSES), set())
 
 
+class Unmeasured(TempHome):
+    def rest(self, used, rows):
+        with mock.patch.object(scan, 'HOME', self.root), mock.patch.object(scan, 'used_kib', return_value=used):
+            return scan.outside_groups(rows)
+
+    def row(self, name, kib):
+        (self.root / name).mkdir(parents=True, exist_ok=True)
+        return {'path': str(self.root / name), 'kib': kib}
+
+    def test_nested_sizes_count_once(self):
+        rows = [self.row('.cache', 100), self.row('.cache/uv', 60), self.row('.npm', 50)]
+        self.assertEqual(self.rest(1000, rows), {'usedKib': 1000, 'measuredKib': 150, 'restKib': 850})
+
+    def test_nested_size_counts_when_its_parent_is_unknown(self):
+        rows = [self.row('.cache', None), self.row('.cache/uv', 60)]
+        self.assertEqual(self.rest(1000, rows)['measuredKib'], 60)
+
+    def test_copy_on_write_never_makes_it_negative(self):
+        self.assertEqual(self.rest(100, [self.row('.npm', 500)])['restKib'], 0)
+
+    def test_missing_worktree_is_not_an_error(self):
+        self.assertEqual(self.rest(100, [{'path': str(self.root / 'gone'), 'kib': 0}])['restKib'], 100)
+
+
 class Transcripts(TempHome):
     def test_counts_only_old_top_level_files(self):
         project = self.root / 'project'
@@ -189,6 +213,7 @@ class CommandLine(TempHome):
         self.assertFalse(code)
         self.assertIn('npm cache', out)
         self.assertIn('could not be listed', out)
+        self.assertIn('used was not measured', out)
         self.assertEqual(listing(self.root), before)
 
     def test_what_could_not_be_read_is_named(self):

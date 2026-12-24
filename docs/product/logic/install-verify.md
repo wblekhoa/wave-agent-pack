@@ -37,6 +37,7 @@ workflow.
 | WAP-VER-006 | A package's storage helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). The `audit-mac-storage` scanner writes only the report named by `--out`. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` |
 | WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |
 | WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. `check` fails a package whose files changed without running its code, runs every check again on the others, fails a folder without a manifest or receipt, and fails when the folders and the README list differ. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
+| WAP-VER-009 | A storage helper never shows unknown as empty: a folder it cannot read is named and its size reads `at least`, and the Mac scan says how much used space it did not measure. The Codex helper lists processes by program name, plus the script file name for an interpreter, and never copies the command line. | live | `skills/audit-codex-storage/tests/`, `skills/audit-mac-storage/tests/` |
 
 ## States and transitions
 | State | Trigger | Next state | Edge case |
@@ -55,5 +56,6 @@ workflow.
   workflow is the owner's to change.
 
 ## Change log
+- 2026-12-24: WAP-VER-009 live.
 - 2026-12-24: WAP-VER-008 live; WAP-VER-006 and WAP-VER-007 cover the second storage helper.
 - 2026-10-11: created; REQ-IDs added as trailing comments in both verifiers and the workflow in the same commit.

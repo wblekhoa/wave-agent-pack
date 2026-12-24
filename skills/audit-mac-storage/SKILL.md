@@ -24,6 +24,8 @@ The scanner only reads. The one file it writes is the report named by `--out`. R
 - `timeout` means the size is unknown, not zero.
 - `at least` means macOS refused access to part of the folder.
 - `[unknown]` lists what could not be read. Report it as unknown, never as nothing found.
+- `was not measured` is the used space no measured group explains, often most of the disk. Always say how much it is, and never
+  present the measured groups as everything on the Mac. If the user wants to know more, ask which folder, then measure it with `du -sh`.
 - `inside X` means the size is already counted in X. Do not add the two, and remember that deleting X deletes both.
 
 ## 2. Classes and the only safe action for each
@@ -94,6 +96,6 @@ If nothing safe is left, say so. Do not widen the search until something can be 
 - Free space before and after, from `df`.
 - One table: group, size, class, what is lost, recommendation.
 - What was cleaned, what was left and why.
-- What could not be measured, listed as unknown.
+- What could not be measured, listed as unknown, and how much used space was not measured.
 
 **Done when** every picked item is cleaned or explained, and the reported gain comes from `df`.

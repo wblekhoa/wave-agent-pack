@@ -12,6 +12,14 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
+## On a branch, not on `main` yet
+
+- 2026-12-24: audit-codex-storage 0.2.0. Fixes: unreadable folders were reported as 0 bytes; full command lines, which can hold
+  secrets, were in the report; Codex CLI processes were missed; the install commands failed in a new project. The skill now works
+  without a retention planner. JSON report `schema_version` 2: `unreadable` replaces `safety.skipped_files`, and a process has
+  `name` instead of `command`.
+- 2026-12-24: audit-mac-storage 0.2.0. The scan now says how much used space it did not measure.
+
 ## On `main` since 2026-12-24 (40c2860)
 
 - 2026-12-24: 3 more packages, each 0.1.0: reflect, learn, in-your-own-words.

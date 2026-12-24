@@ -31,6 +31,7 @@ for (const contract of [
   /No\s+deletion\s+before\s+the\s+user\s+picks\s+the\s+exact\s+item/,
   /Large\s+or\s+old\s+never\s+means\s+disposable/,
   /means\s+the\s+size\s+is\s+unknown,\s+not\s+zero/,
+  /never\s+present\s+the\s+measured\s+groups\s+as\s+everything\s+on\s+the\s+Mac/,
   /No\s+`sudo`/,
   /comes\s+from\s+`df`\s+before\s+and\s+after/,
   /Clean\s+only\s+the\s+picked\s+items/,

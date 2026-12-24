@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -114,6 +115,122 @@ class AuditCodexStorageTests(unittest.TestCase):
         self.assertEqual(report["direct_match_rss_bytes"], 300 * 1024)
         self.assertEqual(report["total_rss_bytes"], 600 * 1024)
         self.assertEqual({item["pid"] for item in report["processes"]}, {100, 101, 102})
+
+    def test_codex_cli_is_found_however_it_was_installed(self) -> None:
+        process_table = """
+10 1 100 node /opt/homebrew/bin/codex
+11 10 200 /opt/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/codex/codex --model x
+12 1 300 codex
+13 1 300 node --no-warnings /opt/homebrew/bin/codex
+14 1 300 /opt/bin/codex-aarch64-apple-darwin
+20 1 400 vim codex
+21 1 500 node /srv/app/codex-notes.js
+"""
+        names = {10: "node", 11: "codex", 12: "codex", 13: "node", 14: "codex-aarch64-ap", 20: "vim", 21: "node"}
+
+        report = audit_helper.summarize_process_table(process_table, names)
+
+        self.assertEqual({item["pid"] for item in report["processes"]}, {10, 11, 12, 13, 14})
+        self.assertEqual(report["direct_match_count"], 5)
+
+    def test_command_lines_never_reach_the_report(self) -> None:
+        process_table = """
+100 1 100 codex app-server --token root-secret
+101 100 200 node /srv/tools/figma-mcp.js --api-key child-secret
+102 100 300 python3 -c print("inline-secret")
+103 100 400 API_KEY=abc/env-secret /srv/run
+104 100 500 /opt/bin/worker login positional-secret
+105 100 600 npm exec @scope/some-mcp@1.2.0 --api-key title-secret
+106 100 700 bun https://host/x.ts?query-secret
+"""
+        names = {100: "codex", 101: "node", 102: "python3", 104: "worker", 105: "node", 106: "bun"}
+
+        report = audit_helper.summarize_process_table(process_table, names)
+
+        text = json.dumps(report)
+        self.assertNotIn("secret", text)
+        self.assertNotIn("/srv", text)
+        self.assertEqual(
+            {item["pid"]: item["name"] for item in report["processes"]},
+            {
+                100: "codex",
+                101: "node figma-mcp.js",
+                102: "python3",
+                103: "unknown",
+                104: "worker",
+                105: "node",
+                106: "bun",
+            },
+        )
+
+    @unittest.skipUnless(shutil.which("ps"), "needs ps")
+    def test_live_process_with_odd_arguments_is_listed_without_them(self) -> None:
+        # Not valid UTF-8, and a title that looks like a path with a positional secret.
+        title = [b"/opt/codex app-server positional-secret", b"-c", b"read x # \xff"]
+        child = subprocess.Popen(title, executable="/bin/bash", stdin=subprocess.PIPE)
+        try:
+            report = audit_helper.process_memory(limit=100000)
+        finally:
+            child.communicate()
+
+        self.assertTrue(report["available"], report.get("error"))
+        self.assertIn(child.pid, {item["pid"] for item in report["processes"]})
+        self.assertNotIn("positional-secret", json.dumps(report))
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read every folder")
+    def test_unreadable_folder_may_hide_databases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            storage_root = Path(tmpdir)
+            self.write_file(storage_root, "sqlite/state.sqlite", 3)
+            closed = storage_root / "sqlite"
+            closed.chmod(0)
+            try:
+                report = json.loads(self.run_cli(storage_root).stdout)
+            finally:
+                closed.chmod(0o755)
+
+        self.assertFalse(report["categories"]["databases"]["complete"])
+        self.assertFalse(report["categories"]["other"]["complete"])
+        self.assertTrue(report["categories"]["sessions"]["complete"])
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read every folder")
+    def test_unreadable_folder_is_unknown_not_empty(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            storage_root = Path(tmpdir)
+            self.write_file(storage_root, "sessions/rollout.jsonl", 3)
+            self.write_file(storage_root, "generated_images/image.png", 5)
+            closed = storage_root / "sessions"
+            closed.chmod(0)
+            try:
+                report = json.loads(self.run_cli(storage_root).stdout)
+                text = self.run_cli(storage_root, "--format", "text").stdout
+            finally:
+                closed.chmod(0o755)
+
+        self.assertEqual(report["unreadable"], ["sessions"])
+        self.assertFalse(report["categories"]["sessions"]["complete"])
+        self.assertTrue(report["categories"]["generated_images"]["complete"])
+        self.assertFalse(report["pressure"]["codex_root_complete"])
+        self.assertIn("- sessions: at least 0.0 B", text)
+        self.assertIn("- generated_images: 5.0 B", text)
+        self.assertIn("Could not be read", text)
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read every folder")
+    def test_folder_that_lists_but_does_not_open_is_unknown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            storage_root = Path(tmpdir)
+            self.write_file(storage_root, "sessions/rollout.jsonl", 3)
+            closed = storage_root / "sessions"
+            closed.chmod(0o444)
+            try:
+                result = self.run_cli(storage_root)
+            finally:
+                closed.chmod(0o755)
+
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["unreadable"], ["sessions/rollout.jsonl"])
+        self.assertFalse(report["categories"]["sessions"]["complete"])
 
 
 if __name__ == "__main__":

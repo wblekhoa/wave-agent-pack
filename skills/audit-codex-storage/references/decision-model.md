@@ -6,7 +6,7 @@ Use this reference only after the read-only audit. Local policy and current meas
 
 1. Current user approval for an exact scope
 2. Local `AGENTS.md` and retention policy
-3. Fresh immutable plan plus action evidence
+3. Fresh audit, or the planner's immutable plan plus action evidence
 4. Apply and archive receipts
 5. Task state, summaries, exports, pins, and writer locks
 6. Generic rules in this skill
@@ -14,6 +14,8 @@ Use this reference only after the read-only audit. Local policy and current meas
 Never use an older report as current truth.
 
 ## Classification
+
+These result names come from a machine's own retention planner, which this package does not include. Without one, treat every item as `manual_review` until the user picks it and the evidence below is complete.
 
 | Result | Meaning | Allowed next step |
 |---|---|---|
@@ -31,14 +33,17 @@ Never use an older report as current truth.
 
 Require all applicable evidence:
 
-- Fresh plan path and matching SHA-256
-- Exact action ID and category
-- Target path unchanged in size and modification time
+- Target path unchanged in size and modification time since the audit
 - No active writer lock or running owner
 - Terminal closure receipt where required
 - Durable summary or export where required
 - Pin/reference checks completed
-- User approval names the action or narrowly bounded category
+- User approval names the exact item or action
+
+With a planner, also require:
+
+- Fresh plan path and matching SHA-256
+- Exact action ID and category
 - Executor supports the action and emits a receipt
 
 If one condition is unknown, route to review rather than cleanup.
@@ -67,17 +72,19 @@ Large disk history can increase indexing/startup work, but it does not prove a R
 
 ```text
 Gate / audit exit:
-Plan path / SHA:
 Disk free and Codex root:
-Category pressure:
-Action counts and bytes:
-Largest reclaim candidates:
-Review-only queues:
-Execute-pending/manual items:
+Category sizes:
+Could not be read:
+Review list:
 Current process RSS:
 Approved actions executed:
 Logical and filesystem bytes reclaimed:
-Receipts:
-Retained blockers and why:
+Retained and why:
 Verification:
+
+With a planner:
+Plan path / SHA:
+Action counts and bytes:
+Execute-pending/manual items:
+Receipts:
 ```

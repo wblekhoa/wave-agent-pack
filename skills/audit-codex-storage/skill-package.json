@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "audit-codex-storage",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "owner": {
     "kind": "public-repository",
     "id": "wblekhoa/wave-agent-pack"
@@ -51,7 +51,7 @@
     }
   },
   "verification": {
-    "last_verified": "2026-10-11",
+    "last_verified": "2026-12-24",
     "receipt": "verification-receipt.json",
     "trigger_cases": "evals/trigger-cases.json",
     "report_cases": "evals/report-quality-cases.json",
@@ -60,6 +60,6 @@
   "usage": {
     "guide": "README.md",
     "personalization": "host-retention-policy-or-owned-fork",
-    "default_prompt": "Use audit-codex-storage to run a read-only strict audit, report disk and process-memory evidence separately, and stop before mutation unless exact action IDs are approved."
+    "default_prompt": "Use audit-codex-storage to run a read-only strict audit, report disk and process-memory evidence separately, and stop before mutation unless exact items are approved."
   }
 }

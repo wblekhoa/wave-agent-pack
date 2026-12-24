@@ -5,7 +5,7 @@ product: wave-agent-pack
 title: "WAVE agent pack — Product goal"
 status: active
 updated: 2026-12-24
-summary: "Public, MIT-licensed collection of thirteen verified AI-agent skills for screen design, working with AI, research and Mac storage: copy one folder into any of five runtimes and prove it with one node command; measures verifier passes, trigger balance and brand-free text."
+summary: "Public, MIT-licensed collection of thirteen verified AI-agent skills for screen design, working with AI, research and Mac storage: copy one folder into any of five runtimes and check its files with one node command; measures verifier passes, trigger balance and brand-free text."
 tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
 # WAVE agent pack — Product goal
@@ -25,7 +25,8 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 
 ## Promise
 - Copy one folder and you get a skill that declares its owner, provenance, licence and runtime adapters, and that
-  proves itself with one `node` command.
+  comes with one `node` command that checks its files, its rules' wording and its scripts' tests. It does not prove that an agent
+  follows the skill, or does better work with it.
 
 ## Success measures
 | Measure | Today (observed 2026-12-24) | Target | How it is measured (command, dashboard, store data) |
@@ -35,6 +36,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
 | Receipts match their files | 13 of 13 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
 | Packages | 13, all on `main` | not set | `ls skills/` |
+| Skills shown to improve an agent's work | 0 of 13 | every published skill | not built: same task with and without the skill, judged blind |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals

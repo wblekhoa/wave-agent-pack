@@ -20,6 +20,9 @@ for (const heading of ["Workflow", "Hard Gates", "Required Report", "Verificatio
 }
 for (const contract of [
   /Never infer that old or large data is disposable/,
+  /This package does not include one and does not need one/,
+  /The rest is unknown, not zero/,
+  /Do not print full command lines yourself/,
   /Read the generated JSON plan even when strict mode exits non-zero/,
   /Never treat `execute_pending` as trash/,
   /Never claim disk cleanup fixes RAM/,
@@ -43,7 +46,7 @@ for (const contract of [
 }
 
 assert.equal(manifest.name, "audit-codex-storage"); // WAP-VER-001
-assert.equal(manifest.version, "0.1.1");
+assert.equal(manifest.version, "0.2.0");
 assert.equal(manifest.publication.decision, "PUBLIC");
 assert.equal(manifest.compatibility.format, "agentskills.io");
 assert.deepEqual(Object.keys(manifest.compatibility.adapters).sort(), ["claude-code", "codex", "gemini-cli", "hermes", "openclaw"]); // WAP-INST-001
