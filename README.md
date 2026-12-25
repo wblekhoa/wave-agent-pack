@@ -8,6 +8,11 @@ Thirteen skills cover the work from start to finish: agree on what to build, pla
 what you learned, hand over to the next session, free up disk space. Each skill is one folder of plain text you
 can read first, copy into your project, and check with one command. It works without any account, service or private tool of ours.
 
+![Left, three lines of the design contract and one review finding. Right, the built screen with the same robot picture used twice.](docs/assets/real-result.webp)
+
+A real result from TakeGrain, one of our own apps. The design contract said no duplicated pictures. A fresh Design Edit review of the
+built screen found the same robot on two tiles, one of the seven fixes it listed.
+
 ## Start in a minute
 
 In your project folder:
