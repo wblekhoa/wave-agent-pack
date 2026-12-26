@@ -4,7 +4,7 @@
 
 **Skills that streamline the way you work on your computer with AI agents.**
 
-Thirteen skills cover the work from start to finish: agree on what to build, plan and review a screen, prove a release works, keep
+Ten skills cover the work from start to finish: agree on what to build, plan and review a screen, prove a release works, keep
 what you learned, hand over to the next session, free up disk space. Each skill is one folder of plain text you
 can read first, copy into your project, and check with one command. It works without any account, service or private tool of ours.
 
@@ -40,13 +40,10 @@ products. Each skill's page shows a longer one.
 
 | Skill | Use it | You say | You get |
 |---|---|---|---|
-| [UX Architecture](skills/ux-architecture/README.md) | before an app gains several screens | "We are adding invoices, clients and reports. Plan the screens and navigation first." | A screen map with one home per item, navigation, paths and build order. "Dashboard" is cut because it served no job. |
 | [UI Design Contract](skills/ui-design-contract/README.md) | before building one screen | "Write the contract for the unpaid invoices screen." | "First-read object: the oldest unpaid invoice. Primary action: send a reminder. Forbidden: four equal stat cards." |
 | [Design Edit](skills/design-edit/README.md) | after building a screen | "The screen is built. Review it before we call it done." | "Not done yet: 3 things. 1. The Remind button is disabled with no reason shown. Say why." One fix per problem, never a score. |
-| [Persona Walkthrough](skills/persona-walkthrough/README.md) | when a page must win one kind of visitor | "Walk our landing page as a freelancer on a phone, between two meetings." | "Almost left: fold 3, the price appears with no word on what is free." A simulation, not user data. |
 
-They work in this order: map the screens, write a contract for each, build, then review. The persona walkthrough is for landing pages
-and app homes.
+They work in this order: write a contract for the screen, build it, then review.
 
 ### Work with an AI agent
 
@@ -61,12 +58,6 @@ and app homes.
 
 In Your Own Words extends a skill by [Lauren Tan (poteto)](https://github.com/poteto). Reflect and Handoff differ in what they keep:
 lessons for every later session, or the state of unfinished work for the next one.
-
-### Research
-
-| Skill | Use it | You say | You get |
-|---|---|---|---|
-| [Deep Research](skills/deep-research/README.md) | when a decision needs several current sources | "Should we move our search to a hosted service? Compare the options for our project." | A recommendation to adopt, adapt, reject or defer, with sources, counter-evidence and what is still uncertain. |
 
 ### Look after your Mac
 

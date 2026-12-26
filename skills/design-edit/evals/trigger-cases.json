@@ -109,7 +109,7 @@
     "category": "marketing-page",
     "prompt": "Would a first-time parent stay on our new landing page long enough to sign up?",
     "expected": "DO_NOT_USE",
-    "rationale": "Winning a specific visitor on a landing page belongs to persona-walkthrough."
+    "rationale": "Whether a landing page wins one visitor is a different question from what a built screen breaks."
   },
   {
     "id": "skip-release-gate",
@@ -130,7 +130,7 @@
     "category": "information-architecture",
     "prompt": "Plan how the five new screens connect before we start.",
     "expected": "DO_NOT_USE",
-    "rationale": "Structure planning belongs to ux-architecture."
+    "rationale": "Nothing is built yet; this is structure planning."
   },
   {
     "id": "skip-unrelated-migration",

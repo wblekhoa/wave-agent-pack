@@ -5,12 +5,31 @@ product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
 updated: 2026-12-26
-summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, and five skills shortened after a blind comparison."
+summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, five skills shortened after a blind comparison, and three removed after a review."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-26 · Three skills removed: ux-architecture, deep-research, persona-walkthrough
+- **Context**: the owner asked for a deep review before deciding: is their content out of date, is this kind of skill still needed,
+  and is there a better way to do it. A skill stays only if it could close a gap a plain agent still has.
+- **Out of date**: the public sources the three drew on had nothing useful to add. The limit of 7 primary sections had no source and
+  does not match current platform guidance. deep-research shared its name with a command built into Claude Code and with a skill
+  published by Anthropic. The five-second test, when a model runs it, has no evidence behind it.
+- **Still needed?** The gap was measured before any rewrite, with the limit fixed first: rewrite if plain agents miss 20% or more, or
+  if one trusts a false source. Two hard tasks for each skill, two models, two graders for each answer:
+  - ux-architecture (over 50 requirements, 34 screens): plain agents missed 10 of 56 points, 18%.
+  - deep-research (widely read pages that are wrong or old): 4 of 4 decisions right, no false claim repeated, 4 of 40 points missed.
+  - persona-walkthrough: not measured again. Published studies show that models predict real visitors poorly, and its useful part, a
+    reviewer who did not build the screen, is already in design-edit. Its fresh visitor never ran in the last comparison, so that
+    result measured only the form of its answers.
+- **Decision**: remove the three; do not rewrite them. Trigger cases in four other skills no longer name them.
+- **Limits**: the 18% is close to the limit and comes from four runs. 7 of those 10 misses are one kind: a state with no way on, such as
+  an expired quote or a job called off halfway. That is where to start if structure planning comes back.
+- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`, `node --test scripts/receipt.test.mjs`.
+- **Reversal**: restore the three folders and their rows in the README and `THIRD_PARTY_NOTICES.md` from 5e996c5.
 
 ## 2026-12-26 · Result of the last blind comparison of four skills
 - **Context**: the four skills edited once more on 2026-12-25 got two more new tasks each, with 8 blind votes per skill against no

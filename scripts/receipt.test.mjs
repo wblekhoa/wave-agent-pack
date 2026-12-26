@@ -9,8 +9,8 @@ import {
   buildReceipt, checkReceipt, frontmatter, leftovers, listFiles, listProblems, packageNames, runChecks, sourceHash,
 } from "./receipt.mjs";
 
-const source = fileURLToPath(new URL("../skills/deep-research/", import.meta.url));
-const NAME = "deep-research";
+const source = fileURLToPath(new URL("../skills/design-edit/", import.meta.url));
+const NAME = "design-edit";
 
 function copyPackage(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "receipt-test-"));
@@ -73,6 +73,9 @@ test("tool leftovers do not change the file list", (t) => {
 
 test("a home path, a broken link and an unnamed source each fail their own check", (t) => {
   const root = copyPackage(t);
+  // The package's own verifier repeats some of these checks; emptied here so only the shared checks can fail.
+  fs.writeFileSync(path.join(root, "evals", "verify.mjs"), "");
+  assert.deepEqual(failing(root), []);
   fs.appendFileSync(path.join(root, "README.md"), `\n${["", "Users", "someone", "notes"].join("/")}\n`);
   assert.deepEqual(failing(root), ["public-safety"]);
   fs.writeFileSync(path.join(root, "README.md"), "[missing](nowhere.md) [outside](../../README.md)\n");

@@ -4,13 +4,13 @@ type: logic
 product: wave-agent-pack
 title: "WAVE agent pack — Install and verify (logic)"
 status: active
-updated: 2026-12-24
+updated: 2026-12-26
 summary: "Rules WAP-INST and WAP-VER for what a skill package must declare and prove (five adapters, balanced trigger cases, no private markers, CI runs every verifier, receipts match their files), with live versus not-built status and evidence."
 tags: [area/testing, area/ai, stack/node, stack/python, surface/cli]
 reqPrefix: [WAP-INST, WAP-VER]
 relations:
   specifiedBy: [wave-agent-pack-ux-install-verify]
-  implements: [skills/deep-research/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, skills/audit-mac-storage/evals/verify.mjs, scripts/receipt.mjs, .github/workflows/verify.yml]
+  implements: [skills/design-edit/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, skills/audit-mac-storage/evals/verify.mjs, scripts/receipt.mjs, .github/workflows/verify.yml]
 ---
 # WAVE agent pack — Install and verify (logic)
 
@@ -32,7 +32,7 @@ workflow.
 | WAP-VER-001 | `SKILL.md` frontmatter starts with `name: <package>`, and the manifest `name` equals the package name. | live | `skills/*/evals/verify.mjs` |
 | WAP-VER-002 | A package has exactly 20 trigger cases: 10 `USE`, 10 `DO_NOT_USE`, all ids unique. | live | `skills/*/evals/verify.mjs` |
 | WAP-VER-003 | Report-quality cases cover exactly the package's required categories (8 each), one case per category, unique ids, each with ≥2 evidence items, required and forbidden behaviours. | live | `skills/*/evals/verify.mjs` |
-| WAP-VER-004 | The portable text contains none of the package's configured private markers (`publication.private_markers`). | live | `skills/*/evals/verify.mjs` (deep-research checks `SKILL.md`; audit-codex-storage checks `SKILL.md`, README, helper and decision model; newer packages check `SKILL.md`, README, references and scripts) |
+| WAP-VER-004 | The portable text contains none of the package's configured private markers (`publication.private_markers`). | live | `skills/*/evals/verify.mjs` (audit-codex-storage checks `SKILL.md`, README, helper and decision model; newer packages check `SKILL.md`, README, references and scripts) |
 | WAP-VER-005 | CI runs every `skills/*/evals/verify.mjs` on pushes to `main`, pull requests and manual dispatch, and fails when no verifier exists. | live | `.github/workflows/verify.yml` |
 | WAP-VER-006 | A package's storage helper contains no file-removing or renaming call (`os.remove`, `unlink`, `shutil.rmtree`, `os.rename`). The `audit-mac-storage` scanner writes only the report named by `--out`. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` |
 | WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |

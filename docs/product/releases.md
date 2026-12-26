@@ -4,7 +4,7 @@ type: release
 product: wave-agent-pack
 title: "WAVE agent pack — Releases"
 status: active
-updated: 2026-12-25
+updated: 2026-12-26
 summary: "No GitHub releases or tags exist; packages are versioned in their own skill-package.json on main, with each package's version history listed."
 tags: [area/release]
 relations:
@@ -14,9 +14,10 @@ relations:
 
 ## Not on `main` yet
 
-- 2026-12-25: shorter design-edit 0.2.0, ux-architecture 0.2.0, persona-walkthrough 0.2.0, deep-research 0.3.0 and
-  audit-mac-storage 0.3.0. The safety rules of audit-mac-storage are unchanged. design-edit has no limit of 8 findings any more:
-  it gives one entry for each problem, the dangerous ones first. ux-architecture gives every requirement a place or a written reason.
+- 2026-12-26: ux-architecture, deep-research and persona-walkthrough removed (reasons in `decisions.md`). Copies already installed keep
+  working. owner-elicitation, reality-check and ui-design-contract 0.1.1: a trigger case no longer names a removed skill.
+- 2026-12-25: shorter design-edit 0.2.0 and audit-mac-storage 0.3.0. The safety rules of audit-mac-storage are unchanged.
+  design-edit has no limit of 8 findings any more: it gives one entry for each problem, the dangerous ones first.
 
 ## On `main` since 2026-12-25 (f7c337b)
 

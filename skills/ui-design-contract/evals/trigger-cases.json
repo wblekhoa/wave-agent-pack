@@ -123,7 +123,7 @@
     "category": "information-architecture",
     "prompt": "We're adding four new sections and reshuffling the navigation. Decide the structure.",
     "expected": "DO_NOT_USE",
-    "rationale": "Screen map and navigation come first; ux-architecture fits."
+    "rationale": "The screen map and navigation come first; a contract covers one screen."
   },
   {
     "id": "skip-portfolio",

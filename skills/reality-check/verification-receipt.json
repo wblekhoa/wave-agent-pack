@@ -1,10 +1,10 @@
 {
   "schema_version": 4,
   "name": "reality-check",
-  "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:48:13.150Z",
+  "version": "0.1.1",
+  "evaluated_at": "2026-12-26T11:48:57.646Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "844fda60faa120b62e57cf83b69f0f8c032d9ec060b77cd4bb266715634a99ec",
+  "source_hash": "928c0615df0828c574416571c94f48ff482f2a9e003d9b39201bbfdd286dab13",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
@@ -29,7 +29,7 @@
     {
       "id": "version",
       "status": "PASS",
-      "message": "version=0.1.0"
+      "message": "version=0.1.1"
     },
     {
       "id": "license-file",

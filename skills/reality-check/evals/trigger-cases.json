@@ -123,7 +123,7 @@
     "category": "visitor-walk",
     "prompt": "Would a first-time gardener understand our landing page?",
     "expected": "DO_NOT_USE",
-    "rationale": "Winning a visitor belongs to persona-walkthrough."
+    "rationale": "Judging one page for one visitor is not a release verdict."
   },
   {
     "id": "skip-plan-screen",

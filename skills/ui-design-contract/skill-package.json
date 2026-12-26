@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "ui-design-contract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "owner": {
     "kind": "public-repository",
     "id": "wblekhoa/wave-agent-pack"

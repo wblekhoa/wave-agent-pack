@@ -1,10 +1,10 @@
 {
   "schema_version": 4,
   "name": "owner-elicitation",
-  "version": "0.1.0",
-  "evaluated_at": "2026-12-24T11:48:13.117Z",
+  "version": "0.1.1",
+  "evaluated_at": "2026-12-26T11:48:57.565Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "3cb96897182f9dd81802c5c91a7e5b892a1d96d2688cd5cea0fe308ca655ebbf",
+  "source_hash": "5db1589bf1aa8633435a96731972368370f4d59404199bad650dec24877aa559",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
@@ -29,7 +29,7 @@
     {
       "id": "version",
       "status": "PASS",
-      "message": "version=0.1.0"
+      "message": "version=0.1.1"
     },
     {
       "id": "license-file",
