@@ -21,7 +21,7 @@ function copyPackage(t) {
 }
 const failing = (root) => runChecks(root, NAME).checks.filter((check) => check.status === "FAIL").map((check) => check.id);
 
-test("the hash matches a receipt written by the earlier tool", () => {
+test("the hash matches the committed receipt", () => {
   const receipt = JSON.parse(fs.readFileSync(path.join(source, "verification-receipt.json"), "utf8"));
   assert.equal(sourceHash(source), receipt.source_hash);
 });

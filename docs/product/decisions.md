@@ -15,20 +15,23 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
 ## 2026-12-26 · Three skills removed: ux-architecture, deep-research, persona-walkthrough
 - **Context**: the owner asked for a deep review before deciding: is their content out of date, is this kind of skill still needed,
   and is there a better way to do it. A skill stays only if it could close a gap a plain agent still has.
-- **Out of date**: the public sources the three drew on had nothing useful to add. The limit of 7 primary sections had no source and
-  does not match current platform guidance. deep-research shared its name with a command built into Claude Code and with a skill
+- **Out of date**: the public sources the three drew on had nothing we would add now. The default limit of 7 primary sections had no
+  source, and guidance depends on the kind of navigation: Android asks for three to five destinations in a
+  [navigation bar](https://developer.android.com/develop/ui/compose/components/navigation-bar). deep-research shared its name with a command built into Claude Code and with a skill
   published by Anthropic. The five-second test, when a model runs it, has no evidence behind it.
 - **Still needed?** The gap was measured before any rewrite, with the limit fixed first: rewrite if plain agents miss 20% or more, or
-  if one trusts a false source. Two hard tasks for each skill, two models, two graders for each answer:
+  if one trusts a false source. ux-architecture and deep-research each got two hard tasks, two models and two graders for each answer:
   - ux-architecture (over 50 requirements, 34 screens): plain agents missed 10 of 56 points, 18%.
   - deep-research (widely read pages that are wrong or old): 4 of 4 decisions right, no false claim repeated, 4 of 40 points missed.
-  - persona-walkthrough: not measured again. Published studies show that models predict real visitors poorly, and its useful part, a
-    reviewer who did not build the screen, is already in design-edit. Its fresh visitor never ran in the last comparison, so that
+  - persona-walkthrough: not measured, so its removal rests on published evidence and overlap. In
+    [one study](https://arxiv.org/abs/2503.20749) of 31,865 real shopping sessions, prompted models matched the shopper's next action
+    11.86% of the time. Its useful part, a reviewer who did not build the screen, is already in design-edit. Its fresh visitor never ran in the last comparison, so that
     result measured only the form of its answers.
 - **Decision**: remove the three; do not rewrite them. Trigger cases in four other skills no longer name them.
 - **Limits**: the 18% is close to the limit and comes from four runs. 7 of those 10 misses are one kind: a state with no way on, such as
   an expired quote or a job called off halfway. That is where to start if structure planning comes back.
-- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`, `node --test scripts/receipt.test.mjs`.
+- **Evidence**: the package state is checked by `scripts/gate.sh`, `node scripts/receipt.mjs check` and
+  `node --test scripts/receipt.test.mjs`. The tasks, answers and grades behind the numbers are not in this repository.
 - **Reversal**: restore the three folders and their rows in the README and `THIRD_PARTY_NOTICES.md` from 5e996c5.
 
 ## 2026-12-26 · Result of the last blind comparison of four skills
