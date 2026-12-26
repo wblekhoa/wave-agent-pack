@@ -4,13 +4,24 @@ type: decision
 product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
-updated: 2026-12-25
+updated: 2026-12-26
 summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, and five skills shortened after a blind comparison."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-26 · Result of the last blind comparison of four skills
+- **Context**: the four skills edited once more on 2026-12-25 got two more new tasks each, with 8 blind votes per skill against no
+  skill. The rule was fixed before the runs: 5 or more votes keep the skill, 3 or fewer mean a recommendation to drop it.
+- **Result**: design-edit 6 of 8, ux-architecture 3, deep-research 3, persona-walkthrough 0. ux-architecture also won 8 of 8
+  against its longer version. Answers with and without a skill found nearly the same problems; the ones with a skill were often
+  longer and slower to act on.
+- **Decision**: keep design-edit. The other three stay in the pack until the owner decides whether to remove them; until then their
+  shorter versions stay.
+- **Limits**: as in the entry below. Two rounds of edits followed the earlier results, so only this round counts for these texts.
+- **Evidence**: `scripts/gate.sh`, `node scripts/receipt.mjs check`.
 
 ## 2026-12-25 · Five skills shortened after a blind comparison
 - **Context**: nine skills were compared with no skill at all: same task, two models, two blind judges per pair. Four won every

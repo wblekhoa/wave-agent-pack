@@ -4,7 +4,7 @@ type: goal
 product: wave-agent-pack
 title: "WAVE agent pack — Product goal"
 status: active
-updated: 2026-12-25
+updated: 2026-12-26
 summary: "Public, MIT-licensed collection of thirteen verified AI-agent skills for screen design, working with AI, research and Mac storage: copy one folder into any of five runtimes and check its files with one node command; measures verifier passes, trigger balance and brand-free text."
 tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
@@ -36,7 +36,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
 | Receipts match their files | 13 of 13 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
 | Packages | 13, all on `main` | not set | `ls skills/` |
-| Skills shown to improve an agent's work | 5 of 13 (2026-12-25): audit-codex-storage, audit-mac-storage, in-your-own-words, learn, reflect. Small sample: one or two tasks each | every published skill | same task with and without the skill, on two models, judged blind by two judges per pair; the scripts are not in this repository |
+| Skills shown to improve an agent's work | 6 of 13 (2026-12-26): audit-codex-storage, audit-mac-storage, design-edit, in-your-own-words, learn, reflect. Small sample: a few tasks each | every published skill | same task with and without the skill, on two models, judged blind by two judges per pair; the scripts are not in this repository |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals
@@ -51,6 +51,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
   Releases: `releases.md`
 
 ## Change log
+- 2026-12-26: design-edit joins the skills shown to help.
 - 2026-12-25: first results of the blind comparison.
 - 2026-12-24: measures updated for ten packages, then for thirteen.
 - 2026-10-11: created.
