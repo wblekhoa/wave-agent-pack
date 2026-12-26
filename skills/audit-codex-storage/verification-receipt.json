@@ -2,9 +2,9 @@
   "schema_version": 4,
   "name": "audit-codex-storage",
   "version": "0.2.0",
-  "evaluated_at": "2026-12-24T16:43:42.451Z",
+  "evaluated_at": "2026-12-26T11:13:07.359Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "1d38d5ea93d880cffa37fc1093a8f9e4a06a3c4630b0abe971eff9a7a9de4c53",
+  "source_hash": "5b4f6f0d208b921675f23d2546d4c766ba19a238c7a22203475087ac78e422f8",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
