@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "sync-account-sessions",
+  "version": "0.1.0",
+  "owner": {
+    "kind": "public-repository",
+    "id": "wblekhoa/wave-agent-pack"
+  },
+  "provenance": {
+    "kind": "original",
+    "statement": "Original workflow and script, written from daily use and generalized for this repository. No account ids, session data or private paths are included. Similar independent tools exist; no code or text of theirs is used."
+  },
+  "publication": {
+    "intent": "PUBLIC",
+    "decision": "PUBLIC",
+    "canonical_repository": "https://github.com/wblekhoa/wave-agent-pack",
+    "canonical_path": "skills/sync-account-sessions",
+    "holds": [],
+    "private_markers": [
+      "/Users/",
+      "@gmail.com",
+      "company-internal",
+      "internal-only",
+      "private-adapter"
+    ]
+  },
+  "license": "MIT",
+  "compatibility": {
+    "format": "agentskills.io",
+    "adapters": {
+      "claude-code": {
+        "projection": ".claude/skills/sync-account-sessions",
+        "discovery": "native-project"
+      },
+      "codex": {
+        "projection": ".agents/skills/sync-account-sessions",
+        "discovery": "native-project"
+      },
+      "gemini-cli": {
+        "projection": ".agents/skills/sync-account-sessions",
+        "discovery": "native-project"
+      },
+      "openclaw": {
+        "projection": ".agents/skills/sync-account-sessions",
+        "discovery": "configured-agent-workspace"
+      },
+      "hermes": {
+        "projection": ".agents/skills/sync-account-sessions",
+        "discovery": "external-dir-or-bridge"
+      }
+    }
+  },
+  "verification": {
+    "last_verified": "2026-12-27",
+    "receipt": "verification-receipt.json",
+    "trigger_cases": "evals/trigger-cases.json",
+    "report_cases": "evals/report-quality-cases.json",
+    "test": "evals/verify.mjs"
+  },
+  "usage": {
+    "guide": "README.md",
+    "personalization": "own-command-on-top-of-the-core",
+    "default_prompt": "Use sync-account-sessions to bring the Code sessions of my other Claude account back into the sidebar on this Mac. Show me the preview and ask before copying anything."
+  }
+}

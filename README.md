@@ -4,8 +4,8 @@
 
 **Skills that streamline the way you work on your computer with AI agents.**
 
-Ten skills cover the work from start to finish: agree on what to build, plan and review a screen, prove a release works, keep
-what you learned, hand over to the next session, free up disk space. Each skill is one folder of plain text you
+Eleven skills cover the work from start to finish: agree on what to build, plan and review a screen, prove a release works, keep
+what you learned, hand over to the next session, free up disk space, keep your sessions when you switch accounts. Each skill is one folder of plain text you
 can read first, copy into your project, and check with one command. It works without any account, service or private tool of ours.
 
 ![Left, three lines of the design contract and one review finding. Right, the built screen with the same robot picture used twice.](docs/assets/real-result.webp)
@@ -65,11 +65,12 @@ lessons for every later session, or the state of unfinished work for the next on
 |---|---|---|---|
 | [Audit Mac Storage](skills/audit-mac-storage/README.md) | when the disk is almost full | "What is safe to clean on this Mac?" | "[cache] 353.0 MiB npm cache. [state] 494.0 MiB Codex home, never delete on age or size alone." Then it asks. |
 | [Audit Codex Storage](skills/audit-codex-storage/README.md) | when Codex itself takes too much | "My Codex folder is huge. What is using it?" | Size by category, the largest files, what could not be read and the memory Codex uses. Nothing changes until you pick an item. |
+| [Sync Account Sessions](skills/sync-account-sessions/README.md) | when you switched to your other Claude account | "My Code sessions are gone, bring them back." | "2 to add, 1 skipped: its transcript is gone, so it could not open." Copied only on your yes, with a backup and an undo. Not made by Anthropic. |
 
 ## Verify
 
 Every skill ships its own checks: 20 requests that should or should not trigger it, 8 situations that define a good answer, and tests
-for any script. From the clone, with Node.js (tested with 22) and, for the two storage skills, Python 3:
+for any script. From the clone, with Node.js (tested with 22) and, for the three Mac skills, Python 3:
 
 ```sh
 cd wave-agent-pack

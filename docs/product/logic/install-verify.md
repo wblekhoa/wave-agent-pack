@@ -4,13 +4,13 @@ type: logic
 product: wave-agent-pack
 title: "WAVE agent pack — Install and verify (logic)"
 status: active
-updated: 2026-12-26
+updated: 2026-12-27
 summary: "Rules WAP-INST and WAP-VER for what a skill package must declare and prove (five adapters, balanced trigger cases, no private markers, CI runs every verifier, receipts match their files), with live versus not-built status and evidence."
 tags: [area/testing, area/ai, stack/node, stack/python, surface/cli]
 reqPrefix: [WAP-INST, WAP-VER]
 relations:
   specifiedBy: [wave-agent-pack-ux-install-verify]
-  implements: [skills/design-edit/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, skills/audit-mac-storage/evals/verify.mjs, scripts/receipt.mjs, .github/workflows/verify.yml]
+  implements: [skills/design-edit/evals/verify.mjs, skills/audit-codex-storage/evals/verify.mjs, skills/audit-mac-storage/evals/verify.mjs, skills/sync-account-sessions/evals/verify.mjs, scripts/receipt.mjs, .github/workflows/verify.yml]
 ---
 # WAVE agent pack — Install and verify (logic)
 
@@ -38,6 +38,7 @@ workflow.
 | WAP-VER-007 | The storage helpers' Python unit tests pass. | live | `skills/audit-codex-storage/evals/verify.mjs`, `skills/audit-mac-storage/evals/verify.mjs` (run `python3 -m unittest` on `tests/`) |
 | WAP-VER-008 | Anyone with this repository alone can regenerate and check `verification-receipt.json`. `check` fails a package whose files changed without running its code, runs every check again on the others, fails a folder without a manifest or receipt, and fails when the folders and the README list differ. | live | `scripts/receipt.mjs` (`write <name>`, `check [name]`), tests in `scripts/receipt.test.mjs` |
 | WAP-VER-009 | A storage helper never shows unknown as empty: a folder it cannot read is named and its size reads `at least`, and the Mac scan says how much used space it did not measure. The Codex helper lists processes by program name, plus the script file name for an interpreter, and never copies the command line. | live | `skills/audit-codex-storage/tests/`, `skills/audit-mac-storage/tests/` |
+| WAP-VER-010 | `sync-account-sessions` copies nothing without `--apply`, backs up every record it replaces, and never replaces a record of the signed-in account. It stops on a record format it does not know, deletes nothing (undo and backup clean-up move to the Trash), uses no network, and never writes to a transcript. `session_core.py` prints nothing, so more than one command can share it. | live | `skills/sync-account-sessions/tests/`, `skills/sync-account-sessions/evals/verify.mjs` |
 
 ## States and transitions
 | State | Trigger | Next state | Edge case |
@@ -56,6 +57,7 @@ workflow.
   workflow is the owner's to change.
 
 ## Change log
+- 2026-12-27: WAP-VER-010 live.
 - 2026-12-24: WAP-VER-009 live.
 - 2026-12-24: WAP-VER-008 live; WAP-VER-006 and WAP-VER-007 cover the second storage helper.
 - 2026-10-11: created; REQ-IDs added as trailing comments in both verifiers and the workflow in the same commit.

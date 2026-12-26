@@ -4,7 +4,7 @@ type: release
 product: wave-agent-pack
 title: "WAVE agent pack — Releases"
 status: active
-updated: 2026-12-26
+updated: 2026-12-27
 summary: "No GitHub releases or tags exist; packages are versioned in their own skill-package.json on main, with each package's version history listed."
 tags: [area/release]
 relations:
@@ -13,6 +13,10 @@ relations:
 # WAVE agent pack — Releases (newest first)
 
 ## Not on `main` yet
+
+- 2026-12-27: new package sync-account-sessions 0.1.0: shows one Claude account's Code sessions in another account on the same Mac.
+
+## On `main` since 2026-12-26 (c018cdf)
 
 - 2026-12-26: ux-architecture, deep-research and persona-walkthrough removed (reasons in `decisions.md`). Copies already installed keep
   working. owner-elicitation, reality-check and ui-design-contract 0.1.1: a trigger case no longer names a removed skill.

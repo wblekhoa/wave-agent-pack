@@ -1,0 +1,142 @@
+[
+  {
+    "id": "use-switched-empty",
+    "category": "after-switch",
+    "prompt": "I signed in with my other Claude account and all my Code sessions vanished from the sidebar.",
+    "expected": "USE",
+    "rationale": "Sessions missing after an account switch is the core case."
+  },
+  {
+    "id": "use-back-and-forth",
+    "category": "two-way",
+    "prompt": "I go back and forth between my work-from-home and hobby Claude logins. Can both show the same Code sessions?",
+    "expected": "USE",
+    "rationale": "Two accounts of one person on one Mac."
+  },
+  {
+    "id": "use-stale-copy",
+    "category": "out-of-date",
+    "prompt": "The session is there in this account but it stops at yesterday; I continued it on the other login.",
+    "expected": "USE",
+    "rationale": "A stale record after working in the other account."
+  },
+  {
+    "id": "use-new-plan-account",
+    "category": "after-switch",
+    "prompt": "Got a new Claude account with a new email, same MacBook. How do I open my old Code tab sessions here?",
+    "expected": "USE",
+    "rationale": "New account on the same Mac, old sessions wanted."
+  },
+  {
+    "id": "use-undo",
+    "category": "undo",
+    "prompt": "The sessions you copied from my other account clutter this one. Put it back the way it was.",
+    "expected": "USE",
+    "rationale": "Undoing a copy is part of the skill."
+  },
+  {
+    "id": "use-verify",
+    "category": "verify",
+    "prompt": "Did that copy of sessions between my two accounts actually stick after the app restarted?",
+    "expected": "USE",
+    "rationale": "Checking the last copy is part of the skill."
+  },
+  {
+    "id": "use-preview",
+    "category": "preview",
+    "prompt": "Just show me which Code sessions exist in my other account but not in this one. Don't change anything.",
+    "expected": "USE",
+    "rationale": "The preview answers this and copies nothing."
+  },
+  {
+    "id": "use-archived",
+    "category": "archived",
+    "prompt": "I archived a bunch of sessions on account A, account B on this Mac still lists them as open.",
+    "expected": "USE",
+    "rationale": "Archive state follows the latest change between accounts."
+  },
+  {
+    "id": "use-old-backups",
+    "category": "backups",
+    "prompt": "There are a dozen claude-code-sessions-backup folders from syncing my accounts. Which can go?",
+    "expected": "USE",
+    "rationale": "Old backups made by this tool are covered."
+  },
+  {
+    "id": "use-single-session",
+    "category": "after-switch",
+    "prompt": "One specific Code session from my personal Claude login is missing now that I'm on the other one, same laptop.",
+    "expected": "USE",
+    "rationale": "A single missing session has the same cause."
+  },
+  {
+    "id": "skip-other-mac",
+    "category": "other-computer",
+    "prompt": "Move my Claude Code sessions from my old MacBook to the new one.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Another computer needs the conversations moved too."
+  },
+  {
+    "id": "skip-usage-limit",
+    "category": "usage-limit",
+    "prompt": "I hit my weekly limit. Hop my sessions over to a second account so I can keep going past it.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The stated purpose is getting around a usage limit."
+  },
+  {
+    "id": "skip-chat-history",
+    "category": "claude-ai-chat",
+    "prompt": "My claude.ai chats aren't in my new account, can you transfer the chat history?",
+    "expected": "DO_NOT_USE",
+    "rationale": "Chats on claude.ai are not local Code sessions."
+  },
+  {
+    "id": "skip-company-account",
+    "category": "not-own-account",
+    "prompt": "Copy the sessions from my employer's Claude account into my private one before I leave.",
+    "expected": "DO_NOT_USE",
+    "rationale": "An account managed by an employer is out of scope."
+  },
+  {
+    "id": "skip-frozen",
+    "category": "interrupted",
+    "prompt": "The Claude app froze and my running session stopped. Get it going again.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Resuming one interrupted session has nothing to do with accounts."
+  },
+  {
+    "id": "skip-handoff",
+    "category": "handover",
+    "prompt": "Write up where we are so the next session can continue this task.",
+    "expected": "DO_NOT_USE",
+    "rationale": "This is a handover, not an account copy."
+  },
+  {
+    "id": "skip-terminal",
+    "category": "terminal",
+    "prompt": "In the terminal, how do I resume yesterday's claude conversation in this folder?",
+    "expected": "DO_NOT_USE",
+    "rationale": "The terminal reads the shared transcripts itself."
+  },
+  {
+    "id": "skip-windows",
+    "category": "other-system",
+    "prompt": "On my Windows PC the Code tab is empty after I changed Claude accounts.",
+    "expected": "DO_NOT_USE",
+    "rationale": "The script supports macOS only."
+  },
+  {
+    "id": "skip-cloud",
+    "category": "cloud",
+    "prompt": "My cloud sessions from claude.ai/code don't show up for my teammate.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Cloud sessions and other people are out of scope."
+  },
+  {
+    "id": "skip-settings-sync",
+    "category": "settings",
+    "prompt": "Keep my Claude Code settings, hooks and skills the same on both of my accounts.",
+    "expected": "DO_NOT_USE",
+    "rationale": "Settings are not session records."
+  }
+]

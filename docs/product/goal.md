@@ -4,8 +4,8 @@ type: goal
 product: wave-agent-pack
 title: "WAVE agent pack — Product goal"
 status: active
-updated: 2026-12-26
-summary: "Public, MIT-licensed collection of ten verified AI-agent skills for screen design, working with AI and Mac storage: copy one folder into any of five runtimes and check its files with one node command; measures verifier passes, trigger balance and brand-free text."
+updated: 2026-12-27
+summary: "Public, MIT-licensed collection of eleven verified AI-agent skills for screen design, working with AI and the Mac itself: copy one folder into any of five runtimes and check its files with one node command; measures verifier passes, trigger balance and brand-free text."
 tags: [area/ai, area/testing, stack/node, surface/cli]
 ---
 # WAVE agent pack — Product goal
@@ -32,11 +32,11 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
 | Measure | Today (observed 2026-12-26) | Target | How it is measured (command, dashboard, store data) |
 |---|---|---|---|
 | Package verifiers pass | 10 of 10 | every package, every push to `main` | `for v in skills/*/evals/verify.mjs; do node "$v"; done` (also the `Verify skills` workflow) |
-| Trigger balance per package | 20 cases, 10 USE / 10 DO_NOT_USE, all ten packages | unchanged for every new package | `evals/verify.mjs` (WAP-VER-002) |
+| Trigger balance per package | 20 cases, 10 USE / 10 DO_NOT_USE, all eleven packages | unchanged for every new package | `evals/verify.mjs` (WAP-VER-002) |
 | Former-employer references in the working tree | 0 | 0 | the word-match grep recorded in `decisions.md` (2026-10-11 entry) |
 | Receipts match their files | 10 of 10 | every package | `node scripts/receipt.mjs check` (WAP-VER-008) |
 | Packages | 10 (three removed 2026-12-26, not on `main` yet) | not set | `ls skills/` |
-| Skills shown to improve an agent's work | 6 of 10 (2026-12-26): audit-codex-storage, audit-mac-storage, design-edit, in-your-own-words, learn, reflect. Small sample: a few tasks each | every published skill | same task with and without the skill, on two models, judged blind by two judges per pair; the scripts are not in this repository |
+| Skills shown to improve an agent's work | 6 of 11 (2026-12-27; sync-account-sessions not measured): audit-codex-storage, audit-mac-storage, design-edit, in-your-own-words, learn, reflect. Small sample: a few tasks each | every published skill | same task with and without the skill, on two models, judged blind by two judges per pair; the scripts are not in this repository |
 | Installs / users | not measured | a number | to add: GitHub traffic (`gh api repos/wblekhoa/wave-agent-pack/traffic/clones`) |
 
 ## Non-goals
@@ -51,6 +51,7 @@ tags: [area/ai, area/testing, stack/node, surface/cli]
   Releases: `releases.md`
 
 ## Change log
+- 2026-12-27: eleven packages with sync-account-sessions.
 - 2026-12-26: ten packages after three were removed.
 - 2026-12-26: design-edit joins the skills shown to help.
 - 2026-12-25: first results of the blind comparison.

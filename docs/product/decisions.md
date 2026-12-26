@@ -4,13 +4,27 @@ type: decision
 product: wave-agent-pack
 title: "WAVE agent pack — Decisions"
 status: active
-updated: 2026-12-26
-summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, five skills shortened after a blind comparison, and three removed after a review."
+updated: 2026-12-27
+summary: "Append-only decisions: one public skill collection with split-out rules, CI verification of every package, the read-only Codex storage audit, the rename and debrand to WAVE agent pack, the product-docs layout, the growth to thirteen packages with a public receipt tool, five skills shortened after a blind comparison, three removed after a review, and a session copy tool whose core other commands share."
 tags: [area/ai, area/release, area/docs]
 ---
 # WAVE agent pack — Decisions (append-only, newest first)
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
+
+## 2026-12-27 · New package sync-account-sessions, with a core other commands can share
+- **Context**: people with two Claude accounts on one Mac do not see the Code sessions of the other account in the desktop app. Anthropic
+  documents no way to move them, and the [request for one](https://github.com/anthropics/claude-code/issues/74662) was still open on
+  2026-12-26. The app gained "Find missing sessions" in desktop version 19.39161.1; whether it finds sessions of another account is
+  not confirmed, so the skill sends people there first.
+- **Decision**: publish a tool that previews, backs up, copies and undoes. The rules live in `scripts/session_core.py`, which returns data
+  and prints nothing. This repository is the only place where they are edited; other commands take an exact copy and check its hash.
+- **Decision**: both accounts are named by the user, and records of the signed-in account are never replaced, because the app holds
+  them in memory.
+- **Rejected**: new ids for copied sessions, which would turn one session into two; writing to transcripts; a scheduled job in the public package.
+- **Limits**: the format is not documented and can change with any update. The format check looks only at the fields the rules use. Tested on
+  macOS with Python 3.9 and 3.14 on made-up data; whether an agent with this skill does better than one without it was not measured.
+- **Reversal**: remove the folder and its rows; nothing else depends on it here.
 
 ## 2026-12-26 · Three skills removed: ux-architecture, deep-research, persona-walkthrough
 - **Context**: the owner asked for a deep review before deciding: is their content out of date, is this kind of skill still needed,

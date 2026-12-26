@@ -1,0 +1,85 @@
+# Sync Account Sessions
+
+You use two Claude accounts of your own on one Mac. After switching, the Code sessions of the other account are gone from the sidebar.
+This skill copies their records across, so you can open them again.
+
+**Read this first**
+
+- It is not made or supported by Anthropic. It works on files whose format is not documented and can change with any app update. The
+  script checks the format and stops when it does not recognize it.
+- Desktop version 19.39161.1 added **Find missing sessions** to the Code session list. Try that first. We have not confirmed whether it finds
+  sessions of another account.
+- Use it only between accounts that are yours. The records hold session titles, folder paths, permission settings and connector
+  settings. Do not copy them into or out of an account that an employer manages.
+- It is not a way around usage limits. Your agreement with Anthropic applies to each account.
+
+It does not cover other computers, cloud sessions, claude.ai chats, Claude Code in the terminal, Windows or Linux.
+
+## Example
+
+```text
+I switched to my other Claude account and my Code sessions are gone. Use sync-account-sessions to bring them back.
+```
+
+Real output of the preview on made-up demo data:
+
+```text
+From 1a2b3c4d-demo/personal
+To   9f8e7d6c-demo/studio  (signed in)
+
+  + 2026-12-20 16:40  Fix the checkout form
+  + 2026-12-19 09:05  Plan the spring release
+  skipped  Old import script: its transcript is gone, so it could not open
+
+2 to add, 0 to update, 0 to archive or reopen, 1 skipped, 1 scheduled runs left out (--include-scheduled)
+Preview only. Add --apply to copy.
+```
+
+## What it does to your files
+
+- Writes only in `~/Library/Application Support/Claude`: session records, the app's list of archived sessions
+  (`archived-sessions.idx`, kept in step with them) and the backups. It also keeps a cache and a lock file in `~/Library/Caches`.
+  Nothing leaves your Mac.
+- Never writes to your conversations in `~/.claude/projects`.
+- Copies nothing without `--apply`. Before it replaces a record it saves the old one in a backup folder next to the originals, readable
+  only by you.
+- Never replaces a record of the signed-in account. The app holds those in memory. It checks again right before each write, and a
+  record that changed since the preview was made stays as it is.
+- Never brings back a session you deleted in the target account.
+- Moves things to the Trash instead of deleting them, and only for `--undo` and `--old-backups`.
+
+## Install
+
+From the folder that holds your clone of this collection, copy the package into your project:
+
+```sh
+mkdir -p .claude/skills
+cp -R wave-agent-pack/skills/sync-account-sessions .claude/skills/
+```
+
+Codex and Gemini CLI read `.agents/skills/` instead of `.claude/skills/`. Do not copy over an existing skill with the same
+name unless you know who owns it and how to restore it.
+
+It needs Python 3.9 or newer and nothing else. You can also use the script without an AI:
+
+```sh
+python3 scripts/sync_sessions.py --help
+```
+
+## Personalize
+
+Keep `scripts/session_core.py` as it is and write your own command on top of it, the way `sync_sessions.py` does. The core holds the
+rules and prints nothing, so updating it stays one file to replace.
+
+## Verify
+
+```sh
+node evals/verify.mjs
+```
+
+It checks that the skill still contains its rules, that its 20 trigger cases and 8 report cases are well formed, and runs the unit tests
+on a throwaway home folder. It does not prove that your app version shows the copied sessions: open one to see.
+
+## License
+
+[MIT](LICENSE).
