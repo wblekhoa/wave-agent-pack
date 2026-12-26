@@ -1,7 +1,8 @@
 # Sync Account Sessions
 
 You use two Claude accounts of your own on one Mac. After switching, the Code sessions of the other account are gone from the sidebar.
-This skill copies their records across, so you can open them again.
+This skill copies their records across, so you can open them again. If the other account has used the Code tab on this
+Mac before, run it before you switch: the sessions are there when you sign in, without restarting the app.
 
 **Read this first**
 
@@ -19,6 +20,12 @@ It does not cover other computers, cloud sessions, claude.ai chats, Claude Code 
 
 ```text
 I switched to my other Claude account and my Code sessions are gone. Use sync-account-sessions to bring them back.
+```
+
+Or before you switch:
+
+```text
+I am about to switch to my other Claude account. Use sync-account-sessions to get my running sessions ready.
 ```
 
 Real output of the preview on made-up demo data:
@@ -77,7 +84,7 @@ rules and prints nothing, so updating it stays one file to replace.
 node evals/verify.mjs
 ```
 
-It checks that the skill still contains its rules, that its 20 trigger cases and 8 report cases are well formed, and runs the unit tests
+It checks that the skill still contains its rules, that its 20 trigger cases and 9 report cases are well formed, and runs the unit tests
 on a throwaway home folder. It does not prove that your app version shows the copied sessions: open one to see.
 
 ## License

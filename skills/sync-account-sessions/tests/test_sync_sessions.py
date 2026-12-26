@@ -67,6 +67,22 @@ class Machine(unittest.TestCase):
         return {str(p.relative_to(self.app)): p.read_bytes() for p in self.app.rglob("*") if p.is_file()}
 
 
+class BeforeASwitch(Machine):
+    def test_the_second_preview_lists_only_what_still_runs(self):
+        self.sign_in("aaaaaaaa-0000")
+        self.add(A, "stopped", at=1)
+        self.add(A, "running", at=1)
+        self.add(A, "gone", at=1, talk=False)
+        self.assertIn("the next time you sign in", self.copy("--apply"))
+        self.assertIn("Nothing to copy", self.copy())
+        self.add(A, "running", at=9)
+        out = self.copy()
+        self.assertIn("0 to add, 1 to update", out)
+        self.assertIn("Session running", out)
+        self.assertNotIn("Session stopped", out)
+        self.assertIn("skipped  Session gone", out)
+
+
 class Preview(Machine):
     def test_writes_nothing_without_apply(self):
         self.add(A, "one")

@@ -14,6 +14,10 @@ relations:
 
 ## Not on `main` yet
 
+- 2026-12-27: sync-account-sessions 0.2.0: also covers the steps before a switch.
+
+## On `main` since 2026-12-27 (95fca62)
+
 - 2026-12-27: new package sync-account-sessions 0.1.0: shows one Claude account's Code sessions in another account on the same Mac.
 
 ## On `main` since 2026-12-26 (c018cdf)

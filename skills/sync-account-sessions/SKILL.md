@@ -1,6 +1,6 @@
 ---
 name: sync-account-sessions
-description: Use when someone switched between two of their own Claude accounts in the Claude desktop app on one Mac and the Code sessions of the other account are missing or out of date in the sidebar. Previews, backs up, copies the session records, checks them and can undo. macOS only, local only, not an Anthropic tool. Not for moving sessions to another computer, for cloud or claude.ai chat history, for terminal-only Claude Code, or for getting around usage limits.
+description: Use when someone switched between two of their own Claude accounts in the Claude desktop app on one Mac and the Code sessions of the other account are missing or out of date in the sidebar, or when they are about to switch and want to keep their work. Previews, backs up, copies the session records, checks them and can undo. macOS only, local only, not an Anthropic tool. Not for moving sessions to another computer, for cloud or claude.ai chat history, for terminal-only Claude Code, or for getting around usage limits.
 ---
 
 # Sync account sessions
@@ -9,6 +9,9 @@ The desktop app shows only the Code sessions recorded for the signed-in account.
 and shared. This skill copies the small records, never the conversations, so the other account's sessions show up again.
 
 Anthropic does not document this storage. Treat every step as reversible work on a private format: preview, back up, verify.
+
+Already switched: start at step 1. About to switch: go to step 6. Copying before the switch is better, because the app reads the
+records at sign-in and nothing has to be restarted.
 
 ## 1. Try the app first
 
@@ -79,6 +82,25 @@ replaced records can only be undone while that account is signed out.
 Backups are as private as the records. `--old-backups` lists the ones older than the given days and always keeps the latest three.
 Add `--apply` only after the user agrees to the list. It moves them to the Trash.
 
+## 6. Before a switch
+
+1. Settle that both accounts belong to the user, as in step 1, and which account comes next.
+2. List the sessions that are still running, with the app's session tools if you have them; otherwise ask the user to look. Show the list
+   and ask once whether to message them.
+3. On a yes, send each one: "Finish the step you are on and start nothing new. End with: what you are doing, what is done, what
+   failed and why, the next step, what waits for the user." Wait about five minutes. Do not stop a session or change its permissions.
+4. Put the answers in one file at a place the user agrees to, with each session's title and id. Mark the ones that did not
+   answer. No passwords, keys or tokens.
+5. Preview and copy as in steps 2 and 3, from the signed-in account to the next one. If the script finds no folder for the next account, or
+   only folders with 0 records, its Code tab was never used on this Mac: copy after the switch instead.
+6. Run the preview again. The switch is ready when nothing is left to add, update, archive or reopen except sessions that are still
+   running, this one included, and no existing records are held back. Anything else needs another copy, with a new yes. `skipped` lines
+   stay; read them out with their reason.
+
+Then tell the user to sign out and sign in, and that signing out interrupts whatever still runs, this session included: afterwards they
+reopen it, or start a new one and give it the path of the file. Never sign out for them. After the switch, do step 4, read the file,
+compare it with the real state of the work, and ask before you tell any session to continue.
+
 ## Hard gates
 
 - No `--apply` before the user has seen that same preview and said yes. "Fix my sessions" starts the preview; it does not approve the copy.
@@ -91,6 +113,8 @@ Add `--apply` only after the user agrees to the list. It moves them to the Trash
 ## Output contract
 
 Before the copy: from which account to which, how many will be added, updated and left out, why, and one question: copy or not.
+
+Before a switch: which sessions stopped cleanly, which did not, where the file is, and what the last preview still lists.
 
 After the copy: how many were added and replaced, the backup folder, the undo command, what the user has to do next, and what was not
 checked yet. Say "copied", not "restored", until the user has seen a session open.

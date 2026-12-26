@@ -63,11 +63,11 @@
     "rationale": "Old backups made by this tool are covered."
   },
   {
-    "id": "use-single-session",
-    "category": "after-switch",
-    "prompt": "One specific Code session from my personal Claude login is missing now that I'm on the other one, same laptop.",
+    "id": "use-before-switch",
+    "category": "before-switch",
+    "prompt": "I'm about to sign in to my other Claude account on this Mac. Get my running Code sessions ready so nothing is lost.",
     "expected": "USE",
-    "rationale": "A single missing session has the same cause."
+    "rationale": "Copying before the switch makes the sessions show at sign-in."
   },
   {
     "id": "skip-other-mac",

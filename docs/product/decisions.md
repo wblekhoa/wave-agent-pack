@@ -12,6 +12,14 @@ tags: [area/ai, area/release, area/docs]
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
 
+## 2026-12-27 · The steps before an account switch live in sync-account-sessions, not in a second package
+- **Context**: records copied before the sign-in show without restarting the app, and running sessions lose their work at sign-out unless
+  someone writes it down. Both need the same copy rules.
+- **Decision**: add "Before a switch" to sync-account-sessions 0.2.0. The script and the core did not change.
+- **Rejected**: a separate prepare package, which would need a second copy of the core or depend on another folder being installed.
+- **Limits**: written from daily use of a private version; an agent following the public text was not measured.
+- **Reversal**: remove the section, its trigger case and its report case.
+
 ## 2026-12-27 · New package sync-account-sessions, with a core other commands can share
 - **Context**: people with two Claude accounts on one Mac do not see the Code sessions of the other account in the desktop app. Anthropic
   documents no way to move them, and the [request for one](https://github.com/anthropics/claude-code/issues/74662) was still open on
