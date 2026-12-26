@@ -41,7 +41,7 @@ class Sizes(TempHome):
             self.assertEqual(scan.measure('/x', 1), (None, 'timeout'))
         self.assertEqual(scan.show_size(None, 'timeout'), 'timeout')
 
-    def test_partial_size_reads_as_at_least(self):
+    def test_partial_size_reads_as_at_least(self):  # WAP-VER-009
         done = subprocess.CompletedProcess([], 1, stdout='2048\t/x\n', stderr='denied')
         with mock.patch.object(scan.subprocess, 'run', return_value=done):
             self.assertEqual(scan.measure('/x', 1), (2048, 'partial'))
@@ -63,7 +63,7 @@ class Sizes(TempHome):
         self.assertEqual({cls for _, cls, _ in scan.GROUPS} - set(scan.CLASSES), set())
 
 
-class Unmeasured(TempHome):
+class Unmeasured(TempHome):  # WAP-VER-009
     def rest(self, used, rows):
         with mock.patch.object(scan, 'HOME', self.root), mock.patch.object(scan, 'used_kib', return_value=used):
             return scan.outside_groups(rows)

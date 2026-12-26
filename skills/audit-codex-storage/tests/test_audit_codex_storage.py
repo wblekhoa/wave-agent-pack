@@ -133,7 +133,7 @@ class AuditCodexStorageTests(unittest.TestCase):
         self.assertEqual({item["pid"] for item in report["processes"]}, {10, 11, 12, 13, 14})
         self.assertEqual(report["direct_match_count"], 5)
 
-    def test_command_lines_never_reach_the_report(self) -> None:
+    def test_command_lines_never_reach_the_report(self) -> None:  # WAP-VER-009
         process_table = """
 100 1 100 codex app-server --token root-secret
 101 100 200 node /srv/tools/figma-mcp.js --api-key child-secret
@@ -194,7 +194,7 @@ class AuditCodexStorageTests(unittest.TestCase):
         self.assertTrue(report["categories"]["sessions"]["complete"])
 
     @unittest.skipIf(os.geteuid() == 0, "root can read every folder")
-    def test_unreadable_folder_is_unknown_not_empty(self) -> None:
+    def test_unreadable_folder_is_unknown_not_empty(self) -> None:  # WAP-VER-009
         with tempfile.TemporaryDirectory() as tmpdir:
             storage_root = Path(tmpdir)
             self.write_file(storage_root, "sessions/rollout.jsonl", 3)

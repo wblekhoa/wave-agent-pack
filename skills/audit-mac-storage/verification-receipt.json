@@ -2,9 +2,9 @@
   "schema_version": 4,
   "name": "audit-mac-storage",
   "version": "0.3.0",
-  "evaluated_at": "2026-12-24T17:49:41.930Z",
+  "evaluated_at": "2026-12-26T11:29:22.358Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "634089e2aad6ad3b5533d84b23be756c607097a6aecc11f5c138bdd4a97a05d3",
+  "source_hash": "fccd2488a2739cebeb5f7032b4785384737582f510642532a9cb1554c012ba99",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
