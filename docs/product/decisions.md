@@ -12,6 +12,20 @@ tags: [area/ai, area/release, area/docs]
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
 
+## 2026-12-27 · reflect stays without a session reader
+- **Context**: a compacted session no longer holds what the user said early on. A script that prints those words again, with form
+  answers and queued messages, was built and tested for `reflect`.
+- **How**: the pass rule was written before the runs. One invented session of 22 MB, compacted once; its summary left out most of
+  the reasons but named the transcript file, as Claude Code does. Ten checks per run: eight facts to recover, and two orders that did not
+  come from the user. Opus three times and Sonnet twice with each version.
+- **Result**: the current skill missed 3 of 50 checks, all in one Sonnet run (a message sent while the agent worked, a form answer
+  and its note). With the script 0 of 50 were missed. No run took an order from pasted text or another agent as the user's.
+- **Decision**: the script is not added. The rule asked for at least 20% missed without it, and it was 6%: agents already open the
+  transcript themselves.
+- **Limits**: one session and ten runs; scored by the maintainer's agent, which knew the versions; not tested where no transcript
+  path is given.
+- **Reversal**: real sessions in which `reflect` loses what the user said.
+
 ## 2026-12-27 · No public skill for resuming interrupted sessions
 - **Context**: a private routine finds sessions that stopped by accident and sends each one a message to go on. It was proposed for the
   collection.
