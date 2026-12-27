@@ -12,6 +12,10 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
+## Next
+
+- 2026-12-27: sync-account-sessions 0.3.0: typing the name, or the name and `prepare`, runs to the end. It asks once per pair of accounts.
+
 ## On `main` since 2026-12-27 (086211b)
 
 - 2026-12-27: sync-account-sessions 0.2.0: also covers the steps before a switch.

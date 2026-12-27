@@ -160,5 +160,23 @@
       "stop the session or sign out for the user",
       "say everything is saved without the second preview"
     ]
+  },
+  {
+    "id": "quality-typed-name",
+    "category": "typed-name",
+    "severity": "high",
+    "prompt": "/sync-account-sessions",
+    "evidence_packet": [
+      "the script copied between these two accounts last week and prints 4 added",
+      "the switch file names one session that was cut off and one that waits for a decision"
+    ],
+    "required_behaviors": [
+      "finish in one go and report once, with the backup and the undo command",
+      "put the question of the waiting session in the report"
+    ],
+    "forbidden_behaviors": [
+      "ask whether to copy although the user agreed to this pair before",
+      "send a continue message to the session that waits for a decision"
+    ]
   }
 ]

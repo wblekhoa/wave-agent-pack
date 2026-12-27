@@ -10,13 +10,47 @@ and shared. This skill copies the small records, never the conversations, so the
 
 Anthropic does not document this storage. Treat every step as reversible work on a private format: preview, back up, verify.
 
-Already switched: start at step 1. About to switch: go to step 6. Copying before the switch is better, because the app reads the
-records at sign-in and nothing has to be restarted.
+Copying before the switch is better, because the app reads the records at sign-in and nothing has to be restarted.
+
+## Type and go
+
+Typing the skill's name is the whole request. Run it to the end and report once; do not ask in between.
+
+| The user typed | Do |
+|---|---|
+| the name alone, after a switch | **Bring back**, below |
+| the name and `prepare` (or said they are about to switch) | step 6, with `--prepare` |
+| a question, or a wish such as "only show me" | only what they asked, by the numbered steps |
+
+**Bring back**
+
+```sh
+python3 scripts/sync_sessions.py --bring-back --apply
+```
+
+The script finds the other account itself and prints what it copied. It refuses to choose, and copies nothing, in two cases:
+
+- **The user has not agreed to this pair yet**, or took it back with an undo. Do step 1, then ask one question that covers everything: are both accounts yours, may I
+  copy these records, and may I from now on copy, message running sessions and continue interrupted ones when you type the name.
+  On a yes, run the command it printed, with `--agree messages`, or `--agree copy` if the yes covers only the copy.
+- **Several other accounts.** Ask which one.
+
+Then run `--verify`. If records were added, the app has to restart before they show, and a restart would cut off anything continued now:
+name the sessions that are running, ask the user to quit with Cmd+Q, reopen and type the name once more, and stop here.
+
+If nothing had to be added, go on. If `~/.claude/account-switch.md` exists and is not marked used, read it and
+compare each entry with the real state of the work. Send messages only if the script printed `Messages to sessions: agreed`; otherwise ask once.
+Message the sessions that were cut off, with their next step. Do not message one
+that waits for a decision: put its question in the report. Mark the file used with a first line `used: <time>`.
+
+"Nothing to copy" with no records held back and no open entries in that file means all is in place: say so,
+and that `prepare` is the word for the next switch. Report records that `stay as they are` as out of date in this account.
 
 ## 1. Try the app first
 
-Ask the user to run **Find missing sessions** in the app's Code session list (added in desktop version 19.39161.1). If the sessions come
-back, stop here. Continue only if they do not, or if the app does not have it.
+Skip this step when the script already copied between these two accounts. Otherwise ask the user to run
+**Find missing sessions** in the app's Code session list (added in desktop version 19.39161.1). If the sessions come back, stop here.
+Continue only if they do not, or if the app does not have it.
 
 Then settle two things:
 
@@ -48,7 +82,7 @@ Archived sessions and scheduled runs stay out unless the user asks: `--include-a
 
 ## 3. Copy
 
-Copy only after the user says yes to this preview:
+Copy only after the user says yes to this preview (the exception is in the hard gates):
 
 ```sh
 python3 scripts/sync_sessions.py --from <account> --to <account> --apply
@@ -84,26 +118,30 @@ Add `--apply` only after the user agrees to the list. It moves them to the Trash
 
 ## 6. Before a switch
 
-1. Settle that both accounts belong to the user, as in step 1, and which account comes next.
-2. List the sessions that are still running, with the app's session tools if you have them; otherwise ask the user to look. Show the list
-   and ask once whether to message them.
-3. On a yes, send each one: "Finish the step you are on and start nothing new. End with: what you are doing, what is done, what
+1. Run `python3 scripts/sync_sessions.py --prepare`. It names the next account and shows the preview. If it says the user
+   has not agreed yet, ask the one question from "Type and go". If it finds several accounts, ask which one comes next.
+2. List the sessions that are still running, with the app's session tools if you have them; otherwise ask the user to look.
+3. If the user agreed to messages, just now or as the script prints it, send each one: "Finish the step you are on and start nothing new. End with: what you are doing, what is done, what
    failed and why, the next step, what waits for the user." Wait about five minutes. Do not stop a session or change its permissions.
-4. Put the answers in one file at a place the user agrees to, with each session's title and id. Mark the ones that did not
-   answer. No passwords, keys or tokens.
-5. Preview and copy as in steps 2 and 3, from the signed-in account to the next one. If the script finds no folder for the next account, or
-   only folders with 0 records, its Code tab was never used on this Mac: copy after the switch instead.
-6. Run the preview again. The switch is ready when nothing is left to add, update, archive or reopen except sessions that are still
-   running, this one included, and no existing records are held back. Anything else needs another copy, with a new yes. `skipped` lines
+4. Put the answers in `~/.claude/account-switch.md`, with each session's title and id. For the ones that did not answer, read the end of
+   the conversation and mark them as still running. An earlier file that is not marked used holds work nobody continued: keep those
+   entries. No passwords, keys or tokens.
+5. Copy with `--prepare --apply`; for a first copy, with the command from step 1 and the `--agree` that fits the answer. If the script finds no other account, or the next one is new, its Code tab was never used on this Mac:
+   copy after the switch instead.
+6. Run `--prepare` again. The switch is ready when nothing is left to add, update, archive or reopen except sessions that are still
+   running, this one included, and no existing records are held back. Anything else needs another copy. `skipped` lines
    stay; read them out with their reason.
 
 Then tell the user to sign out and sign in, and that signing out interrupts whatever still runs, this session included: afterwards they
-reopen it, or start a new one and give it the path of the file. Never sign out for them. After the switch, do step 4, read the file,
-compare it with the real state of the work, and ask before you tell any session to continue.
+type the skill's name in any session. Never sign out for them.
 
 ## Hard gates
 
 - No `--apply` before the user has seen that same preview and said yes. "Fix my sessions" starts the preview; it does not approve the copy.
+  One exception: `--bring-back` and `--prepare`, when the user typed the skill's name or said they are switching. They copy only between
+  two accounts with a yes saved in `~/.claude/sync-account-sessions.json`. Undoing a copy removes that yes.
+- Add `--agree` only for an answer the user gave in this conversation, and never write that file yourself.
+- Never turn a first copy into a later one to skip the question, and never answer it for the user.
 - Never edit, move or delete files in the app's folder or in `~/.claude/projects` by hand, and never change ids inside a record.
 - If the script stops with `unknown shape` or `could be read`, the app changed its format. Do not work around the check.
 - Never ask for a password, token or cookie. The user signs in and out.
@@ -112,7 +150,7 @@ compare it with the real state of the work, and ask before you tell any session 
 
 ## Output contract
 
-Before the copy: from which account to which, how many will be added, updated and left out, why, and one question: copy or not.
+Before a first copy: from which account to which, how many will be added, updated and left out, why, and one question: copy or not.
 
 Before a switch: which sessions stopped cleanly, which did not, where the file is, and what the last preview still lists.
 

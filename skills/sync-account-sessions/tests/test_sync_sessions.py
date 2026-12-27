@@ -29,6 +29,9 @@ class Machine(unittest.TestCase):
         patch = mock.patch.multiple(core, **names)
         patch.start()
         self.addCleanup(patch.stop)
+        saved = mock.patch.object(sync_sessions, "CONSENT", str(self.home / ".claude/sync-account-sessions.json"))
+        saved.start()
+        self.addCleanup(saved.stop)
 
     def sign_in(self, account):
         self.app.mkdir(parents=True, exist_ok=True)
@@ -81,6 +84,100 @@ class BeforeASwitch(Machine):
         self.assertIn("Session running", out)
         self.assertNotIn("Session stopped", out)
         self.assertIn("skipped  Session gone", out)
+
+
+class TypeAndGo(Machine):
+    def agree(self, kind="copy"):
+        return self.copy("--apply", "--agree", kind)
+
+    def asks(self, flag="--bring-back"):
+        before = self.files()
+        self.assertIn("has not agreed", self.run_cli(flag, "--apply"))
+        self.assertEqual(self.files(), before)
+
+    def test_the_first_copy_asks_and_later_ones_do_not(self):
+        self.add(A, "one")
+        self.asks()
+        self.copy("--apply")  # a plain copy is a yes to that copy only
+        self.add(A, "two")
+        self.asks()
+        self.agree()
+        self.add(A, "three")
+        self.assertIn("Preview only", self.run_cli("--bring-back"))
+        self.assertIn("1 added", self.run_cli("--bring-back", "--apply"))
+        self.add(B, "four")
+        self.assertIn("1 added", self.run_cli("--prepare", "--apply"))  # the yes covers both directions
+        self.assertTrue(self.path(A, "four").exists())
+
+    def test_messages_need_their_own_yes(self):
+        self.add(A, "one")
+        self.agree()
+        self.assertIn("Messages to sessions: ask", self.run_cli("--bring-back"))
+        self.agree("messages")
+        self.assertIn("Messages to sessions: agreed", self.run_cli("--bring-back"))
+        self.agree("copy")
+        self.assertIn("Messages to sessions: ask", self.run_cli("--bring-back"))
+
+    def test_undo_takes_the_yes_back_even_when_records_changed_since(self):
+        self.add(A, "one")
+        self.agree("messages")
+        self.add(B, "one", at=9)
+        self.assertIn("left alone", self.run_cli("--undo", str(self.backup())))
+        self.add(A, "two")
+        self.asks()
+
+    def test_a_refused_undo_takes_the_yes_back_too(self):
+        self.sign_in("aaaaaaaa-0000")
+        self.add(B, "one", at=1)
+        self.add(A, "one", at=5)
+        self.agree()
+        self.sign_in("bbbbbbbb-0000")
+        self.assertIn("asks first again", self.run_cli("--undo", str(self.backup()), code=1))
+        self.add(A, "two")
+        self.asks()
+
+    def test_undo_of_a_replaced_record_the_app_changes_later(self):
+        self.sign_in("aaaaaaaa-0000")
+        self.add(B, "one", at=1)
+        self.add(A, "one", at=5)
+        self.agree()
+        self.run_cli("--undo", str(self.backup()))
+        self.add(B, "one", at=2)
+        self.asks("--prepare")
+
+    def test_never_chooses_an_account_the_user_may_not_mean(self):
+        c, a2 = "cccccccc-0000/org-c", "aaaaaaaa-0000/org-z"
+        for org in (c, a2):
+            (self.root / org).mkdir(parents=True)
+        self.add(A, "one")
+        self.add(c, "other")
+        self.assertIn("More than one", self.run_cli("--bring-back", "--apply", code=1))
+        os.utime(self.path(c, "other"), (T0 / 1000, T0 / 1000))
+        self.add(a2, "old")
+        os.utime(self.path(a2, "old"), (T0 / 1000, T0 / 1000))
+        self.copy("--apply", "--agree", "copy", src=A)
+        self.add(A, "two")
+        self.assertIn("1 added", self.run_cli("--bring-back", "--apply"))
+        self.add(c, "fresh")
+        os.utime(self.path(c, "fresh"), (4_000_000_000, 4_000_000_000))
+        self.assertIn("cccccccc", self.run_cli("--bring-back", "--apply", code=1))
+        self.assertFalse(self.path(B, "fresh").exists() or self.path(B, "old").exists())
+
+    def test_a_broken_consent_file_is_no_yes(self):
+        self.add(A, "one")
+        for bad in ("{", "[]", '{"pairs": [1, [2, 3], ["x"]]}', '{"pairs": 5, "messages": 1}'):
+            (self.home / ".claude/sync-account-sessions.json").write_text(bad)
+            self.asks()
+
+    def test_stops_without_a_known_or_a_second_account(self):
+        self.add(B, "mine")
+        self.assertIn("No other account", self.run_cli("--prepare", code=1))
+        self.add(A, "one")
+        self.sign_in("")
+        self.assertIn("does not say which account", self.run_cli("--bring-back", "--apply", code=1))
+        self.assertIn("stand alone", self.run_cli("--bring-back", "--prepare", code=2))
+        self.assertIn("stand alone", self.run_cli("--prepare", "--to", "bbbbbbbb", code=2))
+        self.assertIn("--agree needs", self.run_cli("--bring-back", "--apply", "--agree", "copy", code=2))
 
 
 class Preview(Machine):

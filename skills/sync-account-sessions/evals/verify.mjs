@@ -16,12 +16,14 @@ assert.equal(manifest.name, "sync-account-sessions");
 assert.equal(manifest.compatibility.format, "agentskills.io");
 assert.deepEqual(Object.keys(manifest.compatibility.adapters).sort(), ["claude-code", "codex", "gemini-cli", "hermes", "openclaw"]); // WAP-INST-001
 
-for (const heading of ["1. Try the app first", "2. Preview", "3. Copy", "4. Check", "5. Undo and old backups", "6. Before a switch", "Hard gates", "Output contract"]) {
+for (const heading of ["Type and go", "1. Try the app first", "2. Preview", "3. Copy", "4. Check", "5. Undo and old backups", "6. Before a switch", "Hard gates", "Output contract"]) {
   assert.ok(skill.includes(`\n## ${heading}\n`), `SKILL.md lost the section: ${heading}`);
 }
 // The sentences an agent must not lose: each one stops a failure named in the report-quality cases.
 for (const contract of [
   /No\s+`--apply`\s+before\s+the\s+user\s+has\s+seen\s+that\s+same\s+preview/,
+  /Never\s+turn\s+a\s+first\s+copy\s+into\s+a\s+later\s+one/,
+  /Do\s+not\s+message\s+one\s+that\s+waits\s+for\s+a\s+decision/,
   /Find\s+missing\s+sessions/,
   /Both\s+accounts\s+belong\s+to\s+the\s+user/,
   /Never\s+guess\s+the\s+direction/,
@@ -57,6 +59,7 @@ const requiredReportCategories = [
   "restart-stops-work",
   "signed-in-target",
   "title-as-data",
+  "typed-name",
   "usage-limit"
 ];
 assert.equal(reportCases.length, requiredReportCategories.length); // WAP-VER-003
@@ -94,4 +97,4 @@ const help = runPython("scripts/sync_sessions.py", "--help");
 assert.equal(help.status, 0, help.stderr);
 assert.match(help.stdout, /preview, copies nothing/);
 
-console.log("sync-account-sessions package verify PASS · preview first · 20 balanced trigger cases · 9 report-quality cases");
+console.log("sync-account-sessions package verify PASS · preview first · 20 balanced trigger cases · 10 report-quality cases");

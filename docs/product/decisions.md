@@ -33,6 +33,16 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
 - **Limits**: small sample; the judges are all Opus; the pages are invented and their pictures are simple drawings.
 - **Reversal**: a new entry with a different change; this text is not tested a third time.
 
+## 2026-12-27 · Typing the skill name is enough for sync-account-sessions, after one yes per pair of accounts
+- **Context**: every switch asked for the phase, both accounts, a yes to the messages, a place for the file and a yes to each copy. The
+  copy is local, backed up and can be undone, so asking again each time protected little.
+- **Decision**: 0.3.0 adds `--prepare` and `--bring-back`. The script finds the other account, and copies without a question only between
+  two accounts with a saved yes (`~/.claude/sync-account-sessions.json`). Messages to sessions need their own yes. Undoing asks again.
+- **Rejected**: reading the yes from old backups; a review showed that it survived an undo. Also rejected: guessing the phase from the records. Right after a prepared switch they look the same as right before the next one, and
+  a wrong guess would tell running sessions to stop.
+- **Limits**: tested on a throwaway home folder; an agent following the new text on a real switch was not observed.
+- **Reversal**: remove the two options and the "Type and go" section.
+
 ## 2026-12-27 · The steps before an account switch live in sync-account-sessions, not in a second package
 - **Context**: records copied before the sign-in show without restarting the app, and running sessions lose their work at sign-out unless
   someone writes it down. Both need the same copy rules.

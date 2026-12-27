@@ -18,15 +18,22 @@ It does not cover other computers, cloud sessions, claude.ai chats, Claude Code 
 
 ## Example
 
-```text
-I switched to my other Claude account and my Code sessions are gone. Use sync-account-sessions to bring them back.
-```
-
-Or before you switch:
+Before you switch, type this in a Code session (in Claude Code; in other agents, ask for the skill by name):
 
 ```text
-I am about to switch to my other Claude account. Use sync-account-sessions to get my running sessions ready.
+/sync-account-sessions prepare
 ```
+
+After you signed in to the other account:
+
+```text
+/sync-account-sessions
+```
+
+That is all you type. The first time, it asks one question: are both accounts yours, and may it copy, tell running sessions to wrap up and
+continue the ones that were cut off. After that it runs to the end and reports once. Undoing the copy takes that yes back. With several other accounts or organizations it may ask which one.
+You still sign out and in yourself, and if you did not prepare, you quit and reopen the app
+and type it once more.
 
 Real output of the preview on made-up demo data:
 
@@ -44,11 +51,13 @@ Preview only. Add --apply to copy.
 
 ## What it does to your files
 
-- Writes only in `~/Library/Application Support/Claude`: session records, the app's list of archived sessions
+- The script writes in `~/Library/Application Support/Claude`: session records, the app's list of archived sessions
   (`archived-sessions.idx`, kept in step with them) and the backups. It also keeps a cache and a lock file in `~/Library/Caches`.
   Nothing leaves your Mac.
 - Never writes to your conversations in `~/.claude/projects`.
-- Copies nothing without `--apply`. Before it replaces a record it saves the old one in a backup folder next to the originals, readable
+- Copies nothing without `--apply`. The short commands `--bring-back` and `--prepare` copy only between two accounts you
+  agreed to. That answer is saved in `~/.claude/sync-account-sessions.json`, and undoing a copy or
+  deleting that file takes it back. Before it replaces a record it saves the old one in a backup folder next to the originals, readable
   only by you.
 - Never replaces a record of the signed-in account. The app holds those in memory. It checks again right before each write, and a
   record that changed since the preview was made stays as it is.
@@ -84,7 +93,7 @@ rules and prints nothing, so updating it stays one file to replace.
 node evals/verify.mjs
 ```
 
-It checks that the skill still contains its rules, that its 20 trigger cases and 9 report cases are well formed, and runs the unit tests
+It checks that the skill still contains its rules, that its 20 trigger cases and 10 report cases are well formed, and runs the unit tests
 on a throwaway home folder. It does not prove that your app version shows the copied sessions: open one to see.
 
 ## License

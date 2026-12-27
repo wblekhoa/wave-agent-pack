@@ -4,15 +4,19 @@
   sync_sessions.py --list                        accounts on this Mac, read only
   sync_sessions.py --from A --to B               preview, copies nothing
   sync_sessions.py --from A --to B --apply       copy, after a backup
+  sync_sessions.py --bring-back [--apply]        after a switch: from your other account to the signed-in one
+  sync_sessions.py --prepare [--apply]           before a switch: from the signed-in account to your other one
   sync_sessions.py --verify                      are the records of the last copy still in place
   sync_sessions.py --undo BACKUP_DIR             put things back
   sync_sessions.py --old-backups 30 [--apply]    list backups older than 30 days, or move them to the Trash
 
-A and B are the first 8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
+--bring-back and --prepare find the other account themselves. Their --apply works only between two accounts you agreed to: the
+first copy names both sides and adds --agree copy, or --agree messages when running sessions may be messaged too. A and B are the first 8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
 """
-import argparse, datetime, os, shlex, sys
+import argparse, datetime, json, os, shlex, sys
 import session_core as core
 
+CONSENT = os.path.expanduser("~/.claude/sync-account-sessions.json")
 REASONS = {"no-transcript": "its transcript is gone, so it could not open", "deleted": "deleted in the target account"}
 
 
@@ -29,6 +33,33 @@ def pick(all_orgs, key, target=False):
     hits = used if used else hits
     if len(hits) != 1:
         sys.exit(f"'{key}' matches {len(hits)} account folders. Run --list and give 8 or more characters, or account/org.")
+    return hits[0]
+
+
+def consent():
+    """What the user agreed to: {"pairs": [[account/org, account/org]], "messages": [pairs]}. Unreadable means nothing agreed."""
+    c = core.load(CONSENT)
+    c = c if isinstance(c, dict) else {}
+    ok = lambda key: [p for p in (c.get(key) if isinstance(c.get(key), list) else []) if isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) for x in p)]
+    return {"pairs": ok("pairs"), "messages": ok("messages")}
+
+
+def save_consent(c):
+    os.makedirs(os.path.dirname(CONSENT), exist_ok=True)
+    core.write_atomic(CONSENT, json.dumps(c, indent=1).encode())
+
+
+def other_side(all_orgs, here, pairs):
+    me = here.split("/")[0]
+    used = [o for o in all_orgs if o[2] and o[0].split("/")[0] != me]
+    known = [o for o in used if sorted([here, o[0]]) in pairs]
+    if not used:
+        sys.exit("No other account has used the Code tab on this Mac, so there is nothing to copy from or to.")
+    hits = known or used
+    # An account nobody agreed to, with newer work than the agreed one, may be the one the user means.
+    if len(hits) > 1 or any(o[2] > hits[0][2] for o in used):
+        sys.exit("More than one other account or organization is possible. Ask the user which one, then name both sides with --from and --to:\n"
+                 + "\n".join(f"  {o[0]}  last change {when(o[2] * 1000)}" for o in used))
     return hits[0]
 
 
@@ -51,13 +82,21 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--from", dest="src", metavar="ACCOUNT")
     ap.add_argument("--to", dest="dst", metavar="ACCOUNT")
+    ap.add_argument("--bring-back", action="store_true")
+    ap.add_argument("--prepare", action="store_true")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--agree", choices=["copy", "messages"], help="remember the user's yes for this pair, with --from --to --apply")
     ap.add_argument("--include-archived", action="store_true")
     ap.add_argument("--include-scheduled", action="store_true")
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--undo", metavar="BACKUP_DIR")
     ap.add_argument("--old-backups", type=int, metavar="DAYS")
     a = ap.parse_args()
+    short = a.bring_back or a.prepare
+    if a.bring_back and a.prepare or short and (a.src or a.dst or a.list or a.verify or a.undo or a.old_backups is not None):
+        ap.error("--bring-back and --prepare each stand alone, with --apply or the --include options only")
+    if a.agree and not (a.src and a.dst and a.apply):
+        ap.error("--agree needs --from, --to and --apply")
     sys.stdout.reconfigure(errors="replace")  # a title can hold half an emoji
     if not os.path.isdir(core.ROOT):
         sys.exit(f"No {core.ROOT}. This works only with the Code tab of the Claude desktop app on macOS.")
@@ -86,6 +125,12 @@ def main():
         backup = core.read_backup(a.undo)
         if not backup:
             sys.exit(f"No manifest.json in {a.undo}.")
+        # Before the refusal below: wanting to undo is reason enough to ask again.
+        undone = [sorted([man["src"], man["dst"]]) for _, man in backup]
+        c = consent()
+        if any(p in undone for p in c["pairs"]):
+            save_consent({key: [p for p in pairs if p not in undone] for key, pairs in c.items()})
+            print("The next copy between these accounts asks first again.")
         if any(man["overwritten"] and me in ("", man["dst"].split("/")[0]) for _, man in backup):
             sys.exit("This backup holds replaced records of the account that is signed in, or the app does not say who is. Undo it while another account is signed in.")
         for r in core.undo(backup, stop=lambda: core.signed_in() != me):
@@ -96,18 +141,39 @@ def main():
         return
 
     all_orgs = core.orgs()
-    if a.list or not (a.src and a.dst):
+    if a.list or not (short or a.src and a.dst):
         show_accounts(all_orgs, me)
         if not a.list:
             sys.exit("Name both sides: --from ACCOUNT --to ACCOUNT.")
         return
-    src = pick(all_orgs, a.src)
-    dst = pick(all_orgs, a.dst, target=True)
+    first = False
+    if short:
+        if not me:
+            sys.exit("The app does not say which account is signed in. Name both sides: --from ACCOUNT --to ACCOUNT.")
+        c = consent()
+        here = pick(all_orgs, me, target=True)
+        there = other_side(all_orgs, here[0], c["pairs"])
+        src, dst = (there, here) if a.bring_back else (here, there)
+        pair = sorted([src[0], dst[0]])
+        first = pair not in c["pairs"]
+    else:
+        src = pick(all_orgs, a.src)
+        dst = pick(all_orgs, a.dst, target=True)
     if src[0].split("/")[0] == dst[0].split("/")[0]:
         sys.exit("Both sides are the same account.")
     core.check_format(src)
     core.check_format(dst)
 
+    if a.agree:
+        c, pair = consent(), sorted([src[0], dst[0]])
+        c = {key: [p for p in pairs if p != pair] for key, pairs in c.items()}
+        c["pairs"].append(pair)
+        if a.agree == "messages":
+            c["messages"].append(pair)
+        save_consent(c)
+
+    c, pair = consent(), sorted([src[0], dst[0]])
+    print("Messages to sessions: " + ("agreed" if pair in c["pairs"] and pair in c["messages"] else "ask the user first"))
     idx = core.transcripts()
     new, upd, skip, notes, sched = core.plan(src, dst, idx, a.include_archived, a.include_scheduled)
     turn = core.flips(src, dst, idx)
@@ -135,6 +201,10 @@ def main():
                  else "the app does not say which account is signed in."))
     if open_target:
         upd, turn = [], {}
+    if first:
+        print("Nothing copied: the user has not agreed to copies between these two accounts yet. Ask whether both are theirs, whether to copy, "
+              f"and whether to message sessions. On a yes: --from {src[0]} --to {dst[0]} --apply --agree copy (or --agree messages).")
+        return
     if not (new or upd or turn):
         print("Nothing to copy.")
         return

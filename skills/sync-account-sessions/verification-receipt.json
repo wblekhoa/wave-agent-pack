@@ -1,18 +1,18 @@
 {
   "schema_version": 4,
   "name": "sync-account-sessions",
-  "version": "0.2.0",
-  "evaluated_at": "2026-12-26T17:53:32.657Z",
+  "version": "0.3.0",
+  "evaluated_at": "2026-12-27T06:59:36.608Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "296cbf4e48c33709e38920fe1d9e07ec850996b5f95e1e205e26c88ca2036adc",
+  "source_hash": "db802d3391443a3796161acf505a538dfc4fcd303b7515185015ec1c4c5adf5a",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "61f6971843877be7c400a468baa96b1db7a7778b70e5cadb336196f71cbf9f81"
+    "sha256": "e27b2cd09eebddbecc2f905665a3ff11ba9566dd8340175c94320e8010fcad82"
   },
   "test": {
     "path": "evals/verify.mjs",
-    "sha256": "1aff8cc0878fc25482f7d34c4d02ac36442add96ea2b3b3edd7954e4a211d3c5",
+    "sha256": "a63b37ea77968b236c1f8f956011cbbf49491eb11d43fecdcc4afecceecfdc5a",
     "execution": "isolated-package-copy"
   },
   "checks": [
@@ -29,7 +29,7 @@
     {
       "id": "version",
       "status": "PASS",
-      "message": "version=0.2.0"
+      "message": "version=0.3.0"
     },
     {
       "id": "license-file",
@@ -54,12 +54,12 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=121/500, bytes=6918/24000"
+      "message": "SKILL.md lines=159/500, bytes=9566/24000"
     },
     {
       "id": "verifier",
       "status": "PASS",
-      "message": "sync-account-sessions package verify PASS · preview first · 20 balanced trigger cases · 9 report-quality cases"
+      "message": "sync-account-sessions package verify PASS · preview first · 20 balanced trigger cases · 10 report-quality cases"
     }
   ]
 }
