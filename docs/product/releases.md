@@ -12,6 +12,10 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
+## Not on `main` yet
+
+- 2026-12-27: README: a new second picture, three moments with a request and its answer. No package changed.
+
 ## On `main` since 2026-12-27 (5ca5b1e)
 
 - 2026-12-27: sync-account-sessions 0.3.0: typing the name, or the name and `prepare`, runs to the end. It asks once per pair of accounts.

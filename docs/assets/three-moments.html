@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  Source of three-moments.webp, the second picture in the README. Everything in it is invented.
+  Render with Chrome (Google Sans Flex installed; it falls back to Helvetica Neue), then: cwebp -q 90 three-moments.png -o three-moments.webp
+    --headless --hide-scrollbars --default-background-color=00000000 --force-device-scale-factor=2 --window-size=1280,620
+    --screenshot=three-moments.png file://<path>/three-moments.html
+-->
+<html lang="en"><meta charset="utf-8"><title>Three moments</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+main{width:1280px;height:620px;border-radius:24px;background:#0e0f13;color:#fff;font:500 24px/1.32 "Google Sans Flex","Helvetica Neue",Arial,sans-serif;letter-spacing:-.3px;padding:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+section{display:flex;flex-direction:column}
+h2{margin:0;font-size:34px;font-weight:600;letter-spacing:-.8px;line-height:1.2}
+.ask{background:#3467FB;border-radius:24px 24px 6px 24px;padding:18px 24px;margin:26px 0 20px;height:100px;display:flex;align-items:center}
+.card{flex:1;background:#fff;color:#1c1e27;border-radius:20px;padding:26px 24px;font-size:23px;font-weight:400}
+.card b{display:block;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.5px}
+.card p{margin:14px 0 22px;padding-bottom:22px;border-bottom:1.5px solid #e4e6ee;line-height:1.35}
+.pick{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;border:1.5px solid #dfe1ea;border-radius:14px;margin-top:12px}
+.pick::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid #b7bbca;box-sizing:border-box}
+.pick.on{border-color:#3467FB;background:#eef2ff;font-weight:600}
+.pick.on::before{border:7px solid #3467FB}
+.row{display:flex;align-items:center;gap:14px;height:46px}
+b+.row{margin-top:14px}
+svg{width:26px;height:26px;flex:none}
+</style>
+<svg style="display:none">
+<symbol id="ok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1f9d61"/><path d="M7.5 13.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#d9412f"/><path d="M8.8 8.8l8.4 8.4M17.2 8.8l-8.4 8.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+<section><h2>Before you build</h2>
+<div class="ask">Add a loyalty thing to my coffee app.</div>
+<div class="card"><b>What should bring people back?</b>
+<div class="pick on">Tenth coffee free</div><div class="pick">Members' drink</div><div class="pick">Skip the queue</div></div></section>
+<section><h2>Before you ship</h2>
+<div class="ask">We ship today. Is it ready?</div>
+<div class="card"><b>Not yet: 2 of 5 don't work</b>
+<div class="row"><svg><use href="#ok"/></svg>Pay by card</div><div class="row"><svg><use href="#ok"/></svg>Edit an order</div><div class="row"><svg><use href="#ok"/></svg>Collect a stamp</div><div class="row"><svg><use href="#no"/></svg>Refund an order</div><div class="row"><svg><use href="#no"/></svg>Order offline</div></div></section>
+<section><h2>Before you stop</h2>
+<div class="ask">I have to stop. Continue tomorrow.</div>
+<div class="card"><b>Start here tomorrow</b><p>Fix the refund button.</p>
+<div class="row"><svg><use href="#ok"/></svg>Payment is tested</div><div class="row"><svg><use href="#no"/></svg>Refund is not tested</div></div></section>
+</main></html>

@@ -12,6 +12,13 @@ tags: [area/ai, area/release, area/docs]
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
 
+## 2026-12-27 · The README picture shows three moments instead of one review
+- **Context**: the TakeGrain picture needed its caption to be understood, and covered two of the eleven skills.
+- **Decision**: `three-moments.webp` shows a request and the answer before building, before shipping and before stopping. Its HTML
+  source is next to it. The caption says the app is invented. This replaces "The README picture stays" in the entry below.
+- **Cost**: the README no longer shows a real case in a picture; the storage row still quotes real output.
+- **Reversal**: restore `real-result.webp` and its caption from git history.
+
 ## 2026-12-27 · Both design skills stay as they are after a new measurement
 - **Context**: the README picture shows a design contract and a review that found one picture used twice. The contract skill had
   never been measured, and the review skill only on two tasks.

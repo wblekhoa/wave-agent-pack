@@ -8,10 +8,11 @@ Eleven skills cover the work from start to finish: agree on what to build, plan 
 what you learned, hand over to the next session, free up disk space, keep your sessions when you switch accounts. Each skill is one folder of plain text you
 can read first, copy into your project, and check with one command. It works without any account, service or private tool of ours.
 
-![Left, three lines of the design contract and one review finding. Right, the built screen with the same robot picture used twice.](docs/assets/real-result.webp)
+![Three moments. Before you build: "Add a loyalty thing to my coffee app" gets a question with three choices. Before you ship: "Is it ready?" gets "Not yet", with two of five things that do not work. Before you stop: "Continue tomorrow" gets the first step for tomorrow and what is not tested yet.](docs/assets/three-moments.webp)
 
-A real result from TakeGrain, one of our own apps. The design contract said no duplicated pictures. A fresh Design Edit review of the
-built screen found the same robot on two tiles, one of the seven fixes it listed.
+You say the blue line, the agent answers with the white card. The app is invented; the skills behind the three moments are
+[Owner Elicitation](skills/owner-elicitation/README.md), [Reality Check](skills/reality-check/README.md) and
+[Handoff](skills/handoff/README.md).
 
 ## Start in a minute
 
