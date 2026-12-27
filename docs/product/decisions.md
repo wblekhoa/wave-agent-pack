@@ -12,6 +12,23 @@ tags: [area/ai, area/release, area/docs]
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
 
+## 2026-12-27 · Both design skills stay as they are after a new measurement
+- **Context**: the README picture shows a design contract and a review that found one picture used twice. The contract skill had
+  never been measured, and the review skill only on two tasks.
+- **How**: the pass rules and answer keys were written before the runs. An agent built a page from a short request, product notes
+  and data; blind judges saw only the source and the captures (normal, empty, server unreachable, long names; 1280 and 375 px).
+- **ui-design-contract, no gain shown**: 8 builds, two tasks, Opus and Sonnet. Without the skill 12 of 80 checks were missed (15%),
+  with it 13 of 80 (16%); the votes were 4 to 4. The rule was to rewrite the skill only if a plain agent missed 20% or more, so
+  it was not rewritten. Not tested: a request without product notes, or a person approving the contract before the build.
+- **design-edit, one real gap**: reviewers with and without the skill each named a repeated picture in only 3 of 12 reviews. No
+  spec line in these tasks forbade it, unlike in the README example.
+- **A change that was tried and not shipped**: a step that compares every group of tiles or rows side by side. On new pages it
+  found the repeated picture in 8 of 8 reviews; the current skill and a plain agent found it in 2 of 8 each. The blind vote on the
+  whole answer was 5 for the new version and 7 for the current one. The rule asked for at least 6, so the change was dropped.
+- **Decision**: no `SKILL.md` changes. The README picture stays: it shows one real case and claims no rate.
+- **Limits**: small sample; the judges are all Opus; the pages are invented and their pictures are simple drawings.
+- **Reversal**: a new entry, with a new test on new pages.
+
 ## 2026-12-27 · The steps before an account switch live in sync-account-sessions, not in a second package
 - **Context**: records copied before the sign-in show without restarting the app, and running sessions lose their work at sign-out unless
   someone writes it down. Both need the same copy rules.

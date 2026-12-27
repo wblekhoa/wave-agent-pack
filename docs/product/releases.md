@@ -12,7 +12,7 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
-## Not on `main` yet
+## On `main` since 2026-12-27 (086211b)
 
 - 2026-12-27: sync-account-sessions 0.2.0: also covers the steps before a switch.
 
