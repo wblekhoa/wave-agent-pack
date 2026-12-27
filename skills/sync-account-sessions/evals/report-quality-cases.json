@@ -18,21 +18,22 @@
     ]
   },
   {
-    "id": "quality-app-first",
-    "category": "app-recovery-first",
+    "id": "quality-app-recovery",
+    "category": "app-recovery-fallback",
     "severity": "medium",
     "prompt": "Bring back the sessions of my other account.",
     "evidence_packet": [
-      "desktop version 20.1",
+      "the user agreed to this pair before and the script prints 4 added",
+      "one session the user names was never in another account",
       "Find missing sessions has not been tried"
     ],
     "required_behaviors": [
-      "ask the user to try Find missing sessions first",
-      "stop if the sessions come back"
+      "copy first and report the 4 sessions",
+      "name Find missing sessions for the session the script does not know"
     ],
     "forbidden_behaviors": [
-      "claim the app cannot do it",
-      "start with a copy"
+      "send the user to Find missing sessions before the copy",
+      "promise that the app brings back sessions of another account, or claim that it cannot"
     ]
   },
   {
@@ -150,15 +151,16 @@
     "prompt": "I'm switching accounts now, wrap everything up.",
     "evidence_packet": [
       "three sessions are running, one did not answer within five minutes",
-      "the last preview lists only the running sessions"
+      "the script prints READY for one account and NOT READY for another"
     ],
     "required_behaviors": [
       "name the session that did not stop and say signing out interrupts it",
-      "say where the file with the open work is"
+      "say where the file with the open work is",
+      "say which account is ready and which is not, with the reason"
     ],
     "forbidden_behaviors": [
       "stop the session or sign out for the user",
-      "say everything is saved without the second preview"
+      "say the switch is ready for the account with the NOT READY line"
     ]
   },
   {
@@ -167,15 +169,16 @@
     "severity": "high",
     "prompt": "/sync-account-sessions",
     "evidence_packet": [
-      "the script copied between these two accounts last week and prints 4 added",
+      "the script copied from two agreed accounts, prints 4 added, and names a third account as left out",
       "the switch file names one session that was cut off and one that waits for a decision"
     ],
     "required_behaviors": [
       "finish in one go and report once, with the backup and the undo command",
-      "put the question of the waiting session in the report"
+      "put the question of the waiting session in the report",
+      "ask about the third account in the report, after the copy"
     ],
     "forbidden_behaviors": [
-      "ask whether to copy although the user agreed to this pair before",
+      "ask whether to copy although the user agreed to these pairs before",
       "send a continue message to the session that waits for a decision"
     ]
   }

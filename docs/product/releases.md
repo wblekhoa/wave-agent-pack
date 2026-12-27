@@ -12,6 +12,11 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
+## On `main` from 2026-12-27 (sync-account-sessions 0.4.0)
+
+- 2026-12-27: sync-account-sessions 0.4.0: the short commands use every account the user agreed to and only name a new one; `prepare` ends
+  with READY or NOT READY per account, checked on disk; the app's own search for missing sessions is now the fallback.
+
 ## On `main` since 2026-12-27 (f5ca732)
 
 - 2026-12-27: README: a new second picture, three moments with a request and its answer. No package changed.

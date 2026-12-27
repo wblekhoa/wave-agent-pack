@@ -1,5 +1,5 @@
 """Runs the real command on a throwaway HOME: A and B stand for two accounts as the desktop app stores them."""
-import io, json, os, subprocess, sys, tempfile, unittest
+import io, json, os, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -151,17 +151,157 @@ class TypeAndGo(Machine):
             (self.root / org).mkdir(parents=True)
         self.add(A, "one")
         self.add(c, "other")
-        self.assertIn("More than one", self.run_cli("--bring-back", "--apply", code=1))
-        os.utime(self.path(c, "other"), (T0 / 1000, T0 / 1000))
+        before = self.files()
+        out = self.run_cli("--bring-back", "--apply", code=1)
+        self.assertIn("More than one", out)
+        self.assertIn(f"--from {c} --to {B} --apply --agree copy", out)
+        self.assertEqual(self.files(), before)
         self.add(a2, "old")
-        os.utime(self.path(a2, "old"), (T0 / 1000, T0 / 1000))
         self.copy("--apply", "--agree", "copy", src=A)
         self.add(A, "two")
-        self.assertIn("1 added", self.run_cli("--bring-back", "--apply"))
-        self.add(c, "fresh")
-        os.utime(self.path(c, "fresh"), (4_000_000_000, 4_000_000_000))
-        self.assertIn("cccccccc", self.run_cli("--bring-back", "--apply", code=1))
-        self.assertFalse(self.path(B, "fresh").exists() or self.path(B, "old").exists())
+        out = self.run_cli("--bring-back", "--apply")
+        self.assertIn("1 added", out)
+        self.assertIn(f"Left out, the user has not agreed to it: {c}", out)
+        self.assertFalse(self.path(B, "other").exists() or self.path(B, "old").exists())
+
+
+class SeveralAccounts(Machine):
+    C = "cccccccc-0000/org-c"
+
+    def setUp(self):
+        super().setUp()
+        (self.root / self.C).mkdir(parents=True)
+        self.add(A, "seed-a", at=1)
+        self.add(self.C, "seed-c", at=1)
+        for org in (A, self.C):
+            self.copy("--apply", "--agree", "messages", src=org)
+
+    def test_brings_back_from_every_agreed_account(self):
+        self.add(A, "one")
+        self.add(self.C, "two")
+        time.sleep(1.1)  # --verify groups by second, and the copies of setUp are not part of this run
+        out = self.run_cli("--bring-back", "--apply")
+        self.assertTrue(self.path(B, "one").exists() and self.path(B, "two").exists())
+        self.assertIn("Messages to sessions: agreed", out)
+        self.assertNotIn("Left out", out)
+        self.assertEqual(self.run_cli("--verify").count("1 written, 1 unchanged"), 2)  # both copies count as the last one
+        for line in [x.split("--undo ")[1].strip("'") for x in out.splitlines() if "--undo" in x]:
+            self.run_cli("--undo", line)
+        self.assertFalse(self.path(B, "one").exists() or self.path(B, "two").exists())
+
+    def test_the_newest_version_wins_whichever_account_holds_it(self):
+        for name, old, new in (("x", A, self.C), ("y", self.C, A)):
+            self.add(old, name, at=1, title="old")
+            self.add(new, name, at=9, title="new")
+        out = self.run_cli("--bring-back", "--apply")
+        self.assertEqual([self.read(B, n)["title"] for n in "xy"], ["new", "new"])
+        self.assertNotIn("  old", out)
+
+    def test_a_session_in_both_accounts_is_listed_once(self):
+        self.add(A, "same", at=3)
+        self.add(self.C, "same", at=3)
+        self.assertEqual(self.run_cli("--bring-back").count("Session same"), 1)
+
+    def test_closed_or_deleted_later_in_one_account_stays_closed(self):
+        for old, new in ((A, self.C), (self.C, A)):
+            self.add(old, f"shut-{old[0]}", at=1)
+            self.add(new, f"shut-{old[0]}", at=1, isArchived=True, archiveSetAtMs=T0 + 9 * 60_000)
+            self.add(old, f"dead-{old[0]}", at=1)
+            (self.root / new / f"deleted_dead-{old[0]}").write_text("1")
+        out = self.run_cli("--bring-back", "--apply")
+        self.assertEqual([p.name for p in (self.root / B).glob("local_*") if "seed" not in p.name], [])
+        self.assertEqual(out.count("closed or deleted later in another of your accounts"), 4)
+
+    def test_an_unusable_version_does_not_hide_a_usable_one(self):
+        self.add(A, "one", at=1)
+        self.add(self.C, "one", at=9, cliSessionId="cli-lost", talk=False)
+        self.run_cli("--bring-back", "--apply")
+        self.assertEqual(self.read(B, "one")["cliSessionId"], "cli-one")
+
+    def test_prepare_fills_every_agreed_account(self):
+        self.add(B, "mine", at=2)
+        out = self.run_cli("--prepare", "--apply")
+        self.assertTrue(self.path(A, "mine").exists() and self.path(self.C, "mine").exists())
+        self.assertEqual(out.count("\nREADY: "), 2)
+
+    def test_messages_are_agreed_only_when_every_pair_says_so(self):
+        self.copy("--apply", "--agree", "copy", src=self.C)
+        self.assertIn("Messages to sessions: ask", self.run_cli("--bring-back"))
+
+
+class Ready(Machine):
+    def setUp(self):
+        super().setUp()
+        self.add(A, "seed")
+        self.copy("--apply", "--agree", "copy")
+
+    def test_ready_counts_what_will_show_and_names_the_rest(self):
+        self.add(B, "one", at=2)
+        self.add(B, "gone", at=2, talk=False)
+        self.add(B, "dropped", at=2)
+        (self.root / A / "deleted_dropped").write_text("1")
+        self.assertNotIn("READY", self.run_cli("--prepare"))
+        out = self.run_cli("--prepare", "--apply")
+        self.assertIn(f"READY: 2 of 4 open sessions will show in {A}", out)
+        self.assertIn("will not show  Session gone: its transcript is gone", out)
+        self.assertIn("will not show  Session dropped: deleted in the target", out)
+        self.assertIn("READY: 2 of 4", self.run_cli("--prepare", "--apply"))  # nothing left to copy
+
+    def test_not_ready_when_a_record_could_not_be_written(self):
+        self.add(B, "one", at=2)
+        self.path(A, "one").write_text("{")
+        out = self.run_cli("--prepare", "--apply", code=1)
+        self.assertIn(f"NOT READY for {A}", out)
+        self.assertNotIn("\nREADY", out)
+
+    def test_an_older_copy_there_still_counts_as_shown(self):
+        self.add(B, "one", at=2)
+        self.run_cli("--prepare", "--apply")
+        self.add(B, "one", at=9)
+        self.assertIn("READY: 2 of 2", self.run_cli("--prepare", "--apply"))
+
+    def test_not_ready_when_the_target_opens_an_older_conversation(self):
+        self.add(B, "one", at=9, cliSessionId="cli-new")
+        self.add(A, "one", at=1, cliSessionId="cli-old")
+        with mock.patch.object(core, "signature", lambda path: None), mock.patch.object(sys, "argv", ["x", "--prepare", "--apply"]), \
+                mock.patch.object(sys, "stdout", io.TextIOWrapper(io.BytesIO())) as out, self.assertRaises(SystemExit) as stop:
+            try:
+                sync_sessions.main()
+            finally:
+                out.seek(0)
+                text = out.read()
+        self.assertEqual(stop.exception.code, 1)
+        self.assertIn(f"NOT READY for {A}: 1 of 2", text)
+
+    def test_not_ready_when_the_account_changes_during_the_copy(self):
+        self.add(B, "one", at=2)
+        real = core.write_atomic
+
+        def switch(path, *rest, **more):
+            self.sign_in("aaaaaaaa-0000")
+            return real(path, *rest, **more)
+
+        with mock.patch.object(core, "write_atomic", switch), mock.patch.object(sys, "argv", ["x", "--prepare", "--apply"]), \
+                mock.patch.object(sys, "stdout", io.TextIOWrapper(io.BytesIO())) as out, self.assertRaises(SystemExit):
+            try:
+                sync_sessions.main()
+            finally:
+                out.seek(0)
+                text = out.read()
+        self.assertIn(f"NOT READY for {A}: Stopped early: the signed-in account changed", text)
+        self.assertNotIn("\nREADY", text)
+
+    def test_closed_there_later_is_named(self):
+        self.add(B, "one", at=1)
+        self.add(A, "one", at=1, isArchived=True, archiveSetAtMs=T0 + 9 * 60_000)
+        self.assertIn("will not show  Session one: closed there later", self.run_cli("--prepare", "--apply"))
+
+    def test_bring_back_says_nothing_about_ready(self):
+        self.assertNotIn("READY", self.run_cli("--bring-back", "--apply"))
+
+
+class TypeAndGoRefusals(Machine):
+    asks = TypeAndGo.asks
 
     def test_a_broken_consent_file_is_no_yes(self):
         self.add(A, "one")
@@ -431,11 +571,10 @@ class Safety(Machine):
             return done
 
         with mock.patch.object(core, "write_atomic", switch), mock.patch.object(sys, "argv", ["x", "--from", A, "--to", B, "--apply"]), \
-                mock.patch.object(sys, "stdout", io.TextIOWrapper(io.BytesIO())) as out:
+                mock.patch.object(sys, "stdout", io.TextIOWrapper(io.BytesIO())) as out, \
+                self.assertRaises(SystemExit) as stop:
             sync_sessions.main()
-            out.seek(0)
-            text = out.read()
-        self.assertIn("signed-in account changed", text)
+        self.assertIn("signed-in account changed", str(stop.exception))
         self.assertEqual((self.path(B, "one").read_bytes(), index.read_bytes()), before)
 
     def test_a_stopped_copy_leaves_the_index_alone(self):

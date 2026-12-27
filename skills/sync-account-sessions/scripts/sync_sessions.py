@@ -4,20 +4,22 @@
   sync_sessions.py --list                        accounts on this Mac, read only
   sync_sessions.py --from A --to B               preview, copies nothing
   sync_sessions.py --from A --to B --apply       copy, after a backup
-  sync_sessions.py --bring-back [--apply]        after a switch: from your other account to the signed-in one
-  sync_sessions.py --prepare [--apply]           before a switch: from the signed-in account to your other one
+  sync_sessions.py --bring-back [--apply]        after a switch: from your other accounts to the signed-in one
+  sync_sessions.py --prepare [--apply]           before a switch: to your other accounts, then says READY or NOT READY
   sync_sessions.py --verify                      are the records of the last copy still in place
   sync_sessions.py --undo BACKUP_DIR             put things back
   sync_sessions.py --old-backups 30 [--apply]    list backups older than 30 days, or move them to the Trash
 
---bring-back and --prepare find the other account themselves. Their --apply works only between two accounts you agreed to: the
-first copy names both sides and adds --agree copy, or --agree messages when running sessions may be messaged too. A and B are the first 8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
+--bring-back and --prepare use every account you agreed to and name the ones they left out. The first copy between two accounts
+names both sides and adds --agree copy, or --agree messages when running sessions may be messaged too. A and B are the first
+8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
 """
 import argparse, datetime, json, os, shlex, sys
 import session_core as core
 
 CONSENT = os.path.expanduser("~/.claude/sync-account-sessions.json")
-REASONS = {"no-transcript": "its transcript is gone, so it could not open", "deleted": "deleted in the target account"}
+REASONS = {"no-transcript": "its transcript is gone, so it could not open", "deleted": "deleted in the target account",
+           "closed": "closed or deleted later in another of your accounts"}
 
 
 def when(ms):
@@ -49,18 +51,73 @@ def save_consent(c):
     core.write_atomic(CONSENT, json.dumps(c, indent=1).encode())
 
 
-def other_side(all_orgs, here, pairs):
+def other_sides(all_orgs, here, pairs, sides):
+    """(the accounts to use, did the user agree to them, used ones left out). sides(org) gives the --from and --to for it."""
     me = here.split("/")[0]
     used = [o for o in all_orgs if o[2] and o[0].split("/")[0] != me]
     known = [o for o in used if sorted([here, o[0]]) in pairs]
     if not used:
         sys.exit("No other account has used the Code tab on this Mac, so there is nothing to copy from or to.")
-    hits = known or used
-    # An account nobody agreed to, with newer work than the agreed one, may be the one the user means.
-    if len(hits) > 1 or any(o[2] > hits[0][2] for o in used):
-        sys.exit("More than one other account or organization is possible. Ask the user which one, then name both sides with --from and --to:\n"
-                 + "\n".join(f"  {o[0]}  last change {when(o[2] * 1000)}" for o in used))
-    return hits[0]
+    if known:
+        return known, True, [o for o in used if o not in known]
+    if len(used) > 1:
+        sys.exit("More than one other account or organization is possible, and the user has agreed to none. Ask which of these are theirs and may "
+                 "share sessions. For each yes, run its line (or with --agree messages):\n"
+                 + "\n".join(f"  {sides(o[0])} --apply --agree copy    last change {when(o[2] * 1000)}" for o in used))
+    return used, False, []
+
+
+def one_of_each(runs, idx):
+    """Several accounts can hold the same session. Keep the newest version, and none when another account closed it later:
+    what is copied first into the signed-in account is never replaced there."""
+    best = {}
+    for i, run in enumerate(runs):
+        for name, r in run["new"]:
+            if name not in best or core.newer(r, best[name][1], idx):
+                best[name] = (i, r)
+    closed = {name for name, (i, r) in best.items() if not r.get("isArchived")
+              and any(core.flips(run["src"], (None, {name: r}, 0, set()), idx) for j, run in enumerate(runs) if j != i)}
+    told, key = {name[:-5] for name in best}, lambda r: r.get("sessionId") or id(r)
+    for i, run in enumerate(runs):
+        mine = {name for name, (j, _) in best.items() if j == i}
+        lost = [r for name, r in run["new"] if name in mine & closed]
+        run["new"] = [(name, r) for name, r in run["new"] if name in mine - closed]
+        kept = {id(r) for _, r in run["new"]}
+        run["notes"] = [(r, cwd) for r, cwd in run["notes"] if id(r) in kept]
+        run["skip"] = [(r, why) for r, why in run["skip"] if key(r) not in told] + [(r, "closed") for r in lost]
+        told |= {key(r) for r, _ in run["skip"]}
+
+
+def free_stamp(base):
+    """Backups of one run share their first 15 characters, which is how core.verify() finds them all."""
+    stamp, n = base, 2
+    while os.path.exists(os.path.join(core.BACKUPS, core.BACKUP_PREFIX + stamp)):
+        stamp, n = f"{base[:15]}-{n}", n + 1
+    return stamp
+
+
+def readiness(here, there, idx, scheduled):
+    """What is on disk now, not what a copy meant to write: (open sessions here, will show there, [(record, why not)], [not copied])."""
+    total, shown, known, missing = 0, 0, [], []
+    for name, r in here[1].items():
+        if r.get("isArchived") or r.get("scheduledTaskId") and not scheduled:
+            continue
+        total += 1
+        e = there[1].get(name)
+        if (e or r).get("cliSessionId") not in idx:
+            known.append((r, REASONS["no-transcript"]))
+        elif e is None and there[3] & {name, f"local_{r['cliSessionId']}.json"}:
+            known.append((r, REASONS["deleted"]))
+        elif e is None or e.get("cliSessionId") != r.get("cliSessionId") and core.newer(r, e, idx):
+            missing.append(r)
+        elif e.get("isArchived"):
+            if core.archived_after(r, e, idx):
+                known.append((r, "closed there later"))
+            else:
+                missing.append(r)
+        else:
+            shown += 1
+    return total, shown, known, missing
 
 
 def show_accounts(all_orgs, me):
@@ -146,42 +203,79 @@ def main():
         if not a.list:
             sys.exit("Name both sides: --from ACCOUNT --to ACCOUNT.")
         return
-    first = False
+    agreed, left_out = True, []
     if short:
         if not me:
             sys.exit("The app does not say which account is signed in. Name both sides: --from ACCOUNT --to ACCOUNT.")
-        c = consent()
         here = pick(all_orgs, me, target=True)
-        there = other_side(all_orgs, here[0], c["pairs"])
-        src, dst = (there, here) if a.bring_back else (here, there)
-        pair = sorted([src[0], dst[0]])
-        first = pair not in c["pairs"]
+        sides = lambda org: "--from {} --to {}".format(*((org, here[0]) if a.bring_back else (here[0], org)))
+        others, agreed, left_out = other_sides(all_orgs, here[0], consent()["pairs"], sides)
+        pairs = [(o, here) if a.bring_back else (here, o) for o in others]
     else:
-        src = pick(all_orgs, a.src)
-        dst = pick(all_orgs, a.dst, target=True)
-    if src[0].split("/")[0] == dst[0].split("/")[0]:
-        sys.exit("Both sides are the same account.")
-    core.check_format(src)
-    core.check_format(dst)
+        pairs = [(pick(all_orgs, a.src), pick(all_orgs, a.dst, target=True))]
+    for src, dst in pairs:
+        if src[0].split("/")[0] == dst[0].split("/")[0]:
+            sys.exit("Both sides are the same account.")
+        core.check_format(src)
+        core.check_format(dst)
 
+    keys = [sorted([src[0], dst[0]]) for src, dst in pairs]
     if a.agree:
-        c, pair = consent(), sorted([src[0], dst[0]])
-        c = {key: [p for p in pairs if p != pair] for key, pairs in c.items()}
-        c["pairs"].append(pair)
+        c = {key: [p for p in saved if p not in keys] for key, saved in consent().items()}
+        c["pairs"] += keys
         if a.agree == "messages":
-            c["messages"].append(pair)
+            c["messages"] += keys
         save_consent(c)
 
-    c, pair = consent(), sorted([src[0], dst[0]])
-    print("Messages to sessions: " + ("agreed" if pair in c["pairs"] and pair in c["messages"] else "ask the user first"))
+    c = consent()
+    print("Messages to sessions: " + ("agreed" if all(k in c["pairs"] and k in c["messages"] for k in keys) else "ask the user first"))
+    for o in left_out:
+        print(f"Left out, the user has not agreed to it: {o[0]}  last change {when(o[2] * 1000)}\n"
+              f"  On a yes: {sides(o[0])} --apply --agree copy (or --agree messages)")
     idx = core.transcripts()
-    new, upd, skip, notes, sched = core.plan(src, dst, idx, a.include_archived, a.include_scheduled)
-    turn = core.flips(src, dst, idx)
+    runs = []
+    for src, dst in pairs:
+        new, upd, skip, notes, sched = core.plan(src, dst, idx, a.include_archived, a.include_scheduled)
+        runs.append({"src": src, "dst": dst, "new": new, "upd": upd, "skip": skip, "notes": notes, "sched": sched,
+                     "turn": core.flips(src, dst, idx)})
+    if a.bring_back and len(runs) > 1:
+        one_of_each(runs, idx)
+    for run in runs:
+        show(run, me, idx)
+    if not agreed:
+        print("Nothing copied: the user has not agreed to copies between these two accounts yet. Ask whether both are theirs, whether to copy, "
+              f"and whether to message sessions. On a yes: {sides(others[0][0])} --apply --agree copy (or --agree messages).")
+        return
+    todo = [run for run in runs if run["new"] or run["upd"] or run["turn"]]
+    if not todo:
+        print("Nothing to copy.")
+    elif not a.apply:
+        print("Preview only. Add --apply to copy.")
+    if not a.apply:
+        return
+    base, trouble = core.new_stamp(), None
+    for run in todo:
+        trouble = copy(run, me, idx, free_stamp(base))
+        if trouble:
+            break
+    if a.prepare:
+        if not say_ready(here[0], [dst[0] for _, dst in pairs], a.include_scheduled, trouble):
+            sys.exit(1)
+    elif trouble:
+        sys.exit(trouble)
+    if todo:
+        print("Next: quit the Claude app with Cmd+Q and open it again, then run --verify. Quitting stops sessions that are running."
+              if me and dst[0].split("/")[0] == me else "Next: the sessions show the next time you sign in to that account.")
+
+
+def show(run, me, idx):
+    """Print one source and target, and drop from the plan what must not be written into the signed-in account."""
+    src, dst, new, upd, skip, turn = (run[k] for k in ("src", "dst", "new", "upd", "skip", "turn"))
     # The app keeps the signed-in account's records in memory and writes them back, so replacing one there can be lost
     # or can undo newer work. New records are safe: the app does not know them yet.
     open_target = not me or dst[0].split("/")[0] == me
     held_back = len(upd) + len([n for n in turn if n not in {x[0] for x in upd}]) if open_target else 0
-    print(f"From {src[0]}\nTo   {dst[0]}{'  (signed in)' if me and open_target else ''}\n")
+    print(f"\nFrom {src[0]}\nTo   {dst[0]}{'  (signed in)' if me and open_target else ''}\n")
     for _, r in sorted(new, key=lambda x: -core.fresh(x[1], idx)):
         print(f"  + {when(core.fresh(r, idx))}  {r.get('title')}")
     if not open_target:
@@ -191,41 +285,49 @@ def main():
             print(f"  {'archive' if shut else 'reopen'}  {dst[1][name].get('title')}")
     for r, why in skip:
         print(f"  skipped  {r.get('title')}: {REASONS[why]}")
-    for r, cwd in notes:
+    for r, cwd in run["notes"]:
         print(f"  note  {r.get('title')}: its folder is gone ({cwd}); it opens, but work there needs the folder")
     print(f"\n{len(new)} to add, {0 if open_target else len(upd)} to update, {0 if open_target else len(turn)} to archive or reopen, {len(skip)} skipped"
-          + (f", {sched} scheduled runs left out (--include-scheduled)" if sched else ""))
+          + (f", {run['sched']} scheduled runs left out (--include-scheduled)" if run["sched"] else ""))
     if held_back:
         print(f"{held_back} existing records differ and stay as they are: "
               + ("the target account is signed in. To update them, sign in to the other account and run this again." if me
                  else "the app does not say which account is signed in."))
     if open_target:
-        upd, turn = [], {}
-    if first:
-        print("Nothing copied: the user has not agreed to copies between these two accounts yet. Ask whether both are theirs, whether to copy, "
-              f"and whether to message sessions. On a yes: --from {src[0]} --to {dst[0]} --apply --agree copy (or --agree messages).")
-        return
-    if not (new or upd or turn):
-        print("Nothing to copy.")
-        return
-    if not a.apply:
-        print("Preview only. Add --apply to copy.")
-        return
-    done = core.apply(src, dst, new, upd, core.new_stamp(), turn, idx,
-                      stop=lambda: core.signed_in() != me)
+        run["upd"], run["turn"] = [], {}
+
+
+def copy(run, me, idx, stamp):
+    """Write one plan and report it. Returns why the whole command must stop, or None."""
+    done = core.apply(run["src"], run["dst"], run["new"], run["upd"], stamp, run["turn"], idx, stop=lambda: core.signed_in() != me)
     root = os.path.dirname(os.path.dirname(done["backup"]))
-    print(f"\nWrote {len(done['written'])} records: {len(done['added'])} added, {len(done['overwritten'])} replaced.")
+    print(f"\n{run['dst'][0]}: wrote {len(done['written'])} records: {len(done['added'])} added, {len(done['overwritten'])} replaced.")
     for name in done["busy"]:
         print(f"  not written: {name} is in use by the app. Run this again in a few minutes.")
     for name in done["odd"]:
         print(f"  not written: the target already has a {name} that this script cannot read. It was left alone.")
-    if done["stopped"]:
-        print("Stopped early: the signed-in account changed. Run this again once you are signed in.")
     print(f"Backup: {root}\nUndo:   python3 {shlex.quote(os.path.abspath(__file__))} --undo {shlex.quote(root)}")
+    if done["stopped"]:
+        return "Stopped early: the signed-in account changed. Run this again once you are signed in."
     if done["error"]:
-        sys.exit(f"Stopped early, {done['error']}. What was written before that is in place and can be undone.")
-    print("Next: quit the Claude app with Cmd+Q and open it again, then run --verify. Quitting stops sessions that are running."
-          if me and dst[0].split("/")[0] == me else "Next: the sessions show the next time you sign in to that account.")
+        return f"Stopped early, {done['error']}. What was written before that is in place and can be undone."
+
+
+def say_ready(here, targets, scheduled, trouble):
+    now, idx, ok = {o[0]: o for o in core.orgs()}, core.transcripts(), True
+    print()
+    for t in targets:
+        total, shown, known, missing = readiness(now[here], now[t], idx, scheduled)
+        if trouble or missing:
+            ok = False
+            print(f"NOT READY for {t}: " + (trouble or f"{len(missing)} of {total} open sessions are not there yet. Run this again in a few minutes."))
+        else:
+            print(f"READY: {shown} of {total} open sessions will show in {t}")
+        for r in missing:
+            print(f"  not there yet  {r.get('title')}")
+        for r, why in known:
+            print(f"  will not show  {r.get('title')}: {why}")
+    return ok
 
 
 if __name__ == "__main__":
