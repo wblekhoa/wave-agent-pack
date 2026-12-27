@@ -12,6 +12,16 @@ tags: [area/ai, area/release, area/docs]
 
 Entries before 2026-10-11 are reconstructed from the README and commit messages; hashes are in this repository.
 
+## 2026-12-27 · No public skill for resuming interrupted sessions
+- **Context**: a private routine finds sessions that stopped by accident and sends each one a message to go on. It was proposed for the
+  collection.
+- **Checked first**: the Claude desktop app now does the main part. Its changelog describes an automatic "continue" after a restart,
+  sleep or a usage limit (https://code.claude.com/docs/en/changelog), and its guide says a turn cut off by quitting resumes when the
+  session is opened (https://code.claude.com/docs/en/desktop). Both read on 2026-12-27.
+- **Decision**: not published. A skill stays here only when it closes a gap that is still open.
+- **Not proven**: recovery after a crash, as opposed to quitting, was not observed.
+- **Reversal**: a case the app leaves stopped, seen more than once.
+
 ## 2026-12-27 · The README picture shows three moments instead of one review
 - **Context**: the TakeGrain picture needed its caption to be understood, and covered two of the eleven skills.
 - **Decision**: `three-moments.webp` shows a request and the answer before building, before shipping and before stopping. Its HTML
