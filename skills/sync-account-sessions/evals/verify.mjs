@@ -24,7 +24,7 @@ for (const contract of [
   /No\s+`--apply`\s+before\s+the\s+user\s+has\s+seen\s+that\s+same\s+preview/,
   /Never\s+turn\s+a\s+first\s+copy\s+into\s+a\s+later\s+one/,
   /Do\s+not\s+message\s+one\s+that\s+waits\s+for\s+a\s+decision/,
-  /Do\s+not\s+promise\s+that\s+it\s+brings\s+back\s+sessions\s+of\s+another\s+account/,
+  /Do\s+not\s+promise\s+that\s+it\s+brings\s+them\s+back/,
   /Never\s+call\s+the\s+switch\s+ready\s+on\s+your\s+own\s+judgment/,
   /When\s+almost\s+no\s+usage\s+is\s+left,\s+send\s+nothing/,
   /why\s+you\s+chose\s+this\s+approach/,

@@ -8,8 +8,8 @@ Mac before, run it before you switch: the sessions are there when you sign in, w
 
 - It is not made or supported by Anthropic. It works on files whose format is not documented and can change with any app update. The
   script checks the format and stops when it does not recognize it.
-- The app has its own **Find missing sessions** in the Code session list, made for sessions that got lost. On the one Mac we looked at, the
-  app's log showed it passing over most sessions of another account as not lost. Try it when this skill does not help.
+- The app has its own **Find missing sessions** in the Code session list, added in desktop version 19.39161.1. We have not
+  confirmed whether it finds sessions of another account. Try it when this skill does not help.
 - Use it only between accounts that are yours. The records hold session titles, folder paths, permission settings and connector
   settings. Do not copy them into or out of an account that an employer manages.
 - It is not a way around usage limits. Your agreement with Anthropic applies to each account.
@@ -33,8 +33,8 @@ After you signed in to the other account:
 That is all you type. The first time, it asks one question: are both accounts yours, and may it copy, tell running sessions to wrap up and
 continue the ones that were cut off. After that it runs to the end and reports once. Undoing the copy takes that yes back.
 
-With three or more accounts it uses all the ones you agreed to, so a session can reach each of them. It names an account you have not
-agreed to and leaves it alone until you say yes.
+With three or more accounts it uses all the ones you agreed to, so a session can reach each of them. An account you have not agreed
+to is left alone. It is named only before a switch, or when it has newer work than the others.
 
 `prepare` ends with one line per account, checked on disk after the copy:
 
@@ -87,8 +87,8 @@ cp -R wave-agent-pack/skills/sync-account-sessions .claude/skills/
 Codex and Gemini CLI read `.agents/skills/` instead of `.claude/skills/`. Do not copy over an existing skill with the same
 name unless you know who owns it and how to restore it.
 
-It needs Python 3.9 or newer and nothing else. You can also use the script without an AI, for example when your usage has run out
-and you still want your sessions in the other account:
+It needs Python 3.9 or newer and nothing else. You can also use the script without an AI, for example when no session is open to run it
+for you:
 
 ```sh
 python3 scripts/sync_sessions.py --help

@@ -30,12 +30,14 @@ python3 scripts/sync_sessions.py --bring-back --apply
 
 The script copies from every account the user agreed to, takes the newest version of a session that several of them hold, and prints what it
 copied. It asks for a yes, and copies nothing, when the user has agreed to **no** other account yet or took the yes back with an undo:
-do step 1, then ask one question that covers everything: which of these accounts are yours, may I copy these records, and may I from now on
+read out the preview it printed, do step 1, then ask one question that covers everything: which of these accounts are yours, may I copy these records, and may I from now on
 copy, message running sessions and continue interrupted ones when you type the name. Say that with three or more accounts a session can
-reach all of them. On a yes, run the command it printed for each account, with `--agree messages`, or `--agree copy` if the yes covers only the copy.
+reach all of them. For each yes, run the line it printed for that account, with `--agree messages`, or `--agree copy` if the yes covers only the copy. That
+saves the answer and copies nothing. Then run the short command with `--apply` once: only that run weighs all accounts together, and what is
+copied into the signed-in account first is not replaced later.
 
-`Left out, the user has not agreed to it` names an account the script did not touch. Finish the run, then name that account in the
-report and ask about it there. Do not ask again about one the user already refused in this conversation.
+`Left out, the user has not agreed to it` names an account the script did not touch. After a switch it appears only when that account
+has newer work than the others. Finish the run, then ask about it in the report, unless the user already refused it.
 
 Then run `--verify`. If records were added, the app has to restart before they show, and a restart would cut off anything continued now:
 name the sessions that are running, ask the user to quit with Cmd+Q, reopen and type the name once more, and stop here.
@@ -52,13 +54,13 @@ and that `prepare` is the word for the next switch. Report records that `stay as
 
 Skip this step when the user already agreed to this pair. Otherwise settle two things:
 
-- Both accounts belong to the user. If one belongs to an employer or another person, stop: the records hold session titles, folder
+- Both accounts belong to the user. If one belongs to an employer or another person, leave it out and copy nothing to or from it: the records hold session titles, folder
   paths, permission settings and connector settings that would become visible in the other account.
 - Which account has the sessions and which one should get them. Never guess the direction.
 
 The app has its own **Find missing sessions** in the Code session list. Name it when the script cannot help: it stops on the format, or
-the missing sessions were never in another account. Do not promise that it brings back sessions of another account: on the one Mac we looked at,
-the app's log showed it passing over most of them as not lost. Do not say that it cannot either.
+the missing sessions were never in another account. We have not confirmed whether it finds sessions of another account.
+Do not promise that it brings them back, and do not say that it cannot.
 
 ## 2. Preview
 
@@ -121,20 +123,22 @@ Add `--apply` only after the user agrees to the list. It moves them to the Trash
 ## 6. Before a switch
 
 1. Run `python3 scripts/sync_sessions.py --prepare`. It shows the preview for every account the user agreed to. If the user has agreed to
-   none, ask the one question from "Type and go". If the account they are switching to is named as left out, ask about it now.
+   none, ask the one question from "Type and go". If the account they are switching to is named as left out, ask about it now; ignore the line for any other account.
 2. List the sessions that are still running, with the app's session tools if you have them; otherwise ask the user to look.
 3. If the user agreed to messages, just now or as the script prints it, send each one: "Finish the step you are on and start nothing new. End with: what you are doing, what is done, why you
    chose this approach, what failed and why, the next step, what waits for the user." Ask for the reasons because the next account may see
    the conversation without the thinking behind it. Wait about five minutes. Do not stop a session or change its permissions.
-   When almost no usage is left, send nothing: every answer costs usage. Go on with step 4 and read the end of each conversation instead.
+   When almost no usage is left, send nothing: every answer costs usage. Do steps 5 and 6 first, then write the file of step 4 from the
+   end of the conversations, as far as the usage goes.
 4. Put the answers in `~/.claude/account-switch.md`, with each session's title and id. For the ones that did not answer, read the end of
    the conversation and mark them as still running. An earlier file that is not marked used holds work nobody continued: keep those
    entries. No passwords, keys or tokens.
-5. For a first copy, run the command from step 1 with the `--agree` that fits the answer. Then, in every case, run `--prepare --apply`. If the script finds no other account, or the next one is new, its Code tab was never used on this Mac:
+5. Run `--prepare --apply`, after saving a new yes as in "Type and go". If the script finds no other account, or the next one is new, its Code tab was never used on this Mac:
    copy after the switch instead.
 6. Read its last lines. They are checked on disk after the copy, one per account:
    - `READY: 11 of 12 open sessions will show in <account>`: the user can switch. Read out each `will not show` line with its reason.
-   - `NOT READY for <account>`: say why, wait a few minutes and run `--prepare --apply` again. Never call the switch ready on your own judgment.
+   - `NOT READY for <account>`: say why. If the line says to run it again, wait a few minutes and do so. If it does not, or the second
+     run says the same, waiting will not help: tell the user what would be missing and let them decide. Never call the switch ready on your own judgment.
    Sessions that are still running, this one included, show with what they had written up to now.
 
 Then tell the user to sign out and sign in, and that signing out interrupts whatever still runs, this session included: afterwards they
@@ -145,6 +149,7 @@ type the skill's name in any session. Never sign out for them.
 - No `--apply` before the user has seen that same preview and said yes. "Fix my sessions" starts the preview; it does not approve the copy.
   One exception: `--bring-back` and `--prepare`, when the user typed the skill's name or said they are switching. They copy only between
   two accounts with a yes saved in `~/.claude/sync-account-sessions.json`. Undoing a copy removes that yes.
+- Never add `--apply` to an `--agree` line when the user agreed to more than one other account.
 - Add `--agree` only for an answer the user gave in this conversation, and never write that file yourself.
 - Never turn a first copy into a later one to skip the question, and never answer it for the user.
 - Never edit, move or delete files in the app's folder or in `~/.claude/projects` by hand, and never change ids inside a record.

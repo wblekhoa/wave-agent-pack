@@ -152,17 +152,41 @@ class TypeAndGo(Machine):
         self.add(A, "one")
         self.add(c, "other")
         before = self.files()
-        out = self.run_cli("--bring-back", "--apply", code=1)
-        self.assertIn("More than one", out)
-        self.assertIn(f"--from {c} --to {B} --apply --agree copy", out)
+        out = self.run_cli("--bring-back", "--apply")
+        self.assertIn("Session other", out)  # the preview comes before the question
+        self.assertIn(f"--from {c} --to {B} --agree copy", out)
+        self.assertNotIn("--apply --agree", out)
         self.assertEqual(self.files(), before)
         self.add(a2, "old")
         self.copy("--apply", "--agree", "copy", src=A)
+        self.touch(c, 10)
         self.add(A, "two")
         out = self.run_cli("--bring-back", "--apply")
         self.assertIn("1 added", out)
-        self.assertIn(f"Left out, the user has not agreed to it: {c}", out)
+        self.assertNotIn(c, out)  # nothing newer there, so no reason to bring it up on every run
+        self.assertIn(f"Left out, the user has not agreed to it: {c}", self.run_cli("--prepare"))  # it may be the next account
+        self.touch(c, -10)
+        self.assertIn(f"Left out, the user has not agreed to it: {c}", self.run_cli("--bring-back", "--apply"))
         self.assertFalse(self.path(B, "other").exists() or self.path(B, "old").exists())
+
+    def test_the_first_copy_of_several_accounts_weighs_them_together(self):
+        c = "cccccccc-0000/org-c"
+        (self.root / c).mkdir(parents=True)
+        self.add(A, "s", at=1, title="old")
+        self.add(c, "s", at=9, title="new")
+        self.add(A, "shut", at=1)
+        self.add(c, "shut", at=1, isArchived=True, archiveSetAtMs=T0 + 9 * 60_000)
+        for org in (A, c):
+            self.assertIn("Nothing copied yet", self.copy("--agree", "copy", src=org))
+        self.assertFalse(self.path(B, "s").exists())
+        self.run_cli("--bring-back", "--apply")
+        self.assertEqual(self.read(B, "s")["title"], "new")
+        self.assertFalse(self.path(B, "shut").exists())
+
+    def touch(self, org, minutes_ago):
+        at = time.time() - minutes_ago * 60
+        for f in (self.root / org).glob("local_*"):
+            os.utime(f, (at, at))
 
 
 class SeveralAccounts(Machine):
@@ -208,9 +232,11 @@ class SeveralAccounts(Machine):
             self.add(new, f"shut-{old[0]}", at=1, isArchived=True, archiveSetAtMs=T0 + 9 * 60_000)
             self.add(old, f"dead-{old[0]}", at=1)
             (self.root / new / f"deleted_dead-{old[0]}").write_text("1")
+            self.add(old, f"gone-{old[0]}", at=1)
+            (self.root / new / f"deleted_cli-gone-{old[0]}").write_text("1")
         out = self.run_cli("--bring-back", "--apply")
         self.assertEqual([p.name for p in (self.root / B).glob("local_*") if "seed" not in p.name], [])
-        self.assertEqual(out.count("closed or deleted later in another of your accounts"), 4)
+        self.assertEqual(out.count("closed or deleted later in another of your accounts"), 6)
 
     def test_an_unusable_version_does_not_hide_a_usable_one(self):
         self.add(A, "one", at=1)
@@ -290,6 +316,73 @@ class Ready(Machine):
                 text = out.read()
         self.assertIn(f"NOT READY for {A}: Stopped early: the signed-in account changed", text)
         self.assertNotIn("\nREADY", text)
+
+    def in_process(self, *changes):
+        """Runs --prepare --apply with parts of the core replaced; returns its output and exit code."""
+        out = io.TextIOWrapper(io.BytesIO())
+        with mock.patch.object(sys, "argv", ["x", "--prepare", "--apply"]), mock.patch.object(sys, "stdout", out), \
+                mock.patch.multiple(core, **dict(changes)):
+            try:
+                sync_sessions.main()
+                code = 0
+            except SystemExit as err:
+                code = err.code
+        out.seek(0)
+        return out.read(), code
+
+    def test_a_stopped_copy_is_not_ready_even_when_every_session_shows(self):
+        c, real = "cccccccc-0000/org-c", core.write_atomic
+        (self.root / c).mkdir(parents=True)
+        self.add(c, "seed")
+        self.copy("--apply", "--agree", "copy", src=c)
+        self.add(B, "one", at=1)
+        self.run_cli("--prepare", "--apply")
+        self.add(B, "one", at=9)
+
+        def switch(path, *rest, **more):
+            self.sign_in("aaaaaaaa-0000")
+            return real(path, *rest, **more)
+
+        out, code = self.in_process(("write_atomic", switch))
+        self.assertEqual((code, out.count("NOT READY"), out.count("Backup:")), (1, 2, 1))  # the second account was not tried
+
+    def test_not_ready_when_a_session_could_not_be_reopened_there(self):
+        self.add(A, "one", at=1, isArchived=True, archiveSetAtMs=T0 + 60_000)
+        self.add(B, "one", at=9)
+        out, code = self.in_process(("signature", lambda path: None))
+        self.assertEqual(code, 1)
+        self.assertIn("not there yet  Session one", out)
+
+    def test_scheduled_runs_count_only_when_asked_for(self):
+        self.add(B, "daily", at=2, scheduledTaskId="t")
+        self.assertIn("READY: 1 of 1", self.run_cli("--prepare", "--apply"))
+        self.assertIn("READY: 2 of 2", self.run_cli("--prepare", "--apply", "--include-scheduled"))
+
+    def test_what_waiting_cannot_fix_is_not_called_not_ready(self):
+        self.path(A, "odd").write_text('{"cwd": 5}')
+        self.add(B, "odd", at=2)
+        self.add(A, "lost", at=1, cliSessionId="cli-old")
+        self.add(B, "lost", at=9, cliSessionId="cli-lost", talk=False)
+        self.add(B, "unused", at=2, cliSessionId=None)
+        out = self.run_cli("--prepare", "--apply")
+        self.assertIn("READY: 1 of 4", out)
+        self.assertNotIn("NOT READY", out)
+        self.assertIn("Session odd: that account has a record of it that cannot be read", out)
+        self.assertIn("Session lost: its latest conversation is gone, an older one shows there", out)
+        self.assertIn("will not show  Session unused: it has no conversation yet", out)
+
+    def test_a_record_that_cannot_be_read_here_is_never_silent(self):
+        self.path(B, "half").write_text("{")
+        self.assertIn("NOT READY for " + A + ": 1 record of this account is being written", self.run_cli("--prepare", "--apply", code=1))
+        self.path(B, "half").write_text('{"cwd": 5}')
+        out = self.run_cli("--prepare", "--apply")
+        self.assertIn("READY: 1 of 1", out)
+        self.assertIn("1 record of this account cannot be read and was not counted", out)
+
+    def test_never_ready_when_nothing_would_show(self):
+        self.path(B, "seed").unlink()
+        self.add(B, "gone", at=2, talk=False)
+        self.assertIn(f"NOT READY for {A}: none of the 1 open sessions can show there", self.run_cli("--prepare", "--apply", code=1))
 
     def test_closed_there_later_is_named(self):
         self.add(B, "one", at=1)

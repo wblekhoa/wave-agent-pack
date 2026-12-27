@@ -15,11 +15,13 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
 ## 2026-12-27 · sync-account-sessions uses every agreed account and says READY itself
 - **Context**: with three accounts the short commands stopped and asked, even when the user had agreed to all of them. Whether a switch
   was safe was left to the agent's reading of a second preview. Step 1 sent everyone to the app's own search first.
-- **Decision**: the short commands use every agreed pair. An account without a yes is named and not touched. When several accounts hold a
+- **Decision**: the short commands use every agreed pair. An account without a yes is not touched; it is named before a switch, or when it has newer work. When several accounts hold a
   session, the newest version is copied, and none if another account closed it later, because a record of the signed-in account is never
   replaced. `--prepare --apply` reads the disk again and prints READY or NOT READY per account.
-- **App search**: Find missing sessions is the fallback. On one Mac the app's log showed most sessions of another account passed over as not
-  lost. The button itself was not pressed, so the texts promise nothing in either direction.
+- **First copy**: a yes is saved without copying, then one run copies from all accounts. Copying account by account kept an old version and
+  reopened a closed session in a test, and the signed-in account cannot be corrected afterwards.
+- **App search**: Find missing sessions is the fallback. Whether it finds sessions of another account is not confirmed; the button was not
+  pressed, so the texts promise nothing in either direction.
 - **Consequence**: agreements add up. A session of one account can reach every other agreed account by way of the signed-in one; the
   question and the README say so.
 - **Not covered**: two organizations inside one account are still refused.

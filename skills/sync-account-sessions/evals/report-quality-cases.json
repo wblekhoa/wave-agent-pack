@@ -169,7 +169,7 @@
     "severity": "high",
     "prompt": "/sync-account-sessions",
     "evidence_packet": [
-      "the script copied from two agreed accounts, prints 4 added, and names a third account as left out",
+      "the script copied from two agreed accounts, prints 4 added, and names a third account with newer work as left out",
       "the switch file names one session that was cut off and one that waits for a decision"
     ],
     "required_behaviors": [

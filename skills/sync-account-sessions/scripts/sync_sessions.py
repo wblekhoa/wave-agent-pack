@@ -10,9 +10,9 @@
   sync_sessions.py --undo BACKUP_DIR             put things back
   sync_sessions.py --old-backups 30 [--apply]    list backups older than 30 days, or move them to the Trash
 
---bring-back and --prepare use every account you agreed to and name the ones they left out. The first copy between two accounts
-names both sides and adds --agree copy, or --agree messages when running sessions may be messaged too. A and B are the first
-8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
+--bring-back and --prepare use every account you agreed to and name the ones they left out. To save the user's
+yes for two accounts, name both sides and add --agree copy, or --agree messages when running sessions may be messaged too. A and B are
+the first 8 or more characters of an account id, or account/org. macOS only, not an Anthropic tool.
 """
 import argparse, datetime, json, os, shlex, sys
 import session_core as core
@@ -51,20 +51,13 @@ def save_consent(c):
     core.write_atomic(CONSENT, json.dumps(c, indent=1).encode())
 
 
-def other_sides(all_orgs, here, pairs, sides):
-    """(the accounts to use, did the user agree to them, used ones left out). sides(org) gives the --from and --to for it."""
-    me = here.split("/")[0]
-    used = [o for o in all_orgs if o[2] and o[0].split("/")[0] != me]
+def other_sides(all_orgs, here, pairs):
+    """(the accounts to use, did the user agree to them, used ones left out)."""
+    used = [o for o in all_orgs if o[2] and o[0].split("/")[0] != here.split("/")[0]]
     known = [o for o in used if sorted([here, o[0]]) in pairs]
     if not used:
         sys.exit("No other account has used the Code tab on this Mac, so there is nothing to copy from or to.")
-    if known:
-        return known, True, [o for o in used if o not in known]
-    if len(used) > 1:
-        sys.exit("More than one other account or organization is possible, and the user has agreed to none. Ask which of these are theirs and may "
-                 "share sessions. For each yes, run its line (or with --agree messages):\n"
-                 + "\n".join(f"  {sides(o[0])} --apply --agree copy    last change {when(o[2] * 1000)}" for o in used))
-    return used, False, []
+    return known or used, bool(known), [o for o in used if known and o not in known]
 
 
 def one_of_each(runs, idx):
@@ -76,7 +69,8 @@ def one_of_each(runs, idx):
             if name not in best or core.newer(r, best[name][1], idx):
                 best[name] = (i, r)
     closed = {name for name, (i, r) in best.items() if not r.get("isArchived")
-              and any(core.flips(run["src"], (None, {name: r}, 0, set()), idx) for j, run in enumerate(runs) if j != i)}
+              # The app marks a deletion with the id of the session or of its conversation.
+              and any(core.flips(run["src"], (None, {name: r, f"local_{r['cliSessionId']}.json": r}, 0, set()), idx) for j, run in enumerate(runs) if j != i)}
     told, key = {name[:-5] for name in best}, lambda r: r.get("sessionId") or id(r)
     for i, run in enumerate(runs):
         mine = {name for name, (j, _) in best.items() if j == i}
@@ -96,8 +90,13 @@ def free_stamp(base):
     return stamp
 
 
+def why_not(r, why):
+    return REASONS[why] if why != "no-transcript" or r.get("cliSessionId") else "it has no conversation yet"
+
+
 def readiness(here, there, idx, scheduled):
-    """What is on disk now, not what a copy meant to write: (open sessions here, will show there, [(record, why not)], [not copied])."""
+    """What is on disk now, not what a copy meant to write: (open sessions here, will show there, [(record, why not)], [not copied]).
+    Not copied is only what another run can still fix."""
     total, shown, known, missing = 0, 0, [], []
     for name, r in here[1].items():
         if r.get("isArchived") or r.get("scheduledTaskId") and not scheduled:
@@ -105,16 +104,24 @@ def readiness(here, there, idx, scheduled):
         total += 1
         e = there[1].get(name)
         if (e or r).get("cliSessionId") not in idx:
-            known.append((r, REASONS["no-transcript"]))
+            known.append((r, why_not(e or r, "no-transcript")))
         elif e is None and there[3] & {name, f"local_{r['cliSessionId']}.json"}:
             known.append((r, REASONS["deleted"]))
-        elif e is None or e.get("cliSessionId") != r.get("cliSessionId") and core.newer(r, e, idx):
-            missing.append(r)
+        elif e is None:
+            if core.odd(os.path.join(core.ROOT, there[0], name)):
+                known.append((r, "that account has a record of it that cannot be read"))
+            else:
+                missing.append(r)
         elif e.get("isArchived"):
             if core.archived_after(r, e, idx):
                 known.append((r, "closed there later"))
             else:
                 missing.append(r)
+        elif e.get("cliSessionId") != r.get("cliSessionId") and core.newer(r, e, idx):
+            if r.get("cliSessionId") in idx:
+                missing.append(r)
+            else:
+                known.append((r, "its latest conversation is gone, an older one shows there"))
         else:
             shown += 1
     return total, shown, known, missing
@@ -142,7 +149,7 @@ def main():
     ap.add_argument("--bring-back", action="store_true")
     ap.add_argument("--prepare", action="store_true")
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--agree", choices=["copy", "messages"], help="remember the user's yes for this pair, with --from --to --apply")
+    ap.add_argument("--agree", choices=["copy", "messages"], help="remember the user's yes for this pair, with --from and --to")
     ap.add_argument("--include-archived", action="store_true")
     ap.add_argument("--include-scheduled", action="store_true")
     ap.add_argument("--verify", action="store_true")
@@ -152,8 +159,8 @@ def main():
     short = a.bring_back or a.prepare
     if a.bring_back and a.prepare or short and (a.src or a.dst or a.list or a.verify or a.undo or a.old_backups is not None):
         ap.error("--bring-back and --prepare each stand alone, with --apply or the --include options only")
-    if a.agree and not (a.src and a.dst and a.apply):
-        ap.error("--agree needs --from, --to and --apply")
+    if a.agree and not (a.src and a.dst):
+        ap.error("--agree needs --from and --to")
     sys.stdout.reconfigure(errors="replace")  # a title can hold half an emoji
     if not os.path.isdir(core.ROOT):
         sys.exit(f"No {core.ROOT}. This works only with the Code tab of the Claude desktop app on macOS.")
@@ -209,7 +216,9 @@ def main():
             sys.exit("The app does not say which account is signed in. Name both sides: --from ACCOUNT --to ACCOUNT.")
         here = pick(all_orgs, me, target=True)
         sides = lambda org: "--from {} --to {}".format(*((org, here[0]) if a.bring_back else (here[0], org)))
-        others, agreed, left_out = other_sides(all_orgs, here[0], consent()["pairs"], sides)
+        others, agreed, left_out = other_sides(all_orgs, here[0], consent()["pairs"])
+        if a.bring_back:  # a refused account would otherwise come up on every run; before a switch it may be the next one
+            left_out = [o for o in left_out if o[2] > max(x[2] for x in others)]
         pairs = [(o, here) if a.bring_back else (here, o) for o in others]
     else:
         pairs = [(pick(all_orgs, a.src), pick(all_orgs, a.dst, target=True))]
@@ -231,7 +240,7 @@ def main():
     print("Messages to sessions: " + ("agreed" if all(k in c["pairs"] and k in c["messages"] for k in keys) else "ask the user first"))
     for o in left_out:
         print(f"Left out, the user has not agreed to it: {o[0]}  last change {when(o[2] * 1000)}\n"
-              f"  On a yes: {sides(o[0])} --apply --agree copy (or --agree messages)")
+              f"  On a yes: {sides(o[0])} --agree copy (or --agree messages)")
     idx = core.transcripts()
     runs = []
     for src, dst in pairs:
@@ -243,8 +252,12 @@ def main():
     for run in runs:
         show(run, me, idx)
     if not agreed:
-        print("Nothing copied: the user has not agreed to copies between these two accounts yet. Ask whether both are theirs, whether to copy, "
-              f"and whether to message sessions. On a yes: {sides(others[0][0])} --apply --agree copy (or --agree messages).")
+        print("Nothing copied: the user has not agreed to copies between these accounts yet. Ask which are theirs, whether to copy, and whether "
+              "to message sessions. For each yes, save it with the line below (or with --agree messages). Then run this command again with --apply.\n"
+              + "\n".join(f"  {sides(o[0])} --agree copy    last change {when(o[2] * 1000)}" for o in others))
+        return
+    if a.agree and not a.apply:
+        print("Saved the yes. Nothing copied yet: run --bring-back --apply or --prepare --apply, which weighs all agreed accounts together.")
         return
     todo = [run for run in runs if run["new"] or run["upd"] or run["turn"]]
     if not todo:
@@ -284,7 +297,7 @@ def show(run, me, idx):
         for name, shut in turn.items():
             print(f"  {'archive' if shut else 'reopen'}  {dst[1][name].get('title')}")
     for r, why in skip:
-        print(f"  skipped  {r.get('title')}: {REASONS[why]}")
+        print(f"  skipped  {r.get('title')}: {why_not(r, why)}")
     for r, cwd in run["notes"]:
         print(f"  note  {r.get('title')}: its folder is gone ({cwd}); it opens, but work there needs the folder")
     print(f"\n{len(new)} to add, {0 if open_target else len(upd)} to update, {0 if open_target else len(turn)} to archive or reopen, {len(skip)} skipped"
@@ -315,18 +328,25 @@ def copy(run, me, idx, stamp):
 
 def say_ready(here, targets, scheduled, trouble):
     now, idx, ok = {o[0]: o for o in core.orgs()}, core.transcripts(), True
+    count = lambda n: f"{n} record{'s' if n > 1 else ''} of this account"
+    unread = [f for f in core.record_files(os.path.join(core.ROOT, here)) if os.path.basename(f) not in now[here][1]]
+    lost = [f for f in unread if core.odd(f)]
+    half = len(unread) - len(lost)
+    again = "Run this again in a few minutes."
     print()
     for t in targets:
         total, shown, known, missing = readiness(now[here], now[t], idx, scheduled)
-        if trouble or missing:
-            ok = False
-            print(f"NOT READY for {t}: " + (trouble or f"{len(missing)} of {total} open sessions are not there yet. Run this again in a few minutes."))
-        else:
-            print(f"READY: {shown} of {total} open sessions will show in {t}")
+        problem = trouble or (f"{len(missing)} of {total} open sessions are not there yet. {again}" if missing
+                              else f"{count(half)} {'are' if half > 1 else 'is'} being written. {again}" if half
+                              else f"none of the {total} open sessions can show there." if total and not shown else None)
+        ok = ok and not problem
+        print(f"NOT READY for {t}: {problem}" if problem else f"READY: {shown} of {total} open sessions will show in {t}")
         for r in missing:
             print(f"  not there yet  {r.get('title')}")
         for r, why in known:
-            print(f"  will not show  {r.get('title')}: {why}")
+            print(f"  {'note' if 'shows there' in why else 'will not show'}  {r.get('title')}: {why}")
+    if lost:
+        print(f"{count(len(lost))} cannot be read and {'were' if len(lost) > 1 else 'was'} not counted.")
     return ok
 
 
