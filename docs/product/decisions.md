@@ -25,9 +25,13 @@ Entries before 2026-10-11 are reconstructed from the README and commit messages;
 - **A change that was tried and not shipped**: a step that compares every group of tiles or rows side by side. On new pages it
   found the repeated picture in 8 of 8 reviews; the current skill and a plain agent found it in 2 of 8 each. The blind vote on the
   whole answer was 5 for the new version and 7 for the current one. The rule asked for at least 6, so the change was dropped.
+- **Second test of the same text**: eight more pages from four new tasks, 32 reviews and 32 votes. The new step found the repeated
+  picture in 6 of 6 reviews, the current skill in 3 of 6. Votes were 15 for the new version and 17 for the current one. Both tests
+  together give 20 of 44, and the rule asked for at least 22, so the step stays out. It finds more repeats, but the review as a
+  whole does not become better.
 - **Decision**: no `SKILL.md` changes. The README picture stays: it shows one real case and claims no rate.
 - **Limits**: small sample; the judges are all Opus; the pages are invented and their pictures are simple drawings.
-- **Reversal**: a new entry, with a new test on new pages.
+- **Reversal**: a new entry with a different change; this text is not tested a third time.
 
 ## 2026-12-27 · The steps before an account switch live in sync-account-sessions, not in a second package
 - **Context**: records copied before the sign-in show without restarting the app, and running sessions lose their work at sign-out unless
