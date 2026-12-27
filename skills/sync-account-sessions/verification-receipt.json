@@ -2,13 +2,13 @@
   "schema_version": 4,
   "name": "sync-account-sessions",
   "version": "0.4.0",
-  "evaluated_at": "2026-12-27T09:11:17.017Z",
+  "evaluated_at": "2026-12-27T09:14:38.201Z",
   "evaluator": "scripts/receipt.mjs",
-  "source_hash": "c64f6604662f36f6ec5d90cbf1827416e57168649d660936688e0509ef338d5f",
+  "source_hash": "6e8b69fefaafbf50a2d5218240c9508a613e40d35301f24d91869dba7338c11d",
   "package_status": "PASS",
   "entrypoint": {
     "path": "SKILL.md",
-    "sha256": "f3f3d0cb161926acac215e79f04591e7093675d668854c189daff95ba4590128"
+    "sha256": "be91199359e0b7181cd249bd6b8a13d6b8d11eccdb53682ff699201b2cb59c28"
   },
   "test": {
     "path": "evals/verify.mjs",
@@ -54,7 +54,7 @@
     {
       "id": "context-budget",
       "status": "PASS",
-      "message": "SKILL.md lines=169/500, bytes=11066/24000"
+      "message": "SKILL.md lines=170/500, bytes=11203/24000"
     },
     {
       "id": "verifier",

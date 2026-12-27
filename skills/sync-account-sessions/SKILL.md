@@ -38,6 +38,7 @@ copied into the signed-in account first is not replaced later.
 
 `Left out, the user has not agreed to it` names an account the script did not touch. After a switch it appears only when that account
 has newer work than the others. Finish the run, then ask about it in the report, unless the user already refused it.
+`Not included` counts the older ones: pass the line on in the report, without a question.
 
 Then run `--verify`. If records were added, the app has to restart before they show, and a restart would cut off anything continued now:
 name the sessions that are running, ask the user to quit with Cmd+Q, reopen and type the name once more, and stop here.
@@ -47,7 +48,7 @@ compare each entry with the real state of the work. Send messages only if the sc
 Message the sessions that were cut off, with their next step. Do not message one
 that waits for a decision: put its question in the report. Mark the file used with a first line `used: <time>`.
 
-"Nothing to copy" with no records held back and no open entries in that file means all is in place: say so,
+"Nothing to copy" with no records held back and no open entries in that file means all is in place for the accounts the user agreed to: say so,
 and that `prepare` is the word for the next switch. Report records that `stay as they are` as out of date in this account.
 
 ## 1. Before a first copy
@@ -136,7 +137,7 @@ Add `--apply` only after the user agrees to the list. It moves them to the Trash
 5. Run `--prepare --apply`, after saving a new yes as in "Type and go". If the script finds no other account, or the next one is new, its Code tab was never used on this Mac:
    copy after the switch instead.
 6. Read its last lines. They are checked on disk after the copy, one per account:
-   - `READY: 11 of 12 open sessions will show in <account>`: the user can switch. Read out each `will not show` line with its reason.
+   - `READY: 11 of 12 open sessions will show in <account>`: the user can switch. Read out each `will not show` and `note` line with its reason.
    - `NOT READY for <account>`: say why. If the line says to run it again, wait a few minutes and do so. If it does not, or the second
      run says the same, waiting will not help: tell the user what would be missing and let them decide. Never call the switch ready on your own judgment.
    Sessions that are still running, this one included, show with what they had written up to now.

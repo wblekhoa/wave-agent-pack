@@ -34,7 +34,7 @@ That is all you type. The first time, it asks one question: are both accounts yo
 continue the ones that were cut off. After that it runs to the end and reports once. Undoing the copy takes that yes back.
 
 With three or more accounts it uses all the ones you agreed to, so a session can reach each of them. An account you have not agreed
-to is left alone. It is named only before a switch, or when it has newer work than the others.
+to is left alone. It is named before a switch, or when it has newer work than the others; otherwise the output only counts it.
 
 `prepare` ends with one line per account, checked on disk after the copy:
 

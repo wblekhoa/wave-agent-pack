@@ -70,7 +70,8 @@ def one_of_each(runs, idx):
                 best[name] = (i, r)
     closed = {name for name, (i, r) in best.items() if not r.get("isArchived")
               # The app marks a deletion with the id of the session or of its conversation.
-              and any(core.flips(run["src"], (None, {name: r, f"local_{r['cliSessionId']}.json": r}, 0, set()), idx) for j, run in enumerate(runs) if j != i)}
+              and any(core.flips(run["src"], (None, {name: r} if name in run["src"][1] else {name: r, f"local_{r['cliSessionId']}.json": r}, 0, set()), idx)
+                      for j, run in enumerate(runs) if j != i)}
     told, key = {name[:-5] for name in best}, lambda r: r.get("sessionId") or id(r)
     for i, run in enumerate(runs):
         mine = {name for name, (j, _) in best.items() if j == i}
@@ -164,7 +165,7 @@ def main():
     sys.stdout.reconfigure(errors="replace")  # a title can hold half an emoji
     if not os.path.isdir(core.ROOT):
         sys.exit(f"No {core.ROOT}. This works only with the Code tab of the Claude desktop app on macOS.")
-    held = core.lock(wait=False) if a.apply or a.undo else True  # held until the process ends
+    held = core.lock(wait=False) if a.apply or a.undo else core.lock(wait=True) if a.agree else True  # held until the process ends
     if not held:
         sys.exit("Another copy is running. Try again in a minute.")
     me = core.signed_in()
@@ -218,7 +219,10 @@ def main():
         sides = lambda org: "--from {} --to {}".format(*((org, here[0]) if a.bring_back else (here[0], org)))
         others, agreed, left_out = other_sides(all_orgs, here[0], consent()["pairs"])
         if a.bring_back:  # a refused account would otherwise come up on every run; before a switch it may be the next one
-            left_out = [o for o in left_out if o[2] > max(x[2] for x in others)]
+            quiet = [o for o in left_out if o[2] <= max(x[2] for x in others)]
+            left_out = [o for o in left_out if o not in quiet]
+            if quiet:
+                print(f"Not included: {len(quiet)} older account folder{'s' if len(quiet) > 1 else ''} the user has not agreed to. --list shows them.")
         pairs = [(o, here) if a.bring_back else (here, o) for o in others]
     else:
         pairs = [(pick(all_orgs, a.src), pick(all_orgs, a.dst, target=True))]
@@ -338,7 +342,7 @@ def say_ready(here, targets, scheduled, trouble):
         total, shown, known, missing = readiness(now[here], now[t], idx, scheduled)
         problem = trouble or (f"{len(missing)} of {total} open sessions are not there yet. {again}" if missing
                               else f"{count(half)} {'are' if half > 1 else 'is'} being written. {again}" if half
-                              else f"none of the {total} open sessions can show there." if total and not shown else None)
+                              else f"none of the {total} open sessions can show there up to date." if total and not shown else None)
         ok = ok and not problem
         print(f"NOT READY for {t}: {problem}" if problem else f"READY: {shown} of {total} open sessions will show in {t}")
         for r in missing:

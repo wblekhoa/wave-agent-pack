@@ -163,6 +163,7 @@ class TypeAndGo(Machine):
         self.add(A, "two")
         out = self.run_cli("--bring-back", "--apply")
         self.assertIn("1 added", out)
+        self.assertIn("Not included: 2 older account folders", out)
         self.assertNotIn(c, out)  # nothing newer there, so no reason to bring it up on every run
         self.assertIn(f"Left out, the user has not agreed to it: {c}", self.run_cli("--prepare"))  # it may be the next account
         self.touch(c, -10)
@@ -237,6 +238,24 @@ class SeveralAccounts(Machine):
         out = self.run_cli("--bring-back", "--apply")
         self.assertEqual([p.name for p in (self.root / B).glob("local_*") if "seed" not in p.name], [])
         self.assertEqual(out.count("closed or deleted later in another of your accounts"), 6)
+
+    def test_a_session_both_still_hold_ignores_an_old_conversation_marker(self):
+        for org in (A, self.C):
+            self.add(org, "one", at=1)
+        (self.root / self.C / "deleted_cli-one").write_text("1")
+        self.run_cli("--bring-back", "--apply")
+        self.assertTrue(self.path(B, "one").exists())
+
+    def test_two_answers_saved_at_once_are_both_kept(self):
+        consent = self.home / ".claude/sync-account-sessions.json"
+        consent.unlink()
+        with core.lock(wait=True):
+            runs = [subprocess.Popen([sys.executable, "-B", str(SCRIPTS / "sync_sessions.py"), "--from", org, "--to", B, "--agree", "copy"],
+                                     stdout=subprocess.DEVNULL, env={**os.environ, "HOME": str(self.home)}) for org in (A, self.C)]
+            time.sleep(0.5)
+            self.assertFalse(consent.exists())  # both wait for the lock
+        self.assertEqual([r.wait() for r in runs], [0, 0])
+        self.assertEqual(len(json.loads(consent.read_text())["pairs"]), 2)
 
     def test_an_unusable_version_does_not_hide_a_usable_one(self):
         self.add(A, "one", at=1)
@@ -382,7 +401,7 @@ class Ready(Machine):
     def test_never_ready_when_nothing_would_show(self):
         self.path(B, "seed").unlink()
         self.add(B, "gone", at=2, talk=False)
-        self.assertIn(f"NOT READY for {A}: none of the 1 open sessions can show there", self.run_cli("--prepare", "--apply", code=1))
+        self.assertIn(f"NOT READY for {A}: none of the 1 open sessions can show there up to date", self.run_cli("--prepare", "--apply", code=1))
 
     def test_closed_there_later_is_named(self):
         self.add(B, "one", at=1)
