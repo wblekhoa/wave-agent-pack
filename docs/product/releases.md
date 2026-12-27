@@ -12,7 +12,7 @@ relations:
 ---
 # WAVE agent pack — Releases (newest first)
 
-## Not on `main` yet
+## On `main` since 2026-12-27 (f5ca732)
 
 - 2026-12-27: README: a new second picture, three moments with a request and its answer. No package changed.
 
